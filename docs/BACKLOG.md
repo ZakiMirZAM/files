@@ -91,7 +91,7 @@ Before building any item: re-check the "Evidence" files, build only the "Minimal
 | Story-driven full projected statements (IS/BS/CF) | New projection model |
 | Company-specific supplier data | No free source |
 | M&A deal analysis | No deal feed |
-| Treasury + company CDS | Paid data |
+| Treasury + company CDS feed | Paid data. Partial since 2026-11-27: question `indiv.frag.cds` (Individual, Debt Capacity and Liquidity) has Ask AI search the web for the company's CDS quote and interpret it; no stored CDS data |
 | Multi-agent best-answer selection (Orca) | New orchestration; RARR is sequential today |
 | Marketing automation, Meta ads, ad videos, Discord | Outside the codebase |
 

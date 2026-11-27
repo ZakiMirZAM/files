@@ -1257,6 +1257,18 @@ export const QUALITATIVE_QUESTIONS: Record<SectionKey, QualitativeGroup[]> = {
         { id: "indiv.frag.runway", text: "How long could the company operate on its cash and unused credit lines if it could not borrow or raise equity?" },
         { id: "indiv.frag.self_funding", text: "Can the company fund its own growth from cash flow, or does it need new debt or new shares every year?" },
         { id: "indiv.frag.bonds_vs_stock", text: "Do bond investors and credit rating agencies see more risk in the company than stock investors do, and which side is more likely to be right?" },
+        {
+          id: "indiv.frag.cds",
+          text: "What does the market charge today to insure the company's debt against default, and what does that price tell you about the risk of lending to it?",
+          hint: "A credit default swap (CDS) is insurance on a company's debt. The buyer pays a yearly fee, quoted in basis points of the amount insured, and the seller pays the loss if the company defaults. A higher fee means the market sees more risk. The app's data feed has no CDS prices, so Ask AI searches the web for the latest quote.",
+          steps: [
+            "Search the web for the latest 5-year CDS spread on the company's senior debt in US dollars, and give the date of the quote. If no CDS trades on the company, say so and use the spread of its bonds over Treasuries instead.",
+            "Turn the spread into a rough yearly chance of default: divide the spread by one minus the expected recovery, using 40% recovery unless the debt is secured or ranks below other debt. For example, 60 basis points divided by 0.6 is about 1% a year.",
+            "Compare the spread with the company's credit rating, with the typical spread for that rating, and with the company's own spread a year ago.",
+            "Compare the market's view with the company's own figures in this app: interest cover, the debt that comes due soon, and cash.",
+          ],
+          close: "When the CDS price and the financial statements disagree, decide which one is reading the future better. The market often moves first, but it also panics and grows complacent.",
+        },
         { id: "indiv.frag.debt_synthesis", text: "Taken together, would a careful lender renew this company's loans today?" },
       ],
     },
