@@ -40,11 +40,14 @@ export function Sparkline({ values, width = 132, height = 34, stroke, variant = 
     .map((v, i) => `${i === 0 ? "M" : "L"}${(i * stepX).toFixed(1)},${yOf(v).toFixed(1)}`)
     .join(" ");
   const area = `${line} L${((clean.length - 1) * stepX).toFixed(1)},${height} L0,${height} Z`;
+  const lastX = (clean.length - 1) * stepX;
+  const lastY = yOf(clean[clean.length - 1]);
 
   return (
     <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden>
       <path d={area} fill={color} opacity={0.1} />
       <path d={line} fill="none" stroke={color} strokeWidth={CHART.line} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={lastX} cy={lastY} r={2.2} fill={color} />
     </svg>
   );
 }

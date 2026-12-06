@@ -53,12 +53,12 @@ export function DefinitionLink({
         type="button"
         onClick={() => openDefinition(number)}
         className={cn(
-          "inline-flex items-center gap-2.5 rounded-sm border border-gold/30 bg-gold/[0.06] px-4 py-2.5",
-          "text-base md:text-lg font-medium text-gold hover:bg-gold/[0.12] hover:border-gold/50 transition-colors",
+          "inline-flex items-center gap-2 rounded-sm border border-gold/30 bg-gold/[0.06] px-3 py-1.5",
+          "text-sm font-medium text-gold hover:bg-gold/[0.12] hover:border-gold/50 transition-colors",
           className,
         )}
       >
-        <BookOpen className="w-5 h-5 shrink-0" />
+        <BookOpen className="w-4 h-4 shrink-0" />
         {children ?? "Definition"}
       </button>
     );

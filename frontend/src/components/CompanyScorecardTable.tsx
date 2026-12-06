@@ -155,7 +155,7 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
                   scope="col"
                   title={met.definition}
                   className={cn(
-                    "num top-7 whitespace-normal min-w-[80px] cursor-help",
+                    "num top-7 whitespace-normal min-w-[104px] cursor-help",
                     i > 0 && data.metrics[i - 1].group !== met.group && "border-l border-l-gold/10",
                   )}
                 >

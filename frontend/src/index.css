@@ -85,7 +85,10 @@ body {
 
   /* Panels & cards */
   .panel {
-    @apply rounded-sm bg-ink-700/60 border border-gold/15;
+    @apply rounded-sm border border-gold/15;
+    /* ink-700 at 60% over the ink-800 page, as one opaque color, so a menu or
+       popover that uses .panel never shows the page through it. */
+    background-color: #0e1426;
   }
   .panel-soft {
     @apply rounded-sm bg-white/[0.02] border border-gold/10;
@@ -171,37 +174,38 @@ body {
   .tbl {
     @apply w-full border-collapse text-[0.8125rem] leading-snug;
   }
-  .tbl th {
+  /* Every cell rule is wrapped in :where(), so it has no specificity of its own:
+     a utility class on a cell (a color, text-center, top-7, whitespace-normal) always wins. */
+  :where(.tbl) :where(th) {
     @apply px-2.5 py-1.5 text-left align-bottom text-[0.6875rem] uppercase tracking-[0.08em] font-medium text-white/55 border-b border-gold/20 whitespace-nowrap;
   }
-  .tbl td {
+  :where(.tbl) :where(td) {
     @apply px-2.5 py-1.5 align-middle text-white/85 border-b border-white/[0.06];
   }
   /* A row header reads as a label in its row, not as a column header. */
-  .tbl tbody th {
+  :where(.tbl tbody, .tbl tfoot) :where(th) {
     @apply align-middle text-[0.8125rem] normal-case tracking-normal font-normal text-white/85 border-b-white/[0.06] whitespace-normal;
   }
-  .tbl tbody tr:hover > td {
+  :where(.tbl tbody tr:hover) > :where(td) {
     @apply bg-white/[0.03];
   }
-  .tbl .num {
+  :where(.tbl .num) {
     @apply text-right font-mono whitespace-nowrap;
   }
-  .tbl-sticky thead th {
+  :where(.tbl-sticky thead) :where(th) {
     @apply sticky top-0 z-10 bg-ink-800;
   }
   /* Totals stay in view with the header, so a result row is never scrolled away. */
   .tbl-sticky tfoot {
     @apply sticky bottom-0 z-10;
   }
-  .tbl-sticky tfoot th,
-  .tbl-sticky tfoot td {
+  :where(.tbl-sticky tfoot) :where(th, td) {
     @apply bg-ink-800 border-t border-gold/20;
   }
-  .tbl .tbl-pin {
+  :where(.tbl .tbl-pin) {
     @apply sticky left-0 z-[5] bg-ink-800 border-r border-white/[0.06];
   }
-  .tbl-sticky thead .tbl-pin {
+  :where(.tbl-sticky thead .tbl-pin) {
     @apply z-20;
   }
 

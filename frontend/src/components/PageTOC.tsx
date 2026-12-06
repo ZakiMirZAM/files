@@ -148,7 +148,19 @@ export function PageTOC() {
     return () => observer.disconnect();
   }, [entries]);
 
-  if (entries.length < MIN_HEADINGS) return null;
+  // Desktop only: an in-flow sticky column beside the page (like the notebook and
+  // AI panels), so the open outline pushes content instead of covering it. Closed,
+  // it shrinks to a rail that holds only the toggle. Below xl there is no room for
+  // a full column, so the rail stays narrow and the open outline floats from it.
+  const column = cn(
+    "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen self-start xl:overflow-clip",
+    "border-l border-gold/10 bg-ink-800 transition-[width] duration-200",
+    open ? "w-10 xl:w-56" : "w-10",
+  );
+
+  // The column keeps its place while a page loads or has too few headings, so the
+  // page beside it does not change width on every navigation.
+  if (entries.length < MIN_HEADINGS) return <div className={column} aria-hidden="true" />;
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -158,17 +170,8 @@ export function PageTOC() {
     setActiveId(id);
   };
 
-  // Desktop only: an in-flow sticky column beside the page (like the notebook and
-  // AI panels), so the open outline pushes content instead of covering it. Closed,
-  // it shrinks to a rail that holds only the toggle.
   return (
-    <div
-      className={cn(
-        "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen self-start overflow-clip",
-        "border-l border-gold/10 bg-ink-800 transition-[width] duration-200",
-        open ? "w-52 xl:w-56" : "w-10",
-      )}
-    >
+    <div className={column}>
       <div className="h-16 shrink-0 flex items-center justify-end px-1.5 border-b border-gold/10">
         <button
           onClick={toggle}
@@ -188,11 +191,12 @@ export function PageTOC() {
       <nav
         aria-label="Page outline"
         className={cn(
-          "flex-1 min-h-0 transition-opacity duration-200",
+          "transition-opacity duration-200 xl:flex-1 xl:min-h-0",
+          "max-xl:absolute max-xl:right-0 max-xl:top-16 max-xl:z-30 max-xl:border max-xl:border-gold/15 max-xl:bg-ink-800",
           open ? "opacity-100" : "opacity-0 invisible",
         )}
       >
-        <div className="h-full w-52 xl:w-56 overflow-y-auto overscroll-contain py-3 px-1">
+        <div className="w-52 xl:w-56 xl:h-full max-xl:max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain py-3 px-1">
           <p className="px-3 pb-2 text-[0.6875rem] font-mono uppercase tracking-widest text-white/55">
             On this page
           </p>
