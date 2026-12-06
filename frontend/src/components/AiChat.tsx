@@ -3,10 +3,17 @@
 // and the same per-minute budget as every "Explain using AI" button. Mounted
 // for the life of the panel and only hidden in the other modes, so the
 // conversation survives closing the panel or opening an explain answer.
+// On the Learn page and in the sidebar chat (`persist`), every question and answer is also saved to the
+// account (convex/learnChats.ts), so a reload or a tab switch keeps the chat.
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { RefreshCw, Send, Trash2 } from "lucide-react";
+import { useMutation, useQuery } from "convex/react";
+import { Check, Copy, Pencil, Plus, RefreshCw, RotateCcw, Send, Trash2 } from "lucide-react";
+import { api } from "../../convex/_generated/api";
+import type { Id } from "../../convex/_generated/dataModel";
+import { chatTitle, INTERRUPTED, restoreMessages } from "../lib/chatHistory";
 import { Markdown } from "./Markdown";
 import { askQuestion } from "../lib/aiApi";
+import { stripSourceTags } from "../lib/sourceLinks";
 import { getPageAiContext } from "../lib/aiContextStore";
 import { budgetWaitMessage, secondsUntilAllowed, subscribeAskBudget } from "../lib/askBudget";
 import { chatDataContext, pageNameFromTitle, type ChatTurn } from "../lib/chatContext";
@@ -43,6 +50,27 @@ interface ChatMessage {
   status: "loading" | "done" | "error";
   answer?: string;
   error?: string;
+  /** The saved copy of this message (Learn page saved chats). */
+  dbId?: Id<"learnChatMessages">;
+}
+
+type ChatId = Id<"learnChats">;
+type MessageId = Id<"learnChatMessages">;
+
+/**
+ * Saved message ids whose answers this page is still waiting for. Module level,
+ * so a tab switch (which unmounts the chat) does not mark them interrupted; a
+ * reload empties it, and then a "loading" message really was cut off.
+ */
+const waiting = new Set<string>();
+
+/** Learn page Ask AI and the sidebar chat: the chat shown is a saved chat (null: a new chat, saved on its first question). */
+export interface ChatPersistence {
+  chatId: ChatId | null;
+  onChatCreated: (chatId: ChatId) => void;
+  onNewChat: () => void;
+  /** Changes each time the chat list's "New chat" is clicked (the chat id may already be null). */
+  newChatSignal?: number;
 }
 
 interface AiChatProps {
@@ -61,6 +89,8 @@ interface AiChatProps {
    * tutor mode, without the Ask/Tutor switch.
    */
   tutorSeed?: { key: string; label: string; question: string; book?: BookSource | null };
+  /** Learn page Ask AI tab and the sidebar chat: save the chat to the account. */
+  persist?: ChatPersistence;
 }
 
 /** Learn page Ask AI tab, local site only: a normal answer or the Socratic tutor. */
@@ -107,8 +137,30 @@ function ModelSwitch() {
   );
 }
 
-export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
+export function AiChat({ active, companion = false, tutorSeed, persist }: AiChatProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  // Saved chats (Learn page and sidebar chat; every hook runs, the query skips without `persist`).
+  const stored = useQuery(api.learnChats.getChat, persist?.chatId ? { chatId: persist.chatId } : "skip");
+  const createChat = useMutation(api.learnChats.createChat);
+  const addMessage = useMutation(api.learnChats.addMessage);
+  const finishMessage = useMutation(api.learnChats.finishMessage);
+  const deleteMessage = useMutation(api.learnChats.deleteMessage);
+  const setChatMode = useMutation(api.learnChats.setChatMode);
+  /** Local message id -> its saved id (a promise: the save may still be on its way). */
+  const dbIds = useRef(new Map<number, Promise<MessageId | null>>());
+  /** The saved chat whose messages are in `messages` (null: a new chat). */
+  const loadedFor = useRef<string | null>(null);
+  /** A new chat still being created (its first question is on its way). */
+  const pendingCreate = useRef<Promise<ChatId> | null>(null);
+  /** Saved messages the reader removed (the delete may still be on its way). */
+  const removed = useRef(new Set<string>());
+  /** The latest `persist`, for promises that settle after a re-render. */
+  const persistRef = useRef(persist);
+  useEffect(() => {
+    persistRef.current = persist;
+  });
+  const newSignal = useRef(persist?.newChatSignal);
+  const [copied, setCopied] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
   const nextId = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
@@ -136,12 +188,110 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
     if (req.draft) setDraft(req.draft);
   }, [req?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Saved chats: show the chosen chat once its messages arrive. A chat this page
+  // just created is already on screen (loadedFor is set first), so it is not reloaded.
+  useEffect(() => {
+    if (!persist) return;
+    const id = persist.chatId;
+    if (id === loadedFor.current) return;
+    // Another chat was opened: a new chat still being created stays saved but is not opened.
+    pendingCreate.current = null;
+    if (id === null) {
+      loadedFor.current = null;
+      setMessages([]);
+      setMentioned([]);
+      return;
+    }
+    if (stored === undefined) return;
+    loadedFor.current = id;
+    if (stored === null) {
+      // Deleted, or not this user's chat: start a new one.
+      loadedFor.current = null;
+      setMessages([]);
+      persist.onNewChat();
+      return;
+    }
+    const map = new Map<number, Promise<MessageId | null>>();
+    setMessages(
+      restoreMessages(stored.messages, waiting).map((m) => {
+        nextId.current += 1;
+        const dbId = m.dbId as MessageId;
+        map.set(nextId.current, Promise.resolve(dbId));
+        return { id: nextId.current, question: m.question, label: m.label, bookName: m.bookName, status: m.status, answer: m.answer, error: m.error, dbId };
+      }),
+    );
+    dbIds.current = map;
+    setMentioned([]);
+    setTutorPicked(stored.mode === "tutor");
+  }, [persist?.chatId, stored]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The chat list's "New chat" while a new chat is already shown: start over.
+  useEffect(() => {
+    if (!persist || persist.newChatSignal === newSignal.current) return;
+    newSignal.current = persist.newChatSignal;
+    pendingCreate.current = null;
+    loadedFor.current = null;
+    setMessages([]);
+    setMentioned([]);
+  }, [persist?.newChatSignal]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A message still waiting when the chat was reopened (or shown as interrupted
+  // because its answer had not been saved yet) gets its answer from the saved
+  // copy once that arrives (the request that wrote it belongs to an earlier
+  // mount). Saved messages not on screen (written by an earlier mount) are added.
+  useEffect(() => {
+    if (!persist || !stored || loadedFor.current !== stored._id || persist.chatId !== stored._id) return;
+    setMessages((prev) => {
+      const next = prev.map((m) => {
+        const open = m.status === "loading" || (m.status === "error" && m.error === INTERRUPTED);
+        if (!open || !m.dbId) return m;
+        const s = stored.messages.find((x) => x._id === m.dbId);
+        if (!s || s.status === "loading") return m;
+        return s.status === "done"
+          ? { ...m, status: "done" as const, answer: s.answer ?? "", error: undefined }
+          : { ...m, status: "error" as const, error: s.error ?? "Request failed" };
+      });
+      // A question still being saved has no saved id yet: adding now would show it twice.
+      if (prev.some((m) => m.status === "loading" && !m.dbId)) return next;
+      const onScreen = new Set(prev.map((m) => m.dbId).filter(Boolean));
+      const extra = stored.messages.filter((x) => !onScreen.has(x._id as MessageId) && !removed.current.has(x._id));
+      if (extra.length === 0) return next;
+      return [
+        ...next,
+        ...restoreMessages(extra, waiting).map((m) => {
+          nextId.current += 1;
+          return { id: nextId.current, question: m.question, label: m.label, bookName: m.bookName, status: m.status, answer: m.answer, error: m.error, dbId: m.dbId as MessageId };
+        }),
+      ];
+    });
+  }, [stored]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Remove a message from the screen and from the saved chat. */
+  const removeMessage = (m: ChatMessage) => {
+    const saved = dbIds.current.get(m.id) ?? (m.dbId ? Promise.resolve(m.dbId) : null);
+    dbIds.current.delete(m.id);
+    if (m.dbId) removed.current.add(m.dbId);
+    void saved
+      ?.then((mid) => {
+        if (!mid) return;
+        removed.current.add(mid);
+        return deleteMessage({ messageId: mid });
+      })
+      .catch(() => {});
+    return messages.filter((x) => x.id !== m.id);
+  };
+
   /** Books the question still mentions (an @-mention deleted from the text drops out). */
   const mentionedNow = (text: string) => mentioned.filter((m) => text.includes(`@${m.label}`)).map((m) => m.book);
   // The companion on the local site always uses the book AI (books + vault + web).
   const usesBooks = (companion && shelf !== null) || book !== null || mentionedNow(draft).length > 0;
 
-  const busy = messages.some((m) => m.status === "loading");
+  // A saved chat was picked and its messages have not arrived yet: nothing can be
+  // sent (it would go to the new chat with the old chat's history).
+  const switching = !!persist && persist.chatId !== null && persist.chatId !== loadedFor.current;
+  const busy = switching || messages.some((m) => m.status === "loading");
+  /** The messages on screen; none while another chat is opening, so two chats never mix. */
+  const shown = switching ? [] : messages;
   // The local book AI has no shared per-minute budget; /ask keeps its own.
   const canSend = draft.trim().length > 0 && !busy && (usesBooks || seconds === 0);
 
@@ -186,29 +336,79 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
 
   const send = () => submit(draft.trim());
 
-  const submit = (question: string, label?: string) => {
+  /** `base`: the messages the question follows (Retry and Send again pass the list without the old copy). */
+  const submit = (question: string, label?: string, base: ChatMessage[] = messages) => {
     if (!question || busy || (!usesBooks && seconds > 0)) return;
     const refs = mentionedNow(question);
-    const history: ChatTurn[] = messages
+    const history: ChatTurn[] = base
       .filter((m) => m.status === "done" && m.answer)
       .map((m) => ({ question: m.question, answer: m.answer! }));
     nextId.current += 1;
     const id = nextId.current;
     const names = [...(book ? [bookLabel(book.name)] : []), ...refs.map((b) => bookLabel(b.name))];
     const bookName = names.length > 1 ? `${names.length} books` : names[0] ?? (companion && shelf ? "your books, the library and the web" : undefined);
-    setMessages((prev) => [...prev, { id, question, label, status: "loading", bookName }]);
+    setMessages([...base, { id, question, label, status: "loading", bookName }]);
     setDraft("");
     setMention(null);
 
+    // Saved chats: save the question now (a new chat is created on its first
+    // question), then the answer or the error when it arrives.
+    let saved: Promise<MessageId | null> = Promise.resolve(null);
+    if (persist) {
+      const known = persist.chatId ?? (loadedFor.current as ChatId | null);
+      let chat: Promise<ChatId>;
+      if (known) chat = Promise.resolve(known);
+      else if (pendingCreate.current) chat = pendingCreate.current; // a fast resend joins the chat being created
+      else {
+        const created = createChat({ title: chatTitle(label ?? question), tutor });
+        pendingCreate.current = created;
+        chat = created;
+        created.then(
+          (cid) => {
+            // Open it only if the reader is still on this new chat; otherwise it stays saved, unopened.
+            if (pendingCreate.current !== created) return;
+            pendingCreate.current = null;
+            const p = persistRef.current;
+            if (!p || p.chatId !== null) return;
+            loadedFor.current = cid;
+            p.onChatCreated(cid);
+          },
+          () => {
+            if (pendingCreate.current === created) pendingCreate.current = null;
+          },
+        );
+      }
+      saved = chat
+        .then((cid) => addMessage({ chatId: cid, question, label, bookName }))
+        .then((mid) => {
+          waiting.add(mid);
+          setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, dbId: mid } : m)));
+          return mid;
+        })
+        .catch(() => null); // signed out or offline: the chat still works, unsaved
+      dbIds.current.set(id, saved);
+    }
+
+    const apply = (patch: Partial<ChatMessage>, record: { answer?: string; error?: string }) => {
+      setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, ...patch } : m)));
+      void saved
+        .then((mid) => {
+          if (!mid) return;
+          // The chat may have been reopened while this answer was on its way: update that copy too.
+          setMessages((prev) => prev.map((m) => (m.dbId === mid && m.id !== id ? { ...m, ...patch } : m)));
+          // Still "waiting" until the answer is saved, so a reopen meanwhile does not call it interrupted.
+          return finishMessage({ messageId: mid, ...record }).finally(() => waiting.delete(mid));
+        })
+        .catch(() => {});
+    };
+
     const settle = (p: Promise<string>) =>
       p.then(
-        (answer) => setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, status: "done", answer } : m))),
-        (err: unknown) =>
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === id ? { ...m, status: "error", error: err instanceof Error ? err.message : "Request failed" } : m,
-            ),
-          ),
+        (answer) => apply({ status: "done", answer }, { answer }),
+        (err: unknown) => {
+          const error = err instanceof Error ? err.message : "Request failed";
+          apply({ status: "error", error }, { error });
+        },
       );
 
     if (book || refs.length > 0 || (companion && shelf)) {
@@ -243,14 +443,54 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
 
   /** Put a failed question back in the box and drop it from the list. */
   const resend = (m: ChatMessage) => {
-    setMessages((prev) => prev.filter((x) => x.id !== m.id));
+    const rest = removeMessage(m);
     // The test results (a labelled message) go again as they were; they are not for editing.
     if (m.label) {
-      submit(m.question, m.label);
+      submit(m.question, m.label, rest);
       return;
     }
+    setMessages(rest);
     setDraft(m.question);
     inputRef.current?.focus();
+  };
+
+  /** Ask the last question again for a new answer. */
+  const retry = (m: ChatMessage) => {
+    if (busy) return;
+    submit(m.question, m.label, removeMessage(m));
+  };
+
+  /** Put the last question back in the box to change it; its answer goes. */
+  const edit = (m: ChatMessage) => {
+    if (busy) return;
+    setMessages(removeMessage(m));
+    setDraft(m.question);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
+  const copy = (m: ChatMessage) => {
+    if (!m.answer) return;
+    void navigator.clipboard?.writeText(stripSourceTags(m.answer)).then(() => {
+      setCopied(m.id);
+      setTimeout(() => setCopied((c) => (c === m.id ? null : c)), 1500);
+    });
+  };
+
+  const newChat = () => {
+    setMessages([]);
+    setMentioned([]);
+    if (persist) {
+      setDraft("");
+      loadedFor.current = null;
+      pendingCreate.current = null;
+      persist.onNewChat();
+    }
+  };
+
+  /** Ask or Tutor: an open saved chat keeps the mode it was last used in. */
+  const changeMode = (t: boolean) => {
+    setTutorPicked(t);
+    if (persist?.chatId) void setChatMode({ chatId: persist.chatId, tutor: t }).catch(() => {});
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -282,7 +522,14 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
   return (
     <div className={cn("flex-1 min-h-0 flex flex-col", !active && "hidden")}>
       <div ref={logRef} role="log" aria-live="polite" className="flex-1 overflow-y-auto px-4 py-4 space-y-6">
-        {messages.length === 0 && (
+        {switching && (
+          <div className="flex items-center gap-2.5 text-sm text-white/45 font-mono">
+            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+            Opening the chat…
+          </div>
+        )}
+
+        {!switching && messages.length === 0 && (
           <p className="text-sm text-white/45 leading-relaxed">
             {tutor
               ? "Tutor mode. Name a topic (for example \"tutor me on WACC\"). The tutor first asks a few questions, one at a time, to find your level, then teaches by questions and tracks each subskill from 0 to 5. Type \"show progress\" at any time, or \"just tell me\" for a direct answer."
@@ -298,7 +545,7 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
           </p>
         )}
 
-        {messages.map((m) => (
+        {shown.map((m, i) => (
           <div key={m.id} className="space-y-3">
             <p className="ml-auto max-w-[85%] w-fit rounded-sm bg-gold/10 border border-gold/20 px-3 py-2 text-sm text-white whitespace-pre-wrap">
               {m.label ?? m.question}
@@ -324,7 +571,43 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
               </div>
             )}
 
-            {m.status === "done" && m.answer && <Markdown content={m.answer} />}
+            {m.status === "done" && m.answer && (
+              <>
+                <Markdown content={m.answer} />
+                {persist && (
+                <div className="flex flex-wrap items-center gap-3 text-[0.7rem] text-white/40">
+                  <button type="button" onClick={() => copy(m)} className="inline-flex items-center gap-1 hover:text-white/75" title="Copy the answer">
+                    {copied === m.id ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                    {copied === m.id ? "Copied" : "Copy"}
+                  </button>
+                  {i === shown.length - 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => retry(m)}
+                        disabled={busy}
+                        className="inline-flex items-center gap-1 hover:text-white/75 disabled:opacity-40"
+                        title="Ask the same question again for a new answer"
+                      >
+                        <RotateCcw className="w-3 h-3" /> Retry
+                      </button>
+                      {!m.label && (
+                        <button
+                          type="button"
+                          onClick={() => edit(m)}
+                          disabled={busy}
+                          className="inline-flex items-center gap-1 hover:text-white/75 disabled:opacity-40"
+                          title="Change the question and send it again"
+                        >
+                          <Pencil className="w-3 h-3" /> Edit question
+                        </button>
+                      )}
+                    </>
+                  )}
+                </div>
+                )}
+              </>
+            )}
           </div>
         ))}
         <div ref={endRef} />
@@ -340,7 +623,7 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
         {companion && (
           <div className="flex flex-wrap items-center gap-2">
             <ModelSwitch />
-            {shelf && !tutorSeed && <ModeSwitch tutor={tutor} onChange={setTutorPicked} disabled={busy} />}
+            {shelf && !tutorSeed && <ModeSwitch tutor={tutor} onChange={changeMode} disabled={busy} />}
           </div>
         )}
         {shelf && (
@@ -403,7 +686,7 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
             <Send className="w-4 h-4" />
           </button>
         </div>
-        {messages.length > 0 && (
+        {shown.length > 0 && (
           <div className="flex flex-wrap items-center gap-4">
             {/* Tutor mode: the tutor holds the answer back until the reader asks for it. */}
             {tutor && (
@@ -418,14 +701,11 @@ export function AiChat({ active, companion = false, tutorSeed }: AiChatProps) {
             )}
             <button
               type="button"
-              onClick={() => {
-                setMessages([]);
-                setMentioned([]);
-              }}
+              onClick={newChat}
               disabled={busy}
               className="inline-flex items-center gap-1.5 text-[0.7rem] text-white/40 hover:text-white/70 disabled:opacity-40"
             >
-              <Trash2 className="w-3 h-3" /> New chat
+              {persist ? <Plus className="w-3 h-3" /> : <Trash2 className="w-3 h-3" />} New chat
             </button>
           </div>
         )}

@@ -8,6 +8,7 @@
 
 import { getAiModel } from "./aiModelStore";
 import type { BookSource } from "./localAi";
+import { UniqueQuestions } from "./questionDedupe";
 
 const AI_BASE = (import.meta.env.VITE_AI_BASE as string | undefined) ?? "http://localhost:3001";
 
@@ -197,6 +198,64 @@ export function planQuestionBatches(mc: number, short: number): { mc: number; sh
   }
 }
 
+/** `total` spread over `slots` at even spacing, so a small total still reaches the last slots. */
+export function spreadEven(total: number, slots: number): number[] {
+  const n = Math.max(1, slots);
+  return Array.from({ length: n }, (_, i) => Math.floor(((i + 1) * total) / n) - Math.floor((i * total) / n));
+}
+
+/**
+ * Plans a book test so every part of the book is read: at least `slices` batches
+ * (the server's count of parts that each fit one request whole), each with its
+ * part `index` of `of` and at most QUESTIONS_PER_CALL questions, spread evenly
+ * from the first part to the last.
+ */
+export function planBookQuestionBatches(
+  mc: number,
+  short: number,
+  slices: number,
+): { batches: { mc: number; short: number; index: number }[]; of: number } {
+  let of = Math.max(1, slices, Math.ceil((mc + short) / QUESTIONS_PER_CALL));
+  for (;;) {
+    const mcs = spreadEven(mc, of);
+    const shorts = spreadEven(short, of).reverse();
+    const batches = mcs.map((m, index) => ({ mc: m, short: shorts[index], index })).filter((b) => b.mc + b.short > 0);
+    if (batches.every((b) => b.mc + b.short <= QUESTIONS_PER_CALL)) return { batches, of };
+    of += 1;
+  }
+}
+
+/** Plans a book deck the same way: at least `slices` parts, at most CARDS_PER_CALL cards each. */
+export function planBookCardBatches(total: number, slices: number): { batches: { count: number; index: number }[]; of: number } {
+  const of = Math.max(1, slices, Math.ceil(total / CARDS_PER_CALL));
+  const batches = spreadEven(total, of)
+    .map((count, index) => ({ count, index }))
+    .filter((b) => b.count > 0);
+  return { batches, of };
+}
+
+/**
+ * How many parts the book (or the pages asked for) needs so each batch reads its
+ * pages whole (rag/book_tools.py /local/book-plan). 1 when the server cannot tell.
+ */
+export async function bookSlices(book: BookSource): Promise<number> {
+  // Tried twice. Guessing 1 part would read only the start of a long book, so a
+  // failure stops the build with a message instead (owner rule: every page is read).
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const q = new URLSearchParams({ id: book.id, pages: book.pages ?? "" });
+      const res = await fetch(`${AI_BASE}/local/book-plan?${q}`, { signal: AbortSignal.timeout(120_000) });
+      if (res.ok) {
+        const n = ((await res.json()) as { slices?: unknown }).slices;
+        if (typeof n === "number" && Number.isInteger(n) && n >= 1) return Math.min(n, 200);
+      }
+    } catch {
+      // try again once
+    }
+  }
+  throw new Error("Could not measure the book to split it into parts, so it cannot be read in full. Check that the local AI server is running and try again.");
+}
+
 /** Runs `jobs` at most `limit` at a time; settles every job. */
 async function inWaves<T>(jobs: (() => Promise<T>)[], limit: number): Promise<PromiseSettledResult<T>[]> {
   const out: PromiseSettledResult<T>[] = [];
@@ -259,6 +318,32 @@ export async function generateQuestions(p: {
   return qs;
 }
 
+/** Review rounds a test gets: find repeats, replace them, look again. */
+const MAX_REVIEWS = 3;
+
+/** A question as the repeat review reads it: the prompt, with the choices of a multiple-choice question. */
+export function reviewText(q: TestQuestion): string {
+  return q.type === "mc" ? `${q.prompt} (choices: ${q.choices.join("; ")})` : q.prompt;
+}
+
+/**
+ * The final repeat review (rag/learn.py /learn/unique): the AI reads the whole
+ * test at once and names the questions that test the same idea, rule, example or
+ * calculation as an earlier one, even in other words or with other numbers.
+ * Returns the indexes to drop, or null when the review could not run.
+ */
+export async function findRepeats(questions: TestQuestion[]): Promise<number[] | null> {
+  if (questions.length < 2) return [];
+  try {
+    const data = await postLearn("/learn/unique", { questions: questions.map(reviewText) }, TIMEOUT_MS);
+    const drop = data.drop;
+    if (!Array.isArray(drop)) return null;
+    return drop.filter((i): i is number => Number.isInteger(i) && i >= 0 && i < questions.length);
+  } catch {
+    return null;
+  }
+}
+
 export async function gradeShortAnswer(p: {
   question: string;
   modelAnswer: string;
@@ -308,14 +393,16 @@ export async function buildDeckCards(
 
   // With a book: the batches go out together, each on its own share of the pages
   // (the local server reads them), then the gaps are topped up the usual way.
+  let parts = 1;
   if (book) {
-    const counts = splitEven(total, Math.ceil(total / CARDS_PER_CALL));
+    const { batches, of } = planBookCardBatches(total, await bookSlices(book));
+    parts = of;
     let firstError: unknown = null;
     await inWaves(
-      counts.map((count, index) => async () => {
+      batches.map(({ count, index }) => async () => {
         if (hooks.shouldStop?.()) return;
         try {
-          addCards(await generateCards(request, count, [], book, { index, of: counts.length }));
+          addCards(await generateCards(request, count, [], book, { index, of }));
           hooks.onProgress?.([...made]);
         } catch (err) {
           firstError ??= err;
@@ -327,10 +414,13 @@ export async function buildDeckCards(
   }
 
   let empty = 0;
+  let round = 0;
   while (made.length < total && empty < MAX_EMPTY_BATCHES) {
     if (hooks.shouldStop?.()) break;
     const n = Math.min(CARDS_PER_CALL, total - made.length);
-    const batch = await generateCards(request, n, clipAvoid(made.map((c) => c.front)), book);
+    // A book top-up reads the next part of the book in turn, not always the first.
+    const slice = book ? { index: round++ % parts, of: parts } : undefined;
+    const batch = await generateCards(request, n, clipAvoid(made.map((c) => c.front)), book, slice);
     const added = addCards(batch);
     empty = added === 0 ? empty + 1 : 0;
     hooks.onProgress?.([...made]);
@@ -354,53 +444,80 @@ export async function buildTestQuestions(
 ): Promise<TestQuestion[]> {
   const mcs: TestQuestion[] = [];
   const shorts: TestQuestion[] = [];
-  const seen = new Set<string>();
+  // Every question must be unique: a repeat in other words, with the same numbers or
+  // the same choices, is dropped here, and the top-up batches below replace it.
+  const unique = new UniqueQuestions();
   const addQuestions = (batch: TestQuestion[]): number => {
     let added = 0;
     for (const q of batch) {
-      const k = key(q.prompt);
       const bucket = q.type === "mc" ? mcs : shorts;
       const cap = q.type === "mc" ? mcTotal : shortTotal;
-      if (!k || seen.has(k) || bucket.length >= cap) continue;
-      seen.add(k);
+      if (bucket.length >= cap) continue;
+      if (!unique.add({ prompt: q.prompt, choices: q.type === "mc" ? q.choices : undefined })) continue;
       bucket.push(q);
       added += 1;
     }
     return added;
   };
 
-  // With a book: all batches at once, each on its own share of the pages.
+  // With a book: one batch per part of the book, so every page is read, all at once.
+  let parts = 1;
   if (source.book) {
-    const plan = planQuestionBatches(mcTotal, shortTotal);
+    const { batches, of } = planBookQuestionBatches(mcTotal, shortTotal, await bookSlices(source.book));
+    parts = of;
     let firstError: unknown = null;
     await inWaves(
-      plan.map((b, index) => async () => {
+      batches.map((b) => async () => {
         if (hooks.shouldStop?.()) return;
         try {
-          addQuestions(await generateQuestions({ ...source, mcCount: b.mc, shortCount: b.short, slice: { index, of: plan.length } }));
+          addQuestions(await generateQuestions({ ...source, mcCount: b.mc, shortCount: b.short, slice: { index: b.index, of } }));
           hooks.onProgress?.([...mcs, ...shorts]);
         } catch (err) {
           firstError ??= err;
         }
       }),
-      PARALLEL_BATCHES,
+      Math.max(1, batches.length), // every batch of the test goes out at once
     );
     if (mcs.length + shorts.length === 0 && firstError) throw firstError;
   }
 
-  let empty = 0;
-  while ((mcs.length < mcTotal || shorts.length < shortTotal) && empty < MAX_EMPTY_BATCHES) {
+  let round = 0;
+  // Every prompt seen so far, dropped repeats included, so a top-up never brings one back.
+  const dropped: string[] = [];
+  const topUp = async () => {
+    let empty = 0;
+    while ((mcs.length < mcTotal || shorts.length < shortTotal) && empty < MAX_EMPTY_BATCHES) {
+      if (hooks.shouldStop?.()) break;
+      const { mc, short } = nextQuestionBatch(mcTotal - mcs.length, shortTotal - shorts.length);
+      const batch = await generateQuestions({
+        ...source,
+        mcCount: mc,
+        shortCount: short,
+        // A book top-up reads the next part of the book in turn, not always the first.
+        ...(source.book ? { slice: { index: round++ % parts, of: parts } } : {}),
+        avoid: clipAvoid([...dropped, ...mcs, ...shorts].map((q) => (typeof q === "string" ? q : q.prompt))),
+      });
+      const added = addQuestions(batch);
+      empty = added === 0 ? empty + 1 : 0;
+      hooks.onProgress?.([...mcs, ...shorts]);
+    }
+  };
+  await topUp();
+
+  // Every question must be unique (owner rule): the AI reviews the whole test for
+  // questions that test the same idea, the repeats go, and new questions replace
+  // them. The last round only removes, so no unreviewed question is left.
+  for (let review = 0; review < MAX_REVIEWS; review++) {
     if (hooks.shouldStop?.()) break;
-    const { mc, short } = nextQuestionBatch(mcTotal - mcs.length, shortTotal - shorts.length);
-    const batch = await generateQuestions({
-      ...source,
-      mcCount: mc,
-      shortCount: short,
-      avoid: clipAvoid([...mcs, ...shorts].map((q) => q.prompt)),
-    });
-    const added = addQuestions(batch);
-    empty = added === 0 ? empty + 1 : 0;
+    const all = [...mcs, ...shorts];
+    const drop = await findRepeats(all);
+    if (!drop || drop.length === 0) break;
+    const gone = new Set(drop.map((i) => all[i]));
+    for (const q of gone) dropped.push(q.prompt);
+    mcs.splice(0, mcs.length, ...mcs.filter((q) => !gone.has(q)));
+    shorts.splice(0, shorts.length, ...shorts.filter((q) => !gone.has(q)));
     hooks.onProgress?.([...mcs, ...shorts]);
+    if (review < MAX_REVIEWS - 1) await topUp();
   }
   return [...mcs, ...shorts];
 }
@@ -464,6 +581,38 @@ export function parseStoredQuestions(json: string): TestQuestion[] {
   } catch {
     return [];
   }
+}
+
+const isScore = (x: unknown): x is Score => x === 0 || x === 0.5 || x === 1;
+
+/**
+ * Answers as stored in Convex (learnDrafts.answers is a JSON string), for a test
+ * with `count` questions. Keeps only question indexes inside the test and fields
+ * of the right type, so an old or damaged draft can never break the page.
+ */
+export function parseStoredResponses(json: string, count: number): Record<number, QuestionResponse> {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(json);
+  } catch {
+    return {};
+  }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out: Record<number, QuestionResponse> = {};
+  for (const [k, value] of Object.entries(raw as Record<string, unknown>)) {
+    const i = Number(k);
+    if (!Number.isInteger(i) || i < 0 || i >= count || !value || typeof value !== "object") continue;
+    const v = value as Record<string, unknown>;
+    const r: QuestionResponse = {};
+    if (Number.isInteger(v.choice)) r.choice = v.choice as number;
+    if (typeof v.revealed === "boolean") r.revealed = v.revealed;
+    if (typeof v.text === "string") r.text = v.text;
+    if (isScore(v.selfScore)) r.selfScore = v.selfScore;
+    if (isScore(v.aiScore)) r.aiScore = v.aiScore;
+    if (typeof v.aiFeedback === "string") r.aiFeedback = v.aiFeedback;
+    if (Object.keys(r).length > 0) out[i] = r;
+  }
+  return out;
 }
 
 /** A bounded count from Convex (learn.ts COUNT_CAP): "1,000+" once it reaches the cap. */

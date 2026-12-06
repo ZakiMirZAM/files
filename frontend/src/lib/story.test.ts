@@ -14,6 +14,8 @@ import { EM_DASH } from "./copyHygiene.test-helper";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SPEC = readFileSync(join(HERE, "..", "..", "..", "docs", "plans", "2026-09-27-story-dcf-plan.md"), "utf8");
 const PAGE = readFileSync(join(HERE, "..", "pages", "IndividualPage.tsx"), "utf8");
+// The story, forecast and price-deck mounts live in the Valuation section.
+const SECTION = readFileSync(join(HERE, "..", "components", "individual", "ValuationSection.tsx"), "utf8");
 const group = (t: string) => QUALITATIVE_QUESTIONS.individual.find((g) => g.title === t)!;
 const IDS = ["indiv.story.market", "indiv.story.new_customers", "indiv.story.size", "indiv.story.edge",
              "indiv.story.growth_cost", "indiv.story.outside_forces", "indiv.story.end",
@@ -89,7 +91,7 @@ describe("buildPriceDeck", () => {
     expect(buildPriceDeck("")).toEqual([]);
   });
   it("renders the filled deck beside the Reverse DCF", () => {
-    expect(PAGE).toMatch(/groups=\{priceDeck\}/);
+    expect(SECTION).toMatch(/groups=\{priceDeck\}/);
   });
 });
 
@@ -262,6 +264,6 @@ describe("the story's valuation", () => {
 
 describe("the FCFF story switch", () => {
   it("the forecast reads the story under the route ticker", () => {
-    expect(PAGE).toMatch(/<ForecastSection[^>]*scopeKey=\{ticker\}/);
+    expect(SECTION).toMatch(/<ForecastSection[^>]*scopeKey=\{ticker\}/);
   });
 });

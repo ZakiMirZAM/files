@@ -22,7 +22,7 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
 
   if (!ri.applicable) {
     return (
-      <section className="animate-fade-up">
+      <div>
         <SectionHead recommended={false} />
         <div className="panel-soft p-5 text-sm text-white/55">
           {ri.reason ?? "Residual income could not be computed for this company."}
@@ -30,7 +30,7 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
             <span className="ml-2 font-mono text-white/70">Actual P/B {x(ri.actualPB)}.</span>
           )}
         </div>
-      </section>
+      </div>
     );
   }
 
@@ -46,14 +46,14 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
   const cheap = pb?.verdict === "cheap vs ROE";
 
   return (
-    <section className="animate-fade-up">
+    <div>
       <SectionHead recommended={!!ri.recommended} />
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         {/* Bridge + P/B–ROE anchor */}
         <div className="lg:col-span-2 space-y-4">
           <div className="panel-soft p-5">
-            <p className="eyebrow mb-4">Valuation Bridge (per share)</p>
+            <h4 className="font-display text-lg font-semibold text-white mb-4">Valuation Bridge (per share)</h4>
             <dl className="space-y-2 text-sm">
               <BridgeRow label="Book value / share (BVPS₀)" value={ps(ri.bvps0)} />
               <BridgeRow label="+ PV of residual income" value={ps(sumPv(ri))} />
@@ -74,7 +74,7 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
 
           {/* P/B vs ROE anchor */}
           <div className="panel-soft p-5">
-            <p className="eyebrow mb-3">P/B vs ROE anchor</p>
+            <h4 className="font-display text-lg font-semibold text-white mb-3">P/B vs ROE anchor</h4>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <Stat k="ROE (used)" v={rate(pb?.roe ?? ri.roeUsed)} />
               <Stat k="Cost of equity" v={rate(pb?.costOfEquity ?? ri.costOfEquity)} />
@@ -92,7 +92,7 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
 
         {/* Projection table */}
         <div className="lg:col-span-3 panel-soft p-5">
-          <p className="eyebrow mb-4">Projected Residual Income (per share)</p>
+          <h4 className="font-display text-lg font-semibold text-white mb-4">Projected Residual Income (per share)</h4>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
             <Stat k="Ke" v={rate(ri.costOfEquity)} />
             <Stat k="ROE current" v={rate(ri.roeCurrent)} />
@@ -105,11 +105,11 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
                 <thead>
                   <tr>
                     <th className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[120px]">
-                      <span className="label">Line</span>
+                      <span className="text-sm font-medium text-white">Line</span>
                     </th>
                     {ri.rows.map((r) => (
                       <th key={r.year} className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[64px]">
-                        <span className="text-[0.7rem] font-mono text-white/55">Y{r.year}</span>
+                        <span className="text-[0.76rem] font-mono text-white">Y{r.year}</span>
                       </th>
                     ))}
                   </tr>
@@ -140,7 +140,7 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
           )}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -152,9 +152,9 @@ function sumPv(ri: ResidualIncome): number | null {
 function SectionHead({ recommended }: { recommended: boolean }) {
   return (
     <header className="mb-5">
-      <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+      <h3 className="font-display text-xl md:text-2xl font-semibold text-white">
         Residual Income &amp; P/B–ROE {recommended && <span className="text-gold/70 text-lg">· recommended</span>}
-      </h2>
+      </h3>
       <DefinitionLink number={73} prominent className="mt-3">How residual income and justified P/B work</DefinitionLink>
     </header>
   );
@@ -172,7 +172,7 @@ function BridgeRow({ label, value }: { label: string; value: string }) {
 function Stat({ k, v }: { k: string; v: string }) {
   return (
     <div className="panel-soft px-3 py-2">
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/40">{k}</p>
+      <p className="text-sm text-white leading-snug">{k}</p>
       <p className="font-mono text-[0.8rem] text-white/85 mt-0.5">{v}</p>
     </div>
   );

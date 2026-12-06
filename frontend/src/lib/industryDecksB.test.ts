@@ -325,19 +325,22 @@ describe("buildEvolutionSentences", () => {
 describe("buildEvolutionDeck", () => {
   const deck = buildEvolutionDeck(EVOLUTION_SEMICONDUCTORS, "", ENV);
 
-  it("has five questions under the evolution title", () => {
+  it("has eight questions under the evolution title, the drivers before the closing one", () => {
     expect(deck[0].title).toBe(EVOLUTION_DECK_TITLE);
     expect(deck[0].questions.map((q) => q.id)).toEqual([
       "ind.evolve.1",
       "ind.evolve.2",
       "ind.evolve.3",
       "ind.evolve.4",
+      "ind.evolve.6",
+      "ind.evolve.7",
+      "ind.evolve.8",
       "ind.evolve.5",
     ]);
   });
 
   it("carries the life-cycle objections inside the closing question", () => {
-    expect(deck[0].questions[4].text).toContain(EVOLUTION_COPY.lifeCycleNote);
+    expect(deck[0].questions[7].text).toContain(EVOLUTION_COPY.lifeCycleNote);
   });
 
   it("puts all six sentences in the AI context", () => {

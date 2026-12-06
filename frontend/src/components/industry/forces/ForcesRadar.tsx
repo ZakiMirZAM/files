@@ -1,6 +1,8 @@
 // Radar chart of the reader's own five ratings (recharts RadarChart).
 // Nothing drawn until at least one rating exists. Five fixed axes.
 // No fill colour implying good or bad. Accessible text alternative.
+// A second, dashed outline shows the reader's five-years-out ratings, drawn
+// only once at least one of those exists.
 
 import {
   RadarChart,
@@ -9,11 +11,13 @@ import {
   Radar,
   ResponsiveContainer,
 } from "recharts";
+import { FIVE_YEARS_OUT } from "../../../lib/forceForecastCopy";
 
 type ForceKey = "entry" | "rivalry" | "substitutes" | "buyers" | "suppliers";
 
 interface ForcesRadarProps {
   ratings: Partial<Record<ForceKey, number>>;
+  futureRatings?: Partial<Record<ForceKey, number>>;
 }
 
 const AXES: { key: ForceKey; label: string }[] = [
@@ -24,19 +28,24 @@ const AXES: { key: ForceKey; label: string }[] = [
   { key: "suppliers", label: "Suppliers" },
 ];
 
-export function ForcesRadar({ ratings }: ForcesRadarProps) {
-  const hasAny = AXES.some((a) => ratings[a.key] != null);
-  if (!hasAny) return null;
+const listed = (r: Partial<Record<ForceKey, number>>) =>
+  AXES.filter((a) => r[a.key] != null)
+    .map((a) => `${a.label}: ${r[a.key]}`)
+    .join("; ");
+
+export function ForcesRadar({ ratings, futureRatings = {} }: ForcesRadarProps) {
+  const hasNow = AXES.some((a) => ratings[a.key] != null);
+  const hasFuture = AXES.some((a) => futureRatings[a.key] != null);
+  if (!hasNow && !hasFuture) return null;
+  // The dashed outline needs all five: an unrated axis would plot at the
+  // centre and read as a rating of 0. Until then the ratings are listed.
+  const futureComplete = AXES.every((a) => futureRatings[a.key] != null);
 
   const data = AXES.map((a) => ({
     axis: a.label,
     value: ratings[a.key] ?? 0,
+    future: futureRatings[a.key] ?? 0,
   }));
-
-  // Accessible text alternative listing the ratings.
-  const textAlt = AXES.filter((a) => ratings[a.key] != null)
-    .map((a) => `${a.label}: ${ratings[a.key]}`)
-    .join("; ");
 
   return (
     <div className="mt-6">
@@ -49,18 +58,45 @@ export function ForcesRadar({ ratings }: ForcesRadarProps) {
               dataKey="axis"
               tick={{ fill: "rgba(255,255,255,0.55)", fontSize: 11 }}
             />
-            <Radar
-              dataKey="value"
-              stroke="rgba(212,175,55,0.7)"
-              fill="rgba(212,175,55,0.08)"
-              strokeWidth={1.5}
-              dot={{ r: 3, fill: "rgba(212,175,55,0.9)" }}
-            />
+            {hasNow && (
+              <Radar
+                dataKey="value"
+                stroke="rgba(212,175,55,0.7)"
+                fill="rgba(212,175,55,0.08)"
+                strokeWidth={1.5}
+                dot={{ r: 3, fill: "rgba(212,175,55,0.9)" }}
+              />
+            )}
+            {futureComplete && (
+              <Radar
+                dataKey="future"
+                stroke="rgba(255,255,255,0.55)"
+                fill="none"
+                strokeWidth={1.5}
+                strokeDasharray="4 3"
+                dot={{ r: 2.5, fill: "rgba(255,255,255,0.7)" }}
+              />
+            )}
           </RadarChart>
         </ResponsiveContainer>
       </div>
+      {futureComplete && (
+        <p className="text-[0.7rem] text-white/50 text-center mt-1">
+          <span className="text-gold">Solid: today</span>
+          <span className="mx-2">·</span>
+          <span>Dashed: {FIVE_YEARS_OUT.toLowerCase()}</span>
+        </p>
+      )}
+      {hasFuture && !futureComplete && (
+        <p className="text-[0.7rem] text-white/50 text-center mt-1">
+          {FIVE_YEARS_OUT}: {listed(futureRatings)}. The dashed outline appears once all five are rated.
+        </p>
+      )}
       {/* Screen reader text */}
-      <p className="sr-only">{`Force ratings: ${textAlt}`}</p>
+      <p className="sr-only">
+        {`Force ratings today: ${listed(ratings) || "none"}.`}
+        {hasFuture ? ` ${FIVE_YEARS_OUT}: ${listed(futureRatings)}.` : ""}
+      </p>
     </div>
   );
 }

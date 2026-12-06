@@ -168,13 +168,13 @@ function NumbersSwitch({ storyKey, mode }: { storyKey: string; mode: StoryMode }
 
 function ForecastFrame({ switcher, children }: { switcher?: ReactNode; children: ReactNode }) {
   return (
-    <article className="panel p-6 md:p-8 animate-fade-up">
+    <div>
       <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">FCFF Firm Valuation</h2>
+        <h3 className="font-display text-xl md:text-2xl font-semibold text-white">FCFF Firm Valuation</h3>
         {switcher}
       </header>
       {children}
-    </article>
+    </div>
   );
 }
 
@@ -299,9 +299,9 @@ function ForecastView({
   ];
 
   return (
-    <article className="panel p-6 md:p-8 animate-fade-up">
+    <div>
       <header className="mb-6">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">FCFF Firm Valuation</h2>
+        <h3 className="font-display text-xl md:text-2xl font-semibold text-white">FCFF Firm Valuation</h3>
         <DefinitionLink number={71} prominent className="mt-3">How the FCFF model and WACC work</DefinitionLink>
         {switcher}
       </header>
@@ -312,7 +312,7 @@ function ForecastView({
 
       {storyChecks && (
         <div className="panel-soft p-5 mb-6">
-          <p className="eyebrow mb-2">Model Structure</p>
+          <h4 className="font-display text-lg font-semibold text-white mb-2">Model Structure</h4>
           <p className="text-sm text-white/75">
             <MetricTerm metric="Number of stages" resolve={() => 883} asSpan />
             {`: ${stageShapeLabel(storyChecks.stages.used)}`}
@@ -323,7 +323,7 @@ function ForecastView({
       {/* Model structure: selection rationale + the stage toggle + warnings */}
       {sel && (
         <div className="panel-soft p-5 mb-6">
-          <p className="eyebrow mb-3">Model Structure</p>
+          <h4 className="font-display text-lg font-semibold text-white mb-3">Model Structure</h4>
           <StageToggle
             ticker={ticker}
             variants={sel.stageVariants}
@@ -356,7 +356,7 @@ function ForecastView({
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-4">
         {assumptions.map(({ k, v, calc }) => (
           <div key={k} className="panel-soft px-3 py-2.5">
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/40"><MetricTerm metric={k} asSpan calculation={calc} /></p>
+            <p className="text-sm text-white leading-snug"><MetricTerm metric={k} asSpan calculation={calc} /></p>
             <p className="font-mono text-[0.8rem] text-white/85 mt-0.5">{v}</p>
           </div>
         ))}
@@ -379,7 +379,7 @@ function ForecastView({
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         {/* Valuation bridge */}
         <div className="lg:col-span-2 panel-soft p-5">
-          <p className="eyebrow mb-4">Valuation Bridge</p>
+          <h4 className="font-display text-lg font-semibold text-white mb-4">Valuation Bridge</h4>
           <dl className="space-y-2 text-sm">
             <BridgeRow label="PV of explicit FCFF" value={money(view.pvExplicit)} />
             <BridgeRow label="+ PV of terminal value" value={money(view.pvTerminal)} />
@@ -434,7 +434,7 @@ function ForecastView({
 
         {/* Projected statements */}
         <div className="lg:col-span-3 panel-soft p-5">
-          <p className="eyebrow mb-4">Projected Statements</p>
+          <h4 className="font-display text-lg font-semibold text-white mb-4">Projected Statements</h4>
           {!showProjections ? (
             <div className="space-y-3">
               <p className="text-sm text-white/65 leading-relaxed">{PROJECTIONS_COPY.gate}</p>
@@ -457,11 +457,11 @@ function ForecastView({
                 <thead>
                   <tr>
                     <th scope="col" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[150px]">
-                      <span className="label">Line</span>
+                      <span className="text-sm font-medium text-white">Line</span>
                     </th>
                     {viewYears.map((y) => (
                       <th key={y} scope="col" className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[72px]">
-                        <span className="text-[0.7rem] font-mono text-white/55">{y}</span>
+                        <span className="text-[0.76rem] font-mono text-white">{y}</span>
                       </th>
                     ))}
                   </tr>
@@ -525,17 +525,17 @@ function ForecastView({
 
       {/* Sensitivity */}
       <div className="mt-6">
-        <p className="eyebrow mb-3">Sensitivity · intrinsic value / share</p>
+        <h4 className="font-display text-lg font-semibold text-white mb-3">Sensitivity · intrinsic value / share</h4>
         <div className="overflow-x-auto">
           <table className="border-collapse text-sm" style={{ minWidth: 480 }}>
             <thead>
               <tr>
                 <th className="px-3 py-2 text-left border-b border-r border-gold/15">
-                  <span className="text-[0.65rem] uppercase tracking-wider text-white/40">WACC ＼ Growth</span>
+                  <span className="text-sm font-medium text-white">WACC ＼ Growth</span>
                 </th>
                 {f.sensitivity.growthAxis.map((g, gi) => (
                   <th key={gi} className={cn("px-3 py-2 text-right border-b border-gold/10 min-w-[78px]", gi === 2 && "bg-gold/5")}>
-                    <span className="text-[0.7rem] font-mono text-white/60">{(g * 100).toFixed(3)}%</span>
+                    <span className="text-[0.76rem] font-mono text-white">{(g * 100).toFixed(3)}%</span>
                   </th>
                 ))}
               </tr>
@@ -544,7 +544,7 @@ function ForecastView({
               {f.sensitivity.matrix.map((row, wi) => (
                 <tr key={wi}>
                   <th scope="row" className={cn("px-3 py-2 text-left border-b border-r border-gold/10", wi === 2 && "bg-gold/5")}>
-                    <span className="text-[0.7rem] font-mono text-white/60">{(f.sensitivity.waccAxis[wi] * 100).toFixed(3)}%</span>
+                    <span className="text-[0.76rem] font-mono text-white">{(f.sensitivity.waccAxis[wi] * 100).toFixed(3)}%</span>
                   </th>
                   {row.map((cell, gi) => (
                     <td
@@ -565,7 +565,7 @@ function ForecastView({
           </table>
         </div>
       </div>
-    </article>
+    </div>
   );
 }
 
@@ -587,7 +587,7 @@ function Tile({ k, v, hi }: { k: string; v: string; hi?: boolean }) {
         hi && "border-gold/40 bg-gold/[0.06]",
       )}
     >
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/40 leading-tight"><MetricTerm metric={k} asSpan /></p>
+      <p className="text-sm text-white leading-snug"><MetricTerm metric={k} asSpan /></p>
       <p className="font-mono text-[0.78rem] text-white/85 mt-0.5">{v}</p>
     </div>
   );
@@ -628,7 +628,7 @@ function GrowthUsedPanel({
   }
   return (
     <div className="panel-soft p-4 mb-6 space-y-3">
-      <p className="eyebrow">Growth Used</p>
+      <h4 className="font-display text-lg font-semibold text-white">Growth Used</h4>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         {tiles.map((t) => <Tile key={t.k} {...t} />)}
       </div>
@@ -698,7 +698,7 @@ function StableReturnPanel({ sel }: { sel: ValuationSelection }) {
   const source = sel.roicStableSource ? STABLE_RETURN_SOURCE[sel.roicStableSource] : undefined;
   return (
     <div className="panel-soft p-4 mb-6 space-y-3">
-      <p className="eyebrow">Return on New Capital</p>
+      <h4 className="font-display text-lg font-semibold text-white">Return on New Capital</h4>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         {tiles.map((t) => <Tile key={t.k} {...t} />)}
       </div>
@@ -741,9 +741,9 @@ function WaccBuildPanel({ build: b, location: loc }: { build: WaccBuild; locatio
   ];
   return (
     <div className="panel-soft p-4 mb-6">
-      <p className="eyebrow mb-3 inline-flex items-center gap-2">
+      <h4 className="font-display text-lg font-semibold text-white mb-3 inline-flex items-center gap-2">
         <Scale className="w-4 h-4" /> Cost of Capital · true WACC
-      </p>
+      </h4>
       {loc?.adjusted && (
         <p className="text-xs text-white/55 leading-snug mb-3">
           Rates for {loc.country ?? "this company"} in {loc.currency ?? "its reporting currency"}: the
@@ -761,7 +761,7 @@ function WaccBuildPanel({ build: b, location: loc }: { build: WaccBuild; locatio
               hi && "border-gold/40 bg-gold/[0.06]",
             )}
           >
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/40 leading-tight"><MetricTerm metric={k} asSpan calculation={calc} /></p>
+            <p className="text-sm text-white leading-snug"><MetricTerm metric={k} asSpan calculation={calc} /></p>
             <p className="font-mono text-[0.78rem] text-white/85 mt-0.5">{v}</p>
           </div>
         ))}

@@ -85,19 +85,39 @@ def test_parse_rejects_duplicates_and_non_finite_values_and_drops_unknown_keys()
     extra = {**GOOD, "rows": [{**GOOD["rows"][0], "verification": {"status": "verified"}},
                               {"input": "somethingElse"}] + GOOD["rows"][1:]}
     out = story_inputs.parse_story_output(json.dumps(extra))
-    assert len(out["rows"]) == 9 and "verification" not in out["rows"][0]
+    assert len(out["rows"]) == 10 and "verification" not in out["rows"][0]
+
+def _row(name, value):
+    rows = [{**r, "value": value} if r["input"] == name else r for r in GOOD["rows"]]
+    out = story_inputs.parse_story_output(json.dumps({**GOOD, "rows": rows}))
+    return out and next(r for r in out["rows"] if r["input"] == name)
 
 def test_stage_count_row_takes_only_one_two_or_three():
     def stages(value):
-        rows = [{**r, "value": value} if r["input"] == "stages" else r for r in GOOD["rows"]]
-        out = story_inputs.parse_story_output(json.dumps({**GOOD, "rows": rows}))
-        return out and out["rows"][-1]
+        return _row("stages", value)
     assert stages(2)["value"] == 2 and stages(2)["unit"] == "count" and stages(2)["input"] == "stages"
     assert stages(3.0)["value"] == 3 and isinstance(stages(3.0)["value"], int)
     for off in (0, 4, 2.5, -1, None):
         assert stages(off)["value"] is None, off         # the row stays, with no count
     assert stages("2") is None                           # still a malformed value
     assert "stages is \"count\"" in server_prompt() and "exactly 1, 2 or 3" in server_prompt()
+
+def test_growth_years_is_the_tenth_row_a_whole_number_from_0_to_20():
+    assert story_inputs.INPUT_NAMES[-1] == "growthYears" and len(story_inputs.INPUT_NAMES) == 10
+    out = story_inputs.parse_story_output(json.dumps(GOOD))
+    assert out["rows"][-1]["input"] == "growthYears" and out["rows"][-1]["unit"] == "years"
+    assert _row("growthYears", 10)["value"] == 10
+    assert _row("growthYears", 0)["value"] == 0 and _row("growthYears", 20)["value"] == 20
+    assert _row("growthYears", 15.0)["value"] == 15 and isinstance(_row("growthYears", 15.0)["value"], int)
+    for off in (21, -1, 7.5, None):
+        assert _row("growthYears", off)["value"] is None, off   # the row stays, with no years
+    assert _row("growthYears", "10") is None                    # a malformed value rejects the output
+    assert _row("growthYears", True) is None
+    nine = {**GOOD, "rows": [r for r in GOOD["rows"] if r["input"] != "growthYears"]}
+    assert story_inputs.parse_story_output(json.dumps(nine)) is None
+    prompt = server_prompt()
+    assert "exactly ten objects" in prompt and "stages, growthYears." in prompt
+    assert 'growthYears is "years", a whole number from 0 to 20.' in prompt
 
 def server_prompt():
     server = pytest.importorskip("server", reason="claude_agent_sdk not installed")
@@ -168,7 +188,7 @@ def test_handler_runs_the_story_prompt_on_vault_search_only(monkeypatch):
         return json.dumps(GOOD), []
     monkeypatch.setattr(server, "run_agent", fake)
     status, body = call({"ticker": "RACE", "company": "Ferrari", "answers": ANSWERS, "data": BLOCK})
-    assert status == 200 and len(body["rows"]) == 9
+    assert status == 200 and len(body["rows"]) == 10
     assert all(r["verification"]["status"] in {"verified", "flagged", "unchecked", "unavailable"} for r in body["rows"])
     rep = body["rows"][0]["verification"]["report"]
     assert rep is None or "flagged" in rep          # this route ships the report unstripped

@@ -3,8 +3,11 @@
 // tables, ordered/unordered lists, horizontal rules, and paragraphs (with inline
 // **bold** / *italic* / `code`). It is intentionally small and self-contained so
 // the verbatim definition text renders faithfully without adding a dependency.
+// LaTeX (for AI answers): a display block between $$ ... $$ or \[ ... \], and
+// inline math between \( ... \). A single $ is never math, so "$1.20" stays text.
 
 export type MdBlock =
+  | { type: "math"; tex: string }
   | { type: "heading"; level: number; text: string }
   | { type: "paragraph"; text: string }
   | { type: "ul"; items: string[] }
@@ -16,6 +19,13 @@ const HEADING_RE = /^(#{1,6})\s+(.*)$/;
 const HR_RE = /^(-{3,}|\*{3,}|_{3,})$/;
 const UL_RE = /^[-*+]\s+(.*)$/;
 const OL_NUM_RE = /^(\d+)\.\s+(.*)$/;
+/** Display-math delimiters: [opening, closing]. */
+const DISPLAY_MATH: [string, string][] = [
+  ["$$", "$$"],
+  ["\\[", "\\]"],
+];
+/** Lines scanned for a display-math closing delimiter before giving up. */
+export const MAX_DISPLAY_MATH_LINES = 200;
 
 /** A table separator row, e.g. `| --- | :--: |` (only pipes, dashes, colons, spaces). */
 function isTableSeparator(line: string): boolean {
@@ -49,6 +59,37 @@ export function parseMarkdown(md: string): MdBlock[] {
     if (line.trim() === "") {
       i++;
       continue;
+    }
+
+    // Display math: $$ ... $$ or \[ ... \], on one line or across several.
+    const open = DISPLAY_MATH.find(([o]) => line.trim().startsWith(o));
+    if (open) {
+      const [o, close] = open;
+      const parts: string[] = [];
+      let rest = line.trim().slice(o.length);
+      let j = i;
+      let closed = false;
+      for (;;) {
+        const t = rest.trimEnd();
+        if (t.endsWith(close)) {
+          parts.push(t.slice(0, -close.length));
+          closed = true;
+          break;
+        }
+        parts.push(rest);
+        j++;
+        // Give up after MAX_DISPLAY_MATH_LINES so an unclosed $$ cannot make the
+        // parse quadratic; the opening line then falls through as plain text.
+        if (j >= lines.length || j - i >= MAX_DISPLAY_MATH_LINES) break;
+        rest = lines[j];
+      }
+      if (closed) {
+        const tex = parts.join("\n").trim();
+        if (tex) blocks.push({ type: "math", tex });
+        i = j + 1;
+        continue;
+      }
+      // No closing delimiter: fall through and treat the line as ordinary text.
     }
 
     // Heading.
@@ -110,6 +151,7 @@ export function parseMarkdown(md: string): MdBlock[] {
       const l = lines[i].trimEnd();
       if (
         l.trim() === "" ||
+        (para.length > 0 && DISPLAY_MATH.some(([o]) => l.trim().startsWith(o))) ||
         HEADING_RE.test(l) ||
         HR_RE.test(l.trim()) ||
         UL_RE.test(l) ||
@@ -132,20 +174,26 @@ export type InlineToken =
   | { kind: "text"; value: string }
   | { kind: "bold"; value: string }
   | { kind: "italic"; value: string }
-  | { kind: "code"; value: string };
+  | { kind: "code"; value: string }
+  | { kind: "math"; value: string }
+  /** A source tag such as [S:bcd] (lib/sourceLinks.ts); `value` is the letters. */
+  | { kind: "source"; value: string };
 
-/** Tokenize inline emphasis. Handles **bold**, *italic*, and `code`. */
+/** Tokenize inline emphasis. Handles \( math \), **bold**, *italic*, and `code`. */
 export function parseInline(text: string): InlineToken[] {
   const tokens: InlineToken[] = [];
-  // Order matters: bold (**) before italic (*).
-  const re = /(\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`)/g;
+  // Order matters: math first (its * and _ are LaTeX), then bold (**) before italic (*).
+  // Math is bounded to 2000 non-newline characters so an unclosed \( stays linear.
+  const re = /(\\\(([^\n]{1,2000}?)\\\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`|\[S:([a-z]{1,7})\])/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) tokens.push({ kind: "text", value: text.slice(last, m.index) });
-    if (m[2] !== undefined) tokens.push({ kind: "bold", value: m[2] });
-    else if (m[3] !== undefined) tokens.push({ kind: "italic", value: m[3] });
-    else if (m[4] !== undefined) tokens.push({ kind: "code", value: m[4] });
+    if (m[2] !== undefined) tokens.push({ kind: "math", value: m[2] });
+    else if (m[3] !== undefined) tokens.push({ kind: "bold", value: m[3] });
+    else if (m[4] !== undefined) tokens.push({ kind: "italic", value: m[4] });
+    else if (m[5] !== undefined) tokens.push({ kind: "code", value: m[5] });
+    else if (m[6] !== undefined) tokens.push({ kind: "source", value: m[6] });
     last = m.index + m[0].length;
   }
   if (last < text.length) tokens.push({ kind: "text", value: text.slice(last) });

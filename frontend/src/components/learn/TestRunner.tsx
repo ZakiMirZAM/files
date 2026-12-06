@@ -1,9 +1,10 @@
 // A6: take one saved test. Each multiple-choice question has its own Check and
 // Show answer buttons, so the user never has to finish the whole test to see an
 // answer. A short answer is self-graded first; then the user may ask the AI to
-// grade it. Finishing saves the attempt and its score.
+// grade it. Finishing saves the attempt and its score. Unfinished answers are
+// saved to the account as a draft (learnDrafts) and restored after a reload.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { ArrowLeft, Check, RefreshCw, X } from "lucide-react";
 import { api } from "../../../convex/_generated/api";
@@ -13,6 +14,7 @@ import {
   formatScore,
   gradeShortAnswer,
   parseStoredQuestions,
+  parseStoredResponses,
   questionPoints,
   scoreTest,
   type McQuestion,
@@ -25,6 +27,9 @@ import { openAi } from "../../lib/aiPanelStore";
 import { testResultsPrompt, wrongAnswersPrompt, type BookSource } from "../../lib/localAi";
 import { AiChat } from "../AiChat";
 import { useLocalShelf } from "./BookPicker";
+
+/** How long after the last change the unfinished answers are saved to the account. */
+const DRAFT_DELAY_MS = 800;
 
 /** Every question of a finished test with its result, for the Socratic tutor debrief. */
 function resultLines(questions: TestQuestion[], responses: Record<number, QuestionResponse>) {
@@ -286,7 +291,52 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
   const shelf = useLocalShelf();
   const [debrief, setDebrief] = useState<{ key: string; label: string; question: string; book?: BookSource | null } | null>(null);
 
-  if (test === undefined) return <p className="text-sm text-white/55">Loading the test</p>;
+  // Draft: the answers so far live in the account, so a reload does not lose them.
+  const draft = useQuery(api.learnTests.getDraft, { testId });
+  const saveDraft = useMutation(api.learnTests.saveDraft);
+  const clearDraft = useMutation(api.learnTests.clearDraft);
+  const restored = useRef(false); // the draft was read into `responses` once
+  const dirty = useRef(false); // the user changed an answer since the last Finish or Retake
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inFlight = useRef<Promise<unknown> | null>(null);
+  const latest = useRef(responses); // the answers at the last render, for the unmount save
+  latest.current = responses;
+
+  // Leaving the test (Back) inside the save delay still saves the last change.
+  // Declared before the delay effect: its cleanup clears `timer`, and React runs
+  // unmount cleanups in declaration order.
+  useEffect(
+    () => () => {
+      if (timer.current && dirty.current) {
+        void saveDraft({ testId, answers: JSON.stringify(latest.current) }).catch(() => {});
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- unmount only
+    [],
+  );
+
+  useEffect(() => {
+    if (restored.current || draft === undefined || !test) return;
+    restored.current = true;
+    if (draft) setResponses(parseStoredResponses(draft.answers, questions.length));
+  }, [draft, test, questions.length]);
+
+  useEffect(() => {
+    // No draft save while Finish runs: it could land after the attempt deletes the
+    // draft. If Finish fails, `saving` turns false and the latest answers save.
+    if (!dirty.current || result || saving) return;
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      inFlight.current = saveDraft({ testId, answers: JSON.stringify(responses) }).catch(() => {});
+    }, DRAFT_DELAY_MS);
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = null;
+    };
+  }, [responses, result, saving, testId, saveDraft]);
+
+  // Wait for the draft too, so an answer given before it arrives is not overwritten.
+  if (test === undefined || (test && draft === undefined)) return <p className="text-sm text-white/55">Loading the test</p>;
   if (test === null) {
     return (
       <div className="space-y-3">
@@ -298,8 +348,10 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
     );
   }
 
-  const set = (i: number) => (next: ResponseUpdate) =>
+  const set = (i: number) => (next: ResponseUpdate) => {
+    dirty.current = true;
     setResponses((rs) => ({ ...rs, [i]: typeof next === "function" ? next(rs[i] ?? {}) : next }));
+  };
   const live = scoreTest(questions, responses);
   const unanswered = questions.filter((q, i) => {
     const r = responses[i];
@@ -311,8 +363,14 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
     setSaving(true);
     setError("");
     const s = scoreTest(questions, responses);
+    // A draft save still waiting or in flight must not land after the attempt
+    // deletes the draft, or the finished answers would come back on reload.
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    await inFlight.current;
     try {
       await saveAttempt({ testId, answers: JSON.stringify(responses), score: s.score, total: s.total });
+      dirty.current = false;
       setResult(s);
       if (test) {
         const score = formatScore(s.score, s.total);
@@ -331,6 +389,11 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
   }
 
   function retake() {
+    dirty.current = false;
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    // After any draft save in flight, so that save cannot bring the old answers back.
+    void Promise.resolve(inFlight.current).then(() => clearDraft({ testId })).catch(() => {});
     setResponses({});
     setResult(null);
     setDebrief(null);

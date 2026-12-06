@@ -1,4 +1,8 @@
 import type {
+  DcfLabDefaults,
+  DcfLabInputs,
+  DcfLabResult,
+  DcfLabForecast,
   IndividualBenchmarks,
   IndustryEntry,
   ReverseBreakeven,
@@ -441,6 +445,60 @@ export async function postStoryDcf(
 
 export function isStoryForecast(r: StoryDcfResult): r is StoryForecast {
   return "storyChecks" in r;
+}
+
+/** The shared-cache key one lab valuation is loaded under: the body is part of
+ *  the key, so every set of the reader's numbers is its own valuation. */
+export function dcfLabKey(key: string, body: DcfLabInputs): string {
+  return "dcf-lab|" + key.toUpperCase() + "|" + JSON.stringify(body);
+}
+
+/** Every lab input with the model's own number, and the range each accepts. */
+export async function fetchDcfLabDefaults(ticker: string, signal?: AbortSignal): Promise<DcfLabDefaults> {
+  const enc = encodeURIComponent(ticker.toUpperCase());
+  return getJson<DcfLabDefaults>(
+    `${API_BASE}/api/individual/${enc}/dcf-lab`,
+    "model's numbers",
+    signal,
+    SLOW_ROUTE_TIMEOUT_MS,
+  );
+}
+
+/** One sentence from a 422 body: the field the server refused and why. */
+function labRefusal(detail: unknown): string {
+  const first = Array.isArray(detail) ? (detail[0] as { loc?: unknown[]; msg?: unknown } | undefined) : undefined;
+  const field = first?.loc ? String(first.loc[first.loc.length - 1] ?? "") : "";
+  const why = typeof first?.msg === "string" ? first.msg : "";
+  if (!field && !why) return "The server refused one of your numbers. Check the fields and try again.";
+  return `The server refused one of your numbers${field ? ` (${field})` : ""}${why ? `: ${why}` : ""}.`;
+}
+
+/** The FCFF valuation re-run on the reader's numbers: the body holds only the
+ *  inputs the reader changed. A 422 names the refused field. */
+export async function postDcfLab(
+  ticker: string,
+  body: DcfLabInputs,
+  signal?: AbortSignal,
+): Promise<DcfLabResult> {
+  const enc = encodeURIComponent(ticker.toUpperCase());
+  const res = await fetch(`${API_BASE}/api/individual/${enc}/dcf-lab`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+    signal: signal ?? AbortSignal.timeout(SLOW_ROUTE_TIMEOUT_MS),
+  });
+  if (res.status === 422) {
+    const detail = await res.json().then((j: { detail?: unknown }) => j?.detail, () => undefined);
+    throw new EndpointError(labRefusal(detail), 422);
+  }
+  if (!res.ok) {
+    throw new EndpointError(`The valuation of your numbers did not load (server said ${res.status}).`, res.status);
+  }
+  return (await res.json()) as DcfLabResult;
+}
+
+export function isDcfLabForecast(r: DcfLabResult): r is DcfLabForecast {
+  return "labChecks" in r;
 }
 
 /** Returns true only if the ticker exists in financials.db's `tickers` table.

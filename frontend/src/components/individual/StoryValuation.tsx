@@ -45,11 +45,11 @@ export function StoryValuation({ forecast: f }: { forecast: StoryForecast }) {
             <thead>
               <tr>
                 <th scope="col" className="text-left px-3 py-2 border-b border-gold/15">
-                  <span className="label">Year</span>
+                  <span className="text-sm font-medium text-white">Year</span>
                 </th>
                 {PROJECTION_COLUMNS.map(({ label, def }) => (
                   <th key={label} scope="col" className="text-right px-3 py-2 border-b border-gold/15 align-bottom">
-                    <span className="label"><MetricTerm metric={label} resolve={() => def} asSpan /></span>
+                    <span className="text-sm font-medium text-white"><MetricTerm metric={label} resolve={() => def} asSpan /></span>
                   </th>
                 ))}
               </tr>

@@ -25,6 +25,21 @@ export function budgetWaitMessage(seconds: number): string {
 
 const WINDOW_MS = 60_000;
 
+/**
+ * True on the local site (`vite` dev), where the owner asks many questions at
+ * once and the per-minute limit is not wanted. A production build (`vite
+ * build`) has DEV false and always keeps the limit. Vitest also reports DEV
+ * true, so the test mode is excluded and the tests see the real limit.
+ */
+let unlimited: boolean = import.meta.env.DEV && import.meta.env.MODE !== "test";
+
+/** Turn the local no-limit mode on or off. Exported for the tests. */
+export function setAskBudgetUnlimited(value: boolean): void {
+  unlimited = value;
+  syncTicker();
+  emit();
+}
+
 /** The timestamps of the most recent requests, oldest first. */
 let stamps: number[] = [];
 
@@ -74,6 +89,7 @@ export function recordAsk(now: number = Date.now()): void {
 
 /** Milliseconds until another request is allowed, 0 when one is allowed now. */
 export function msUntilAllowed(now: number = Date.now()): number {
+  if (unlimited) return 0;
   const live = prune(now);
   if (live.length < ASK_LIMIT_PER_MINUTE) return 0;
   const oldest = live[0];

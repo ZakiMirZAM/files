@@ -22,7 +22,7 @@ function Tile({ label, value, tone }: { label: string; value: string; tone?: "fl
           : "border-gold/10 bg-white/[0.015]",
       )}
     >
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/40"><MetricTerm metric={label} asSpan /></p>
+      <p className="text-sm text-white leading-snug"><MetricTerm metric={label} asSpan /></p>
       <p
         className={cn(
           "font-mono text-lg mt-0.5",
@@ -66,16 +66,16 @@ export function GrowthReconciliationSection({ data, lifecycle }: GrowthReconcili
   const hasClean = data.cleanFundamental != null;
 
   return (
-    <section className="animate-fade-up">
+    <div>
       <header className="mb-5">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+          <h3 className="font-display text-xl md:text-2xl font-semibold text-white">
             Growth Reconciliation
-          </h2>
+          </h3>
           {stage && (
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-[0.65rem] font-mono uppercase tracking-wider",
+                "inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-mono",
                 STAGE_TINT[stage] ?? "border-white/15 text-white/60",
               )}
             >
@@ -151,6 +151,6 @@ export function GrowthReconciliationSection({ data, lifecycle }: GrowthReconcili
 
         <GrowthExplainer />
       </div>
-    </section>
+    </div>
   );
 }

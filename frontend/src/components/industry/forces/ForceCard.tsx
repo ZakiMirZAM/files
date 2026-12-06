@@ -22,6 +22,12 @@ interface ForceCardProps {
     prompt: string;
     scaleLabel: string;
   } | null;
+  /** The reader's five-years-out rating, shown after today's rating. */
+  futureRating?: {
+    questionId: string;
+    prompt: string;
+    scaleLabel: string;
+  } | null;
   /** Optional reference text shown beneath the tiles. */
   reference?: string;
   /** Optional introductory text above the questions. */
@@ -37,6 +43,7 @@ export function ForceCard({
   scopeKey,
   dataContext,
   rating,
+  futureRating,
   reference,
   intro,
   children,
@@ -79,6 +86,17 @@ export function ForceCard({
           questionId={rating.questionId}
           prompt={rating.prompt}
           scaleLabel={rating.scaleLabel}
+        />
+      )}
+
+      {/* The same force as the reader expects it to stand in five years. */}
+      {futureRating && (
+        <ReasonedRating
+          section={section}
+          scopeKey={scopeKey}
+          questionId={futureRating.questionId}
+          prompt={futureRating.prompt}
+          scaleLabel={futureRating.scaleLabel}
         />
       )}
     </div>

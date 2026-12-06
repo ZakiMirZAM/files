@@ -14,6 +14,7 @@ import {
   recordAsk,
   resetAskBudget,
   secondsUntilAllowed,
+  setAskBudgetUnlimited,
   subscribeAskBudget,
 } from "./askBudget";
 
@@ -209,6 +210,31 @@ describe("the countdown timer", () => {
     expect(secondsUntilAllowed()).toBe(60);
     vi.advanceTimersByTime(30_000);
     expect(secondsUntilAllowed()).toBe(30);
+    stop();
+  });
+
+  it("keeps the limit in the test mode, as in a production build", () => {
+    for (let i = 0; i < ASK_LIMIT_PER_MINUTE; i++) recordAsk();
+    expect(canAsk()).toBe(false);
+  });
+
+  it("lets the local site ask ten at once, and stops the countdown", () => {
+    const stop = subscribeAskBudget(() => {});
+    spend();
+    expect(askBudgetTicking()).toBe(true);
+    setAskBudgetUnlimited(true);
+    try {
+      expect(askBudgetTicking()).toBe(false);
+      for (let i = 0; i < 10; i++) {
+        expect(canAsk()).toBe(true);
+        recordAsk();
+      }
+      expect(secondsUntilAllowed()).toBe(0);
+      expect(askBudgetTicking()).toBe(false);
+    } finally {
+      setAskBudgetUnlimited(false);
+    }
+    expect(canAsk()).toBe(false);
     stop();
   });
 });

@@ -34,6 +34,8 @@ carries no forwarding header (nginx and the tunnel always add one).
 from __future__ import annotations
 
 import asyncio
+import bisect
+import itertools
 import importlib.util
 import os
 import re
@@ -44,6 +46,7 @@ from pathlib import Path
 from aiohttp import web
 
 import learn
+import rewrite
 
 # --- prompt (owner approval required to change; hash in test_prompts.py) --------
 LOCAL_ASK_SYSTEM = """\
@@ -57,12 +60,15 @@ HOW TO WORK
 
 ANSWER SHAPE
 - Get straight to the point. The first sentence is the answer. No preamble and no restatement of the question.
-- The support follows: the reasoning, each formula with every variable defined, and worked numbers where they help.
+- The support follows: the reasoning, then each formula, then worked numbers where they help.
+- Use bullet lists generously. Whenever the answer gives two or more parallel points (causes, effects, conditions, steps, checks, examples, pros, cons, risks), put each point in its own bullet, one full sentence each. A paragraph that lists points becomes a short lead sentence and bullets.
+- When the question asks how a measure is calculated, or the answer needs a formula: first say in plain words what the measure tells you; then give the formula once as a LaTeX display block between $$ and $$; then a pipe table with the columns "Symbol", "What it means", "Value here" and "Unit", one row for every symbol, each symbol written as inline LaTeX between \\( and \\); then why each operation is there, one bullet per operation; then any worked numbers as numbered steps, one operation per step, each in its own LaTeX display block. Never use a single $ for math.
 - When the question has two sides, give the strongest opposing view after the support.
 - Give the depth the question needs, with no filler.
 
 NO CITATIONS (hard rule)
 The reader knows the answer comes from their books. Do not spend words on the source: no book titles, authors, chapter, module or page numbers, no "the book says", "according to" or "the text explains", no Sources line, reference list or URL. State the idea itself. Name a page only when the reader asks where something is.
+Source tags are the one exception. When a search_vault passage carries a tag in square brackets, such as [S:bcd], and a sentence or bullet of the answer uses that passage, write the tag right after that sentence or bullet, exactly as given. The app turns it into a link to the book page. Never invent a tag.
 
 STYLE (hard rules)
 Plain words. Define a term the first time it appears and reuse the same word for the same idea. Keep formulas exact. No headings. No em dashes or en dashes: use a period, a comma or parentheses. Straight quotes only. No analogies or metaphors. No filler words (crucial, key, pivotal, landscape, robust, delve, underscore, showcase). No conversational openers or closings and no upbeat closing paragraph: the last line is the final substantive point."""
@@ -215,7 +221,10 @@ FAST_MAX_TURNS = 3             # the book text is in the prompt: write, no tool 
 MAX_QUESTION = 12_000          # room for a pasted list of wrong test answers
 MAX_BOOKS = 5                  # books one question may reference
 SOURCE_MAX_CHARS = 160_000     # book text put in one deck/test request (about 40k tokens)
-MAX_SLICES = 8                 # batches that may split one page range
+MAX_SLICES = 200               # batches that may split one page range
+# Book text one batch reads. Below SOURCE_MAX_CHARS, so a part planned with
+# slices_needed() always fits whole: no page is ever cut off (owner, 2026-11-15).
+SLICE_CHARS = 150_000
 MAX_HISTORY_TURNS, MAX_HISTORY_CHARS = 4, 1_500
 # Tutor mode: a session needs the diagnostic answers and the latest skill map.
 TUTOR_HISTORY_TURNS, TUTOR_HISTORY_CHARS = 12, 4_000
@@ -438,6 +447,49 @@ def page_range(path: Path, pages: str) -> tuple[int, int] | None:
     return None
 
 
+def book_span(path: Path, pages: str) -> tuple[int, int] | None:
+    """The pages a deck or test covers: the pages or chapter asked for, else the WHOLE book."""
+    if (pages or "").strip():
+        return page_range(path, pages)
+    n = len(page_texts(path))
+    return (1, n) if n else None
+
+
+def _page_sizes(path: Path, first: int, last: int) -> list[int]:
+    """Characters each page adds to a batch's text, as source_text() writes it."""
+    texts = page_texts(path)
+    return [len(" ".join(texts[p - 1].split())) + 20 for p in range(first, last + 1)]
+
+
+def slices_needed(path: Path, first: int, last: int) -> int:
+    """How many batches the pages need so each batch's text fits whole.
+
+    slice_by_text cuts at page edges, so a part can run past the average by up to
+    two pages (one at each end). The average is therefore kept two of the largest
+    pages below SOURCE_MAX_CHARS, and no page is ever cut off."""
+    sizes = _page_sizes(path, first, last)
+    room = max(SOURCE_MAX_CHARS // 8, min(SLICE_CHARS, SOURCE_MAX_CHARS - 2 * max(sizes, default=0)))
+    return max(1, min(MAX_SLICES, -(-sum(sizes) // room), last - first + 1))
+
+
+def slice_by_text(path: Path, first: int, last: int, index: int, of: int) -> tuple[int, int]:
+    """The `index`-th of `of` contiguous parts of the pages, cut so each part holds
+    about the same amount of TEXT (a dense chapter is not lumped with another).
+    Every page is in exactly one part."""
+    sizes = _page_sizes(path, first, last)
+    n = len(sizes)
+    of = max(1, min(of, n))
+    index = max(0, min(index, of - 1))
+    prefix = list(itertools.accumulate(sizes, initial=0))
+    total = prefix[-1]
+    starts = [0] + [bisect.bisect_left(prefix, total * k / of) for k in range(1, of)] + [n]
+    for k in range(1, of):
+        starts[k] = max(starts[k], starts[k - 1] + 1)
+    if any(starts[k] > n - (of - k) for k in range(of)) or total == 0:
+        return slice_range(first, last, index, of)
+    return first + starts[index], first + starts[index + 1] - 1
+
+
 def slice_range(first: int, last: int, index: int, of: int) -> tuple[int, int]:
     """The `index`-th of `of` contiguous, near-equal parts of the page range."""
     total = last - first + 1
@@ -479,7 +531,9 @@ def source_guidance(book: dict, first: int, last: int, text: str) -> str:
     return (f'\n\nSOURCE ON THIS COMPUTER\nThe text below is pages {first} to {last} of the book "{label}", '
             "the part this batch covers. Write every card or question from this text and its own wording. "
             "No tool is available for this batch and none is needed: everything you need is below. "
-            "Spread the batch across the whole text, not only its first pages.\n\n<<<BOOK TEXT\n"
+            "Read every page of it in detail. Spread the batch evenly from the first page to the last: "
+            "take each card or question from a different page or passage, and never write two on the "
+            "same point, the same example or the same numbers.\n\n<<<BOOK TEXT\n"
             + text + "\nBOOK TEXT>>>")
 
 
@@ -685,25 +739,27 @@ def make_handlers(pick_model, default_model: str, vault_mcp, vault_tool: str, ve
         except Exception as exc:  # noqa: BLE001 - never an HTML 500
             print(f"[{label}] agent failed: {type(exc).__name__}: {exc}", flush=True)
             return None
-        return (final or "".join(parts)).strip() or None
+        text = (final or "".join(parts)).strip()
+        # Local server only (RAG_REWRITE=on): the clarity rewrite, as in server.run_agent.
+        return (await rewrite.polish(text, label)) or None
 
     def _fail(status: int, error: str) -> web.Response:
         return web.json_response({"error": error}, status=status)
 
     async def _fast_source(book: dict, data: dict) -> tuple[str, str] | None:
-        """(guidance with the book text, label) when the pages can be found, else None."""
-        if not book.get("pages"):
-            return None
+        """(guidance with the book text, label) for this batch's share of the pages
+        asked for, or of the whole book when no pages were asked for; None when the
+        book has no text layer (the tools then try)."""
         roots = books_roots()
         path = resolve_book(roots, book["id"]) if roots else None
         if path is None:
             return None
         try:
-            rng = await asyncio.to_thread(page_range, path, book["pages"])
+            rng = await asyncio.to_thread(book_span, path, book["pages"])
             if not rng:
                 return None
             index, of = parse_slice(data.get("slice"))
-            first, last = slice_range(rng[0], rng[1], index, of)
+            first, last = await asyncio.to_thread(slice_by_text, path, rng[0], rng[1], index, of)
             text = await asyncio.to_thread(source_text, path, first, last)
         except Exception as exc:  # noqa: BLE001 - fall back to the tools
             print(f"[book_tools] fast path failed: {type(exc).__name__}: {exc}", flush=True)
@@ -800,4 +856,26 @@ def make_handlers(pick_model, default_model: str, vault_mcp, vault_tool: str, ve
             return _fail(503, learn.ERR_UNREADABLE)
         return web.json_response({"questions": parsed})
 
-    return {"status": status, "ask": ask, "cards": cards, "quiz": quiz}
+    async def plan(request: web.Request) -> web.Response:
+        """How many batches a deck or test on this book needs so every page is read:
+        {first, last, slices}. The app sends at least that many batches."""
+        if not local_allowed(request):
+            raise web.HTTPNotFound()
+        berr, book = parse_book({"id": request.query.get("id") or "", "pages": request.query.get("pages") or ""})
+        if berr or book is None:
+            return _fail(400, berr or ERR_BOOK)
+        roots = books_roots()
+        path = resolve_book(roots, book["id"]) if roots else None
+        if path is None:
+            return _fail(404, "The book was not found in the Books folder.")
+        try:
+            rng = await asyncio.to_thread(book_span, path, book["pages"])
+            if not rng:
+                return web.json_response({"first": None, "last": None, "slices": 1})
+            slices = await asyncio.to_thread(slices_needed, path, rng[0], rng[1])
+        except Exception as exc:  # noqa: BLE001 - the app then plans by question count
+            print(f"[/local/book-plan] failed: {type(exc).__name__}: {exc}", flush=True)
+            return _fail(503, "The book could not be read.")
+        return web.json_response({"first": rng[0], "last": rng[1], "slices": slices})
+
+    return {"status": status, "ask": ask, "cards": cards, "quiz": quiz, "plan": plan}

@@ -2,8 +2,9 @@
 parsing and the per-row verification status. No I/O, no SDK, so the whole contract
 is testable without a model (rag/test_story_inputs.py).
 
-The route turns a reader's eight story answers into the nine inputs of the story
-DCF (backend/valuation/story.py): eight numbers and the stage count. The AI's JSON
+The route turns a reader's eight story answers into the ten inputs of the story
+DCF (backend/valuation/story.py): eight numbers, the stage count and the years of
+growth above the economy. The AI's JSON
 is never trusted as-is: every row is rebuilt from known keys, the unit is overwritten with the canonical one, and a value
 that is not a finite number rejects the whole output rather than reaching the page.
 """
@@ -12,12 +13,14 @@ from __future__ import annotations
 import json
 import math
 
-# Same names and order as backend/valuation/story.py INPUT_NAMES (contract C1),
-# then the stage count (the story-dcf body's `stages`).
+# The eight story-DCF numbers (backend/valuation/story.py INPUT_NAMES, contract C1),
+# then the stage count (the story-dcf body's `stages`) and the years of growth above
+# the economy (the body's `growthYears`).
 INPUT_NAMES = ("totalMarket", "marketGrowth10y", "shareYear10", "targetMargin",
                "salesToCapital", "failureProbability", "distressProceeds", "stableRoic",
-               "stages")
+               "stages", "growthYears")
 STAGE_COUNTS = (1, 2, 3)
+GROWTH_YEARS_MAX = 20
 
 UNITS = {
     "totalMarket": "currency", "distressProceeds": "currency",
@@ -26,6 +29,7 @@ UNITS = {
     "failureProbability": "fraction", "stableRoic": "fraction",
     "salesToCapital": "ratio",
     "stages": "count",
+    "growthYears": "years",
 }
 
 # (answer id, question number, label the prompt uses). The page has /story-answer
@@ -154,6 +158,16 @@ def _stage_count(value):
     return int(value) if value in STAGE_COUNTS else None
 
 
+def _growth_years(value):
+    """A whole number of years from 0 to 20 as an int; any other number is null, like the stage count."""
+    if value is None or value != int(value) or not 0 <= value <= GROWTH_YEARS_MAX:
+        return None
+    return int(value)
+
+
+_WHOLE = {"stages": _stage_count, "growthYears": _growth_years}
+
+
 def parse_story_output(text: str) -> dict | None:
     """The model's JSON object, rebuilt to the C4 shape, or None when it is unusable."""
     if not isinstance(text, str):
@@ -178,8 +192,8 @@ def parse_story_output(text: str) -> dict | None:
             by_name[name] = {
                 "input": name,
                 "storyQuote": _text(row.get("storyQuote"), MAX_QUOTE),
-                "value": _stage_count(_number(row.get("value"))) if name == "stages"
-                         else _number(row.get("value")),
+                "value": (_WHOLE[name](_number(row.get("value"))) if name in _WHOLE
+                          else _number(row.get("value"))),
                 "unit": UNITS[name],
                 "proof": _text(row.get("proof"), MAX_PROOF),
                 # Always empty: no AI feature cites its source (owner rule 2026-11-10).

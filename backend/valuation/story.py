@@ -40,16 +40,18 @@ __all__ = [
     "INPUT_NAMES", "STORY_SHAPE", "TEN_YEAR_DEFAULT_RATE",
     "RULE_MISSING", "RULE_REVENUE_INCOMPLETE", "RULE_SHARE_ABOVE_100",
     "RULE_GROWTH_UNSOLVABLE", "RULE_MARGIN_AT_100", "RULE_ROIC_NOT_ABOVE_GROWTH",
-    "RULE_ONE_STAGE",
-    "ModelInputs", "StoryInputs",
+    "RULE_ONE_STAGE", "RULE_TWO_STAGE_NO_FADE", "RULE_YEARS_BELOW_MINIMUM",
+    "ModelInputs", "StoryInputs", "story_shape",
     "rating_class", "year10_revenue", "stable_growth", "solve_high_growth",
     "iron_triangle", "failure_adjusted", "resolve_story", "value_story",
     "story_sensitivity",
 ]
 
 INPUT_NAMES = ("totalMarket", "marketGrowth10y", "shareYear10", "targetMargin",
-               "salesToCapital", "failureProbability", "distressProceeds", "stableRoic")
+               "salesToCapital", "failureProbability", "distressProceeds", "stableRoic",
+               "growthYears", "fadeYears")
 STORY_SHAPE = STAGE_SHAPES[3]            # (5, 5): the default when the story names no stage count
+_DEFAULT_YEARS = 5                       # high-growth and fade years when the story names none
 _YEARS = 10                              # the story's market and share are always year-10 figures
 
 # Investment Valuation Table 22.8, cumulative default rate over 10 years.
@@ -63,6 +65,8 @@ RULE_GROWTH_UNSOLVABLE = "growthUnsolvable"
 RULE_MARGIN_AT_100 = "marginAtOrAbove100"
 RULE_ROIC_NOT_ABOVE_GROWTH = "stableRoicNotAboveStableGrowth"
 RULE_ONE_STAGE = "oneStageNoHighGrowth"
+RULE_TWO_STAGE_NO_FADE = "twoStageNoFade"
+RULE_YEARS_BELOW_MINIMUM = "yearsBelowMinimum"   # growth years under 1 or fade years under 0
 
 _PLAIN_CLASSES = {"AAA", "AA", "A", "BBB", "BB", "B"}
 _DISTRESSED_CLASSES = {"CCC", "CC", "C", "D"}
@@ -98,6 +102,8 @@ class StoryInputs:
     distress_proceeds: float | None = None
     stable_roic: float | None = None
     stages: int | None = None           # 1, 2 or 3; anything else runs 3
+    growth_years: int | None = None     # years of high growth; None keeps 5
+    fade_years: int | None = None       # 3-stage transition years; None keeps 5
 
 
 def rating_class(letter: str | None) -> str | None:
@@ -126,13 +132,53 @@ def _stage_count(stages: int | None) -> int:
     return stages if stages in STAGE_SHAPES else 3
 
 
-def _revenue_after_path(base_revenue: float, g: float, rf: float, stages: int = 3) -> float:
-    """Year-10 revenue on the growth path build_schedule applies for the stage
-    count, carried at stable growth past the explicit years (a 2-stage path has
-    five; a 1-stage path has none and grows at stable growth throughout)."""
-    n_high, n_transition = STAGE_SHAPES[stages]
+def story_shape(stages: int, growth_years: int | None = None,
+                fade_years: int | None = None) -> tuple[int, int, dict[str, str | None]]:
+    """(n_high, n_transition, rules) for the stage count the story uses.
+
+    1 stage is always (0, 0); 2 stages (growth years or 5, 0); 3 stages
+    (growth years or 5, fade years if given else 5). No years given is exactly
+    STAGE_SHAPES. The rules say, per year input, why it was kept (None = applied)."""
+    rules: dict[str, str | None] = {}
+    n_high = n_transition = _DEFAULT_YEARS
+    if growth_years is None:
+        rules["growthYears"] = RULE_MISSING
+    elif stages == 1:
+        rules["growthYears"] = RULE_ONE_STAGE
+    elif growth_years < 1:
+        rules["growthYears"] = RULE_YEARS_BELOW_MINIMUM   # 0 years of growth is the 1-stage story
+    else:
+        rules["growthYears"], n_high = None, int(growth_years)
+    if fade_years is None:
+        rules["fadeYears"] = RULE_MISSING
+    elif stages == 1:
+        rules["fadeYears"] = RULE_ONE_STAGE
+    elif stages == 2:
+        rules["fadeYears"] = RULE_TWO_STAGE_NO_FADE
+    elif fade_years < 0:
+        rules["fadeYears"] = RULE_YEARS_BELOW_MINIMUM
+    else:
+        rules["fadeYears"], n_transition = None, int(fade_years)
+    if stages == 1:
+        return 0, 0, rules
+    if stages == 2:
+        return n_high, 0, rules
+    return n_high, n_transition, rules
+
+
+def _revenue_after_path(base_revenue: float, g: float, rf: float, stages: int = 3,
+                        n_high: int | None = None, n_transition: int | None = None) -> float:
+    """Year-10 revenue on the growth path build_schedule applies, carried at
+    stable growth past the explicit years (a 2-stage path has five; a 1-stage
+    path has none and grows at stable growth throughout).
+
+    The path is the stage count's STAGE_SHAPES, or explicit stage lengths when
+    n_high is given: [g] x n_high, then the linear fade over n_transition years.
+    A path longer than the 10-year market horizon counts only its first 10 years."""
+    if n_high is None:
+        n_high, n_transition = STAGE_SHAPES[stages]
     g_stable = stable_growth(g, rf)
-    path = [g] * n_high + fade_path(g, g_stable, n_transition)
+    path = ([g] * n_high + fade_path(g, g_stable, n_transition or 0))[:_YEARS]
     revenue = base_revenue
     for x in path + [g_stable] * (_YEARS - len(path)):
         revenue *= 1.0 + x
@@ -140,19 +186,24 @@ def _revenue_after_path(base_revenue: float, g: float, rf: float, stages: int = 
 
 
 def solve_high_growth(base_revenue: float, target_revenue: float, rf: float,
-                      lo: float = -0.5, hi: float = 1.0, stages: int = 3) -> float | None:
+                      lo: float = -0.5, hi: float = 1.0, stages: int = 3,
+                      n_high: int | None = None, n_transition: int | None = None) -> float | None:
     """The high-phase growth rate that lands year-10 revenue on the target.
 
     Year-10 revenue rises with g, so bisection on [lo, hi] converges; a target
-    outside the bracket's reach returns None rather than an invented rate."""
+    outside the bracket's reach returns None rather than an invented rate.
+    n_high / n_transition, when given, replace the stage count's shape."""
     if base_revenue is None or base_revenue <= 0 or target_revenue <= 0:
         return None
-    if not (_revenue_after_path(base_revenue, lo, rf, stages) <= target_revenue
-            <= _revenue_after_path(base_revenue, hi, rf, stages)):
+
+    def year10(g: float) -> float:
+        return _revenue_after_path(base_revenue, g, rf, stages, n_high, n_transition)
+
+    if not (year10(lo) <= target_revenue <= year10(hi)):
         return None
     for _ in range(200):
         mid = (lo + hi) / 2.0
-        if _revenue_after_path(base_revenue, mid, rf, stages) < target_revenue:
+        if year10(mid) < target_revenue:
             lo = mid
         else:
             hi = mid
@@ -187,9 +238,9 @@ def resolve_story(model: ModelInputs, story: StoryInputs) -> dict:
     """Decide, input by input, whether the story's number or the model's is used,
     and build the engine kwargs. The order matters: stable growth depends on the
     revenue growth, and the stable-return test depends on stable growth."""
-    rules: dict[str, str | None] = {}
     stages = _stage_count(story.stages)
-    n_high, n_transition = STAGE_SHAPES[stages]
+    # 0. The stage lengths: the story's years where given, else the stage count's shape.
+    n_high, n_transition, rules = story_shape(stages, story.growth_years, story.fade_years)
 
     # 1. Revenue: market, market growth and share only work as a set. A 1-stage
     #    story has no high-growth phase, so they cannot move revenue at all.
@@ -210,7 +261,7 @@ def resolve_story(model: ModelInputs, story: StoryInputs) -> dict:
             g_story = solve_high_growth(
                 model.base_revenue,
                 year10_revenue(story.total_market, story.market_growth, story.share_year10),
-                model.rf, stages=stages)
+                model.rf, n_high=n_high, n_transition=n_transition)
             rule = RULE_GROWTH_UNSOLVABLE if g_story is None else None
         rules.update(dict.fromkeys(revenue_inputs, rule))
     g_high = model.g_high if g_story is None else g_story
@@ -294,7 +345,7 @@ def value_story(model: ModelInputs, story: StoryInputs,
         return None
     rows = engine["rows"]
     revenue_year10 = _revenue_after_path(kw["base_revenue"], kw["g_high"], model.rf,
-                                         resolved["stages"]["used"])
+                                         n_high=kw["n_high"], n_transition=kw["n_transition"])
     market_year10 = resolved["marketYear10"]
     base_ebit_after_tax = kw["base_revenue"] * kw["margin_cur"] * (1.0 - kw["tax"])
     value = engine["intrinsicPerShare"]

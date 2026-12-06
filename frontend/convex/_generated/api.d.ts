@@ -12,6 +12,7 @@ import type * as aiAnswers from "../aiAnswers.js";
 import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as learn from "../learn.js";
+import type * as learnChats from "../learnChats.js";
 import type * as learnTests from "../learnTests.js";
 import type * as notes from "../notes.js";
 import type * as policy from "../policy.js";
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   http: typeof http;
   learn: typeof learn;
+  learnChats: typeof learnChats;
   learnTests: typeof learnTests;
   notes: typeof notes;
   policy: typeof policy;

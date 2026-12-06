@@ -138,13 +138,13 @@ export function NextTwoYearsSection({ data, scopeKey, company, forecast, variant
 
   return (
     <div className="panel-soft p-5 mt-6">
-      <p className="eyebrow mb-4">Next two years</p>
+      <h4 className="font-display text-lg font-semibold text-white mb-4">Next two years</h4>
       <div className="overflow-x-auto">
         <table className="border-collapse text-sm w-full" style={{ minWidth: 520 }}>
           <thead>
             <tr>
               <th scope="col" rowSpan={hasConsensus ? 3 : 2} className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[150px]">
-                <span className="label">Line</span>
+                <span className="text-sm font-medium text-white">Line</span>
               </th>
               {[`Last reported (FY${lastFiscalYear})`, `Model year 1 (FY${modelYears[0]})`, `Model year 2 (FY${modelYears[1]})`].map((h) => (
                 <th key={h} scope="col" rowSpan={hasConsensus ? 3 : 2} className={TH}>

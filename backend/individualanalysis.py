@@ -59,6 +59,7 @@ from valuation import engines as _vengines  # noqa: E402
 from valuation import diagnostics as _vdiag  # noqa: E402
 from valuation import pe_growth as _vpe  # noqa: E402
 from valuation import policy as _vpolicy  # noqa: E402
+from valuation import equity_engines as _veq  # noqa: E402
 
 # Uses of cash. Self-contained and imports nothing from this module, so there is
 # no cycle. It owns the cash-flow sign convention, which is not uniform in this
@@ -2843,6 +2844,22 @@ def compute_forecast(
         "baseYear": latest_year,
         "years": [latest_year + t for t in range(1, _horizon_used + 1)],
         "valuationSelection": dam_selection,
+        # The exact (unrounded) arguments the chosen valuation ran on, so the
+        # DCF lab re-prices from the same numbers and an untouched lab equals
+        # this value to the cent. Absent under legacy, which stays
+        # byte-identical (dcf_snapshot.py --compare).
+        **({"engineInputs": {
+            "baseRevenue": base_revenue, "marginCurrent": margin_cur,
+            "marginTarget": margin_tgt, "tax": tax,
+            "gHigh": g_init, "gStable": g_term,
+            "nHigh": dam_shape[0], "nTransition": dam_shape[1],
+            "beta": beta,
+            "roicHigh": roic if (roic is not None and roic > 0) else None,
+            "roicStable": roic_stable,
+            "reinvestMethod": reinvest_method, "salesToCapital": s2c_used,
+            "equityAdjust": equity_adjust, "shares": shares,
+            "riskFree": rf, "equityPremium": erp, "leaseDebt": lease_debt,
+        }} if _engine != "legacy" else {}),
         # Damodaran Ch.11: the historical trend, the fundamental rate the company's
         # own reinvestment and returns support, and which one the model used.
         "growthReconciliation": growth_reconciliation,
@@ -4452,9 +4469,6 @@ def _residual_income(
         }
 
     g_term = min(rf_eff, max(0.0, retention * roe_used))
-    # Single-stage justified P/B = (ROE − g)/(Ke − g)  (Damodaran; Gordon-equivalent).
-    justified_pb = ((roe_used - g_term) / (ke - g_term)) if (ke > g_term) else None
-    fair_value_single = (justified_pb * bvps0) if justified_pb is not None else None
 
     # Two-stage RI: hold ROE = roe_used; BVPS grows by retention × ROE. Legacy
     # held that growth FLAT for all eight years; the damodaran engine fades it
@@ -4465,33 +4479,24 @@ def _residual_income(
         bv_growth_path = _fade_growth(g_bv, g_term, horizon)
     else:
         bv_growth_path = [g_bv] * horizon
-    rows_proj: list[dict] = []
-    bv = bvps0
-    pv_ri = 0.0
-    last_ri = 0.0
-    for t in range(1, horizon + 1):
-        ri = (roe_used - ke) * bv          # residual income per share on opening book
-        pv = ri / (1.0 + ke) ** t
-        pv_ri += pv
-        rows_proj.append({
-            "year": t,
-            "bvpsBegin": round(bv, 2),
-            "roe": round(roe_used, 4),
-            "equityCharge": round(ke * bv, 2),
-            "residualIncome": round(ri, 2),
-            "pv": round(pv, 2),
-        })
-        last_ri = ri
-        bv = bv * (1.0 + bv_growth_path[t - 1])
+    # The arithmetic (excess return loop, terminal, justified P/B) is pure.
+    _er = _veq.run_excess_return(bvps0=bvps0, roe=roe_used, ke=ke, g_term=g_term,
+                                 bv_growth_path=bv_growth_path, horizon=horizon)
+    if _er is None:   # horizon < 1: nothing to project
+        return {
+            "applicable": False,
+            "reason": "Residual income needs at least one projection year.",
+            "costOfEquity": round(ke, 4),
+            "actualPB": round(actual_pb, 2) if actual_pb is not None else None,
+            "currentPrice": round(current_price, 2) if current_price is not None else None,
+        }
+    justified_pb = _er["raw"]["justifiedPB"]
+    fair_value_single = _er["raw"]["fairValueSingleStage"]
+    rows_proj = _er["rows"]
+    terminal_value = _er["raw"]["terminalValue"]
+    pv_terminal = _er["raw"]["pvTerminal"]
 
-    terminal_value = None
-    pv_terminal = 0.0
-    if ke > g_term:
-        terminal_ri = last_ri * (1.0 + g_term)
-        terminal_value = terminal_ri / (ke - g_term)
-        pv_terminal = terminal_value / (1.0 + ke) ** horizon
-
-    intrinsic = bvps0 + pv_ri + pv_terminal
+    intrinsic = _er["raw"]["intrinsic"]
     mos = ((intrinsic - current_price) / current_price) if (current_price not in (None, 0)) else None
 
     ok, _reason = fcff_applicable(latest)
@@ -4530,6 +4535,15 @@ def _residual_income(
             "Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics "
             "(heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view."
         ),
+        # The exact (unrounded) arguments of this run, for the DCF lab
+        # (dcf_lab_equity.py). Damodaran engine only: legacy gains no key.
+        **({"engineInputs": {
+            "bvps0": bvps0, "roe": roe_used, "ke": ke, "retention": retention,
+            "gBv": g_bv, "gTerm": g_term, "horizon": horizon, "fade": True,
+            "beta": beta, "riskFree": rf_eff,
+            "equityPremium": EQUITY_RISK_PREMIUM if erp is None else erp,
+            "price": current_price,
+        }} if valuation_engine() != "legacy" else {}),
     }
 
 
@@ -4674,6 +4688,15 @@ def _ddm_damodaran(rows: list[sqlite3.Row], *, eps0: float, payout: float,
             "1, and growth cannot outrun the risk-free rate. Every stage "
             "structure is computed; the recommended one leads."
         ),
+        # The exact (unrounded) arguments of the chosen run, for the DCF lab.
+        "engineInputs": {
+            "eps0": eps0, "payoutHigh": payout_used, "gHigh": g_fund,
+            "gStable": g_term, "beta": beta, "riskFree": rf_eff,
+            "equityPremium": EQUITY_RISK_PREMIUM if erp is None else erp,
+            "roeUsed": roe_used, "roeStable": roe_stable,
+            "nHigh": chosen["nHigh"], "nTransition": chosen["nTransition"],
+            "price": current_price,
+        },
     }
 
 
@@ -4861,35 +4884,24 @@ def _fcfe_regulatory_capital(
     g_term = min(rf_eff, g_fund)
     growth_path = _fade_growth(g_fund, g_term, horizon)
 
-    rows_proj: list[dict] = []
-    bv = bvps0
-    pv_fcfe = 0.0
-    last_fcfe = 0.0
-    for t, g in enumerate(growth_path, start=1):
-        eps = roe_used * bv                       # clean-surplus EPS on opening book
-        reinvest = g * bv                         # equity retained to grow the capital base
-        fcfe = eps - reinvest                     # = (ROE − g) × BVPS, the potential dividend
-        pv = fcfe / (1.0 + ke) ** t
-        pv_fcfe += pv
-        last_fcfe = fcfe
-        rows_proj.append({
-            "year": t,
-            "growth": round(g, 4),
-            "bvpsBegin": round(bv, 2),
-            "eps": round(eps, 2),
-            "equityReinvested": round(reinvest, 2),
-            "fcfe": round(fcfe, 2),
-            "pv": round(pv, 2),
-        })
-        bv = bv + reinvest
+    # The arithmetic (EPS, equity kept, FCFE, PV, terminal) is pure.
+    _fe = _veq.run_fcfe_regulatory(bvps0=bvps0, roe=roe_used, ke=ke, g_term=g_term,
+                                   growth_path=growth_path, horizon=horizon)
+    if _fe is None:   # horizon < 1: nothing to project
+        return {
+            "applicable": False,
+            "recommended": (not ok),
+            "reason": "The FCFE model needs at least one projection year.",
+            "costOfEquity": round(ke, 4),
+            "equityAssetRatio": round(equity_ratio, 4) if equity_ratio is not None else None,
+            "currentPrice": round(current_price, 2) if current_price is not None else None,
+        }
+    rows_proj = _fe["rows"]
+    pv_fcfe = _fe["raw"]["pvFcfe"]
+    terminal_value = _fe["raw"]["terminalValue"]
+    pv_terminal = _fe["raw"]["pvTerminal"]
 
-    terminal_value = pv_terminal = None
-    if ke > g_term:
-        terminal_fcfe = last_fcfe * (1.0 + g_term)
-        terminal_value = terminal_fcfe / (ke - g_term)
-        pv_terminal = terminal_value / (1.0 + ke) ** horizon
-
-    intrinsic = pv_fcfe + (pv_terminal or 0.0)
+    intrinsic = _fe["raw"]["intrinsic"]
     mos = ((intrinsic - current_price) / current_price) if (current_price not in (None, 0)) else None
     reinvest_rate = (g_fund / roe_used) if roe_used else None
     return {
@@ -4919,6 +4931,14 @@ def _fcfe_regulatory_capital(
             "book and pay out all earnings, because growth consumes capital. Equity "
             f"reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity."
         ),
+        # The exact (unrounded) arguments of this run, for the DCF lab
+        # (dcf_lab_equity.py). Damodaran engine only: legacy gains no key.
+        **({"engineInputs": {
+            "bvps0": bvps0, "roe": roe_used, "ke": ke, "gStart": g_fund,
+            "gTerm": g_term, "horizon": horizon, "beta": beta, "riskFree": rf_eff,
+            "equityPremium": EQUITY_RISK_PREMIUM if erp is None else erp,
+            "price": current_price,
+        }} if valuation_engine() != "legacy" else {}),
     }
 
 

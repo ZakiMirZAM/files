@@ -306,6 +306,103 @@ def driver_valuations(kw: Kwargs, run: Runner, price: float, rf: float, drivers:
     return out
 
 
+# ── Years of excess growth the price needs ─────────────────────────────────
+
+_YEARS_SOURCE = ("Each point holds every other driver at the model's numbers, sets the return on "
+                 "new capital after the growth years equal to the cost of capital, and values the "
+                 "company with that many years of growth.")
+
+
+_SOLVED = "The value reaches the price after this many years of growth with excess returns."
+
+
+def _growth_year_return(kw: Kwargs) -> Optional[float]:
+    """The return new capital earns in the growth years: the high-growth return on
+    the earnings bridge; sales to capital x target margin x (1 - tax) on the
+    sales-to-capital bridge (revenue added per unit of capital, times the profit
+    each unit of revenue keeps)."""
+    if kw.get("reinvest_method") == "salesToCapital":
+        s2c, margin, tax = kw.get("sales_to_capital"), kw.get("margin_tgt"), kw.get("tax")
+        if None in (s2c, margin, tax):
+            return None
+        return s2c * margin * (1.0 - tax)
+    return kw.get("roic_high")
+
+
+def implied_growth_years(kw: Kwargs, run: Runner, target: float, *, wacc_stable: float,
+                         max_years: int = 30) -> dict:
+    """How many years of growth with excess returns the target (the price) needs.
+
+    Every driver in kw is held. The return on new capital after the growth years
+    is set equal to the stable cost of capital (roic_stable = wacc_stable), so the
+    end value assumes no further value creation; then n_high runs 0, 1, ...,
+    max_years (kw's n_transition is kept, default 0) and each n is valued with
+    run. The first crossing of the target is read by straight-line interpolation
+    between whole years.
+
+    Consistency at n = 0: with n_transition = 0 the engine values a 1-stage
+    perpetuity, whose stable beta keeps the firm's own beta clamped to 0.8-1.2
+    (stages.stable_beta), while every run with explicit years arrives at a stable
+    beta of 1.0. To keep the cost of capital the same along the whole curve, the
+    n = 0 point runs with beta_high = 1.0 (beta is used for nothing else there).
+    The perpetuity values today's margin; with explicit years the engine fades
+    the margin to the target by the last year, which the curve keeps as the
+    engine does it. Pass wacc_stable = the engine's stable cost of capital at
+    beta 1.0 (run(...)["waccStable"]), or the end return is not exactly at cost.
+
+    Returns {"status", "reason", "impliedYears", "target", "costOfCapital",
+    "growthYearReturn", "nTransition", "maxYears", "curve", "source"}; curve is
+    [{"years": n, "valuePerShare": v or None}]. Status: "solved" (impliedYears to
+    one decimal), "above_range" (the value at 0 years already exceeds the target),
+    "no_excess_return" (the growth-year return is at or below the cost of capital,
+    or value does not rise with years), "below_range" (still short at max_years),
+    "no_target" (no positive target), "no_value" (no year could be valued).
+    above_range is checked before no_excess_return: a price met with no growth
+    years is a fact whatever the return. kw is never mutated."""
+    n_tr = int(kw.get("n_transition") or 0)
+    ret = _growth_year_return(kw)
+    base = {**kw, "roic_stable": wacc_stable, "n_transition": n_tr}
+    curve = []
+    for n in range(max_years + 1):
+        k = {**base, "n_high": n}
+        if n + n_tr == 0:
+            k["beta_high"] = 1.0
+        out = run(k)
+        curve.append({"years": n, "valuePerShare": None if out is None else out["intrinsicPerShare"]})
+
+    result = {"status": None, "reason": None, "impliedYears": None,
+              "target": target, "costOfCapital": wacc_stable, "growthYearReturn": ret,
+              "nTransition": n_tr, "maxYears": max_years, "curve": curve, "source": _YEARS_SOURCE}
+
+    def done(status: str, reason: str, years: Optional[float] = None) -> dict:
+        return {**result, "status": status, "reason": reason, "impliedYears": years}
+
+    if not _finite(target) or target <= 0:
+        return done("no_target", "No positive price is given, so there is no target to reach.")
+    pts = [(c["years"], c["valuePerShare"]) for c in curve if _finite(c["valuePerShare"])]
+    if not pts:
+        return done("no_value", "No number of growth years gives a value with these inputs.")
+    v0 = curve[0]["valuePerShare"]
+    if _finite(v0) and v0 > target:
+        return done("above_range", "The value with no years of excess growth is already above "
+                                   "the price.")
+    if ret is not None and ret <= wacc_stable:
+        return done("no_excess_return", "The return on capital in the growth years is at or below "
+                                        "the cost of capital, so more years of growth add no value.")
+    if pts[0][1] == target:
+        return done("solved", _SOLVED,
+                    round(float(pts[0][0]), 1))
+    for (na, va), (nb, vb) in zip(pts, pts[1:]):
+        if nb == na + 1 and va < target <= vb:
+            years = na + (target - va) / (vb - va)
+            return done("solved", _SOLVED,
+                        round(years, 1))
+    if pts[-1][1] <= pts[0][1]:
+        return done("no_excess_return", "Value does not rise as the growth years are added, so "
+                                        "no number of years reaches the price.")
+    return done("below_range", f"Even {max_years} years of growth leave the value below the price.")
+
+
 # ── The block ────────────────────────────────────────────────────────────────
 
 def _five_year_median_growth(history: list) -> Optional[float]:

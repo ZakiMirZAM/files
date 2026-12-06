@@ -15,25 +15,21 @@ import { PerShareSection } from "../components/individual/PerShareSection";
 import { MetricsTrendsSection } from "../components/individual/MetricsTrendsSection";
 import { DupontSection } from "../components/individual/DupontSection";
 import { LeverageRoeSection } from "../components/individual/LeverageRoeSection";
-import { ForecastSection } from "../components/individual/ForecastSection";
-import { StorySection } from "../components/individual/StorySection";
-import { EVAValuationSection } from "../components/individual/EVAValuationSection";
-import { ResidualIncomeSection } from "../components/individual/ResidualIncomeSection";
+import { ValuationSection } from "../components/individual/ValuationSection";
 import { PeGrowthSection } from "../components/individual/PeGrowthSection";
-import { EquityModelsSection } from "../components/individual/EquityModelsSection";
 import { BankProfitabilitySection } from "../components/individual/BankProfitabilitySection";
 import { ValuationExtrasSection } from "../components/individual/ValuationExtrasSection";
 import { NormalizedEarningsSection } from "../components/individual/NormalizedEarningsSection";
 import { EarningsBridgeSection } from "../components/individual/EarningsBridgeSection";
 import { EsgSection } from "../components/individual/EsgSection";
 import { ManagementCompSection } from "../components/individual/ManagementCompSection";
-import { ReverseDcfSection } from "../components/individual/ReverseDcfSection";
-import { GrowthReconciliationSection } from "../components/individual/GrowthReconciliationSection";
 import { buildGrowthViabilityDeck } from "../lib/growthViability";
 import { ValueLensesSection } from "../components/individual/ValueLensesSection";
 import { ReinvestmentSection } from "../components/individual/ReinvestmentSection";
 import { PowersSection } from "../components/individual/PowersSection";
 import { MoatDirectionSection } from "../components/individual/MoatDirectionSection";
+import { RivalMovesSection } from "../components/individual/RivalMovesSection";
+import { PositionSection } from "../components/individual/PositionSection";
 import { StrategicResourcesSection } from "../components/individual/StrategicResourcesSection";
 import { CatalystTrapSection } from "../components/individual/CatalystTrapSection";
 import { EventsSection } from "../components/individual/EventsSection";
@@ -55,7 +51,6 @@ import { PEER_RANKING } from "../lib/connectionsCopy";
 import { buildBenchmarkIndex, buildFormulaIndex, buildSeriesIndex } from "../lib/individualSeries";
 import { buildConnectDeck, CONNECT_DECK_TITLE } from "../lib/connectQuestions";
 import { PRICE_DECK_TITLE, STORY_DECK_TITLE } from "../lib/questions";
-import { buildPriceDeck } from "../lib/story";
 import type { IndividualBenchmarks } from "../lib/types";
 import { Search } from "lucide-react";
 
@@ -133,8 +128,6 @@ export function IndividualPage() {
   // "TICKER {em dash} Name" heading: interpolated into a question it would put
   // an em dash into rendered copy.
   const companyName = analysis?.name ?? ticker;
-
-  const priceDeck = useMemo(() => buildPriceDeck(companyName ?? ""), [companyName]);
 
   const connectDeck = useMemo(
     () =>
@@ -327,44 +320,19 @@ export function IndividualPage() {
           />
         )}
 
-        {/* The reader's own story of the company, turned into DCF inputs. Keyed by
-            the route ticker, the key its answers are saved under. */}
-        {data?.analysis?.forecast && data.analysis.forecast.applicable !== false && ticker && (
-          <StorySection ticker={ticker} companyName={companyName ?? ticker} dataContext={aiDataContext} />
-        )}
-
-        {data?.analysis?.forecast && (
-          <ForecastSection
-            forecast={data.analysis.forecast}
-            ticker={data.analysis.ticker} scopeKey={ticker}
-            nextTwoYears={data.analysis.nextTwoYears}
-            companyName={companyName}
-          />
-        )}
-
-        {/* Where the growth in the model above actually comes from. */}
-        {data?.analysis?.forecast?.growthReconciliation && (
-          <GrowthReconciliationSection
-            data={data.analysis.forecast.growthReconciliation}
-            lifecycle={data.analysis.forecast.lifecycle}
-          />
-        )}
-
-        {data?.analysis?.forecast && ticker && <ReverseDcfSection ticker={ticker} />}
-
-        {/* What today's price implies, beside the section that works it out.
-            Keyed by the route ticker, the key its answers are saved under. */}
-        {ticker && priceDeck.length > 0 && (
-          <div className="pt-2">
-            <QualitativeBlock
-              section="individual"
-              scopeKey={ticker}
-              groups={priceDeck}
-              storageSuffix="price"
-              hideHeader
+        {/* Every intrinsic valuation method in one section: model, story,
+            reverse DCF, equity models and economic profit, one tab each. Keyed
+            by the route ticker, the key the story and every deck are saved under. */}
+        {data?.analysis && ticker && (
+          <ErrorBoundary compact>
+            <ValuationSection
+              key={ticker}
+              analysis={data.analysis}
+              ticker={ticker}
+              companyName={companyName ?? ticker}
               dataContext={aiDataContext}
             />
-          </div>
+          </ErrorBoundary>
         )}
 
         {/* Is that growth genuine and sustainable? A standing deck the user answers. */}
@@ -393,17 +361,6 @@ export function IndividualPage() {
           </section>
         )}
 
-        {data?.analysis?.forecast?.eva && (
-          <EVAValuationSection
-            forecast={data.analysis.forecast}
-            metricHistory={data.analysis.metricHistory}
-          />
-        )}
-
-        {data?.analysis?.residualIncome && (
-          <ResidualIncomeSection residualIncome={data.analysis.residualIncome} />
-        )}
-
         {/* Beside the P/B vs ROE anchor: the same ROE, cost of equity and
             stable growth, read through the P/E instead of the book value. */}
         {data?.analysis?.peGrowth?.applicable && ticker && (
@@ -418,14 +375,6 @@ export function IndividualPage() {
 
         {data?.analysis?.bankProfitability?.applicable && (
           <BankProfitabilitySection bankProfitability={data.analysis.bankProfitability} />
-        )}
-
-        {data?.analysis && (data.analysis.dividendDiscount || data.analysis.fcfeRegulatory) && (
-          <EquityModelsSection
-            dividendDiscount={data.analysis.dividendDiscount}
-            fcfeRegulatory={data.analysis.fcfeRegulatory}
-            ticker={data.analysis.ticker}
-          />
         )}
 
         {data?.analysis?.valuationAnchors && (
@@ -507,6 +456,25 @@ export function IndividualPage() {
           />
         )}
 
+        {/* Porter's competitor analysis: rivals' goals, beliefs, strategy and
+            capabilities, then their next move and the company's response. */}
+        {result?.status === "ok" && ticker && (
+          <ErrorBoundary compact>
+            <RivalMovesSection ticker={ticker} companyName={companyName ?? ticker} />
+          </ErrorBoundary>
+        )}
+
+        {data?.analysis && ticker && analysis?.industry && (
+          <ErrorBoundary compact>
+            <PositionSection
+              genericStrategy={data.analysis.genericStrategy}
+              ticker={ticker}
+              companyName={companyName ?? ticker}
+              industry={analysis.industry}
+            />
+          </ErrorBoundary>
+        )}
+
         {data?.analysis?.shenanigans && (
           <ShenanigansSection shenanigans={data.analysis.shenanigans} />
         )}
@@ -536,8 +504,8 @@ export function IndividualPage() {
               // here, in the page-bottom bank, and the deck would appear twice.
               "Capital Allocation",
               CONNECT_DECK_TITLE.company,
-              // Rendered by the story section and beside the Reverse DCF. Without
-              // this they would also render here, in the page-bottom bank, twice.
+              // Rendered in the Valuation section's Story and Reverse DCF tabs.
+              // Without this they would also render here, in the page-bottom bank, twice.
               STORY_DECK_TITLE,
               PRICE_DECK_TITLE,
             ]}

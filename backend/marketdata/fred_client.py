@@ -43,6 +43,7 @@ FRED_CATALOG: dict[str, list[tuple[str, str, str]]] = {
     "treasury_par_yields": [
         ("DGS1", "1-Year Treasury", "%"),
         ("DGS10", "10-Year Treasury", "%"),
+        ("DGS3MO", "3-Month Treasury", "%"),
     ],
     "breakeven_inflation": [
         ("T10YIE", "10-Year Breakeven Inflation", "%"),

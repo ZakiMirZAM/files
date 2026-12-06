@@ -63,7 +63,7 @@ def test_ferrari_story_through_value_story():
     story = st.StoryInputs(total_market=37143.5, market_growth=0.0, share_year10=0.1,
                            target_margin=0.182, sales_to_capital=1.42,
                            failure_probability=0.0, distress_proceeds=0.0,
-                           stable_roic=0.007 / 0.0481)
+                           stable_roic=0.007 / 0.0481, growth_years=5, fade_years=5)
     v = st.value_story(model, story, _ferrari_wacc)
     assert v["revenueGrowth"]["used"] == approx(0.04, abs=1e-5)
     assert v["engine"]["firmValue"] == approx(5806, rel=1e-3)
@@ -151,7 +151,7 @@ def test_all_null_story_runs_the_model_numbers_on_the_ten_year_shape():
 
 FULL = st.StoryInputs(total_market=20000.0, market_growth=0.05, share_year10=0.12,
                       target_margin=0.20, sales_to_capital=2.5, failure_probability=0.05,
-                      distress_proceeds=1000.0, stable_roic=0.11)
+                      distress_proceeds=1000.0, stable_roic=0.11, growth_years=5, fade_years=5)
 
 
 def test_full_story_applies_every_input():
@@ -265,6 +265,97 @@ def test_a_stage_count_outside_one_to_three_runs_three():
         v = st.value_story(MODEL, st.StoryInputs(stages=bad), _wacc)
         assert v["stages"] == {"story": None, "used": 3}
         assert len(v["engine"]["rows"]) == 10
+
+
+# --- the story's years (growth_years, fade_years) ---------------------------
+def _ref(n_high, n_transition, margin_cur=0.10):
+    """The engine run on MODEL's own numbers with explicit stage lengths, built by hand."""
+    return run_fcff_revenue(base_revenue=1000.0, margin_cur=margin_cur, margin_tgt=0.12, tax=0.25,
+                            g_high=0.08, g_stable=0.04, n_high=n_high, n_transition=n_transition,
+                            wacc_of_beta=_wacc, beta_high=1.1, roic_high=0.15, roic_stable=0.10,
+                            reinvest_method="earnings", sales_to_capital=None,
+                            equity_adjust=-200.0, shares=100.0)
+
+
+def test_all_null_story_equals_today_for_each_stage_count():
+    today = {1: 8.40, 2: 13.73, 3: 14.34}       # values before the years existed
+    for n, shape in ((1, (0, 0)), (2, (5, 0)), (3, (5, 5))):
+        v = st.value_story(MODEL, st.StoryInputs(stages=n), _wacc)
+        explicit_none = st.value_story(MODEL, st.StoryInputs(stages=n, growth_years=None,
+                                                             fade_years=None), _wacc)
+        assert v["failureAdjustedPerShare"] == explicit_none["failureAdjustedPerShare"] == approx(today[n])
+        assert v["engine"]["intrinsicPerShare"] == _ref(*shape)["intrinsicPerShare"]
+        assert (v["kwargs"]["n_high"], v["kwargs"]["n_transition"]) == shape
+        assert v["checks"]["growthYears"] == v["checks"]["fadeYears"] == {"status": "kept",
+                                                                           "rule": "missingInput"}
+
+
+def test_story_shape_rules():
+    assert st.story_shape(1, 10, 5)[:2] == (0, 0)
+    assert st.story_shape(1, 10, 5)[2] == {"growthYears": "oneStageNoHighGrowth",
+                                           "fadeYears": "oneStageNoHighGrowth"}
+    assert st.story_shape(2, 14, 6) == (14, 0, {"growthYears": None, "fadeYears": "twoStageNoFade"})
+    assert st.story_shape(2, None, None) == (5, 0, {"growthYears": "missingInput", "fadeYears": "missingInput"})
+    assert st.story_shape(3, 14, None) == (14, 5, {"growthYears": None, "fadeYears": "missingInput"})
+    assert st.story_shape(3, None, 0) == (5, 0, {"growthYears": "missingInput", "fadeYears": None})
+    # Zero years of growth is the 1-stage story: with 2 or 3 stages it is kept, 5 years run.
+    assert st.story_shape(3, 0, 5) == (5, 5, {"growthYears": "yearsBelowMinimum", "fadeYears": None})
+    assert st.story_shape(3, 5, -1)[1:] == (5, {"growthYears": None, "fadeYears": "yearsBelowMinimum"})
+    for n, shape in ((1, (0, 0)), (2, (5, 0)), (3, (5, 5))):
+        assert st.story_shape(n)[:2] == shape == st.STAGE_SHAPES[n]
+
+
+def test_one_stage_keeps_story_years_with_the_one_stage_rule():
+    v = st.value_story(MODEL, st.StoryInputs(stages=1, growth_years=10, fade_years=3), _wacc)
+    assert v["checks"]["growthYears"] == {"status": "kept", "rule": "oneStageNoHighGrowth"}
+    assert v["engine"]["rows"] == [] and v["failureAdjustedPerShare"] == approx(8.40)
+
+
+def test_revenue_path_by_hand_on_explicit_stage_lengths():
+    g, rf = 0.10, 0.04
+    # Old positional call (reverse_breakeven.py) keeps the stage-count shape.
+    assert st._revenue_after_path(100.0, g, rf, 3) == st._revenue_after_path(100.0, g, rf, n_high=5, n_transition=5)
+    assert st._revenue_after_path(100.0, g, rf, 2) == approx(100 * 1.1 ** 5 * 1.04 ** 5)
+    # 14 years of growth: only the first 10 count for the year-10 revenue.
+    assert st._revenue_after_path(100.0, g, rf, n_high=14, n_transition=5) == approx(100 * 1.1 ** 10)
+    # 3 years of growth, a 5-year fade to 4%, then 2 years at stable growth.
+    by_hand = 100 * 1.1 ** 3 * 1.088 * 1.076 * 1.064 * 1.052 * 1.04 * 1.04 ** 2
+    assert st._revenue_after_path(100.0, g, rf, n_high=3, n_transition=5) == approx(by_hand)
+    # 8 years of growth and a 5-year fade: the fade's first 2 years count.
+    assert st._revenue_after_path(100.0, g, rf, n_high=8, n_transition=5) == approx(100 * 1.1 ** 8 * 1.088 * 1.076)
+
+
+def test_fourteen_year_growth_period_by_hand():
+    # A 2-stage story with 14 years of growth at the model's 8%: 14 explicit rows,
+    # revenue compounding by hand, the value is the engine's on the (14, 0) shape.
+    v = st.value_story(MODEL, st.StoryInputs(stages=2, growth_years=14), _wacc)
+    rows = v["engine"]["rows"]
+    assert len(rows) == 14 and v["kwargs"]["n_high"] == 14 and v["kwargs"]["n_transition"] == 0
+    assert rows[9]["revenue"] == approx(1000 * 1.08 ** 10, abs=0.005)     # rows are rounded to cents
+    assert rows[13]["revenue"] == approx(1000 * 1.08 ** 14, abs=0.005)
+    assert v["revenueYear10"] == approx(1000 * 1.08 ** 10)
+    assert v["engine"]["intrinsicPerShare"] == _ref(14, 0)["intrinsicPerShare"]
+    assert v["checks"]["growthYears"] == {"status": "applied", "rule": None}
+    assert v["checks"]["fadeYears"] == {"status": "kept", "rule": "missingInput"}
+    # Longer growth at a return above the cost of capital is worth more than 5 years.
+    assert v["failureAdjustedPerShare"] > 13.73
+
+
+def test_ten_year_revenue_target_is_hit_for_any_growth_period():
+    target = 20000 * 1.05 ** 10 * 0.12
+    for stages in (2, 3):
+        for years in (3, 5, 10, 14):
+            story = st.StoryInputs(total_market=20000.0, market_growth=0.05, share_year10=0.12,
+                                   stages=stages, growth_years=years)
+            v = st.value_story(MODEL, story, _wacc)
+            assert v["checks"]["shareYear10"]["status"] == "applied", (stages, years)
+            assert v["revenueYear10"] == approx(target, rel=1e-6), (stages, years)
+            rows, gs = v["engine"]["rows"], v["kwargs"]["g_stable"]
+            assert len(rows) == years + (5 if stages == 3 else 0)
+            if len(rows) >= 10:
+                assert rows[9]["revenue"] == approx(target, rel=1e-6), (stages, years)
+            else:
+                assert rows[-1]["revenue"] * (1 + gs) ** (10 - len(rows)) == approx(target, rel=1e-6)
 
 
 def test_one_stage_keeps_the_story_sales_to_capital():

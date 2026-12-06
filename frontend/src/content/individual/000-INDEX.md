@@ -420,6 +420,7 @@ ForecastSection and StageToggle "how this works" links; the rest follow the stri
 | [x] | 881 | 881-Imputed-ROIC-Check.md | Imputed ROIC Check |
 | [x] | 882 | 882-Implied-Market-Share.md | Implied Market Share |
 | [x] | 883 | 883-Why-Stage-Count-Changes-The-Value.md | Why Stage Count Changes The Value (concept format, StageToggle explainer) |
+| [x] | 889 | 889-The-Valuation-Section.md | The Valuation Section (concept format, ValuationSection "How this works") |
 
 Reused existing defs: Fundamental Growth → 519, Reinvestment Rate → 047, ROIC → 003,
 ROE → 002, WACC → 183, Terminal Value → 505, Risk-Free Rate → 500, Life-Cycle Stage →
@@ -453,6 +454,7 @@ template.
 | [x] | 892 | 892-Target-Operating-Margin.md | Target Operating Margin |
 | [x] | 893 | 893-Stable-Growth-Rate.md | Stable Growth Rate |
 | [x] | 894 | 894-Chance-The-Story-Ends.md | Chance The Story Ends |
+| [x] | 895 | 895-Your-Numbers.md | Your Numbers (DCF lab overview, concept format; serves DcfLabPanel) |
 
 Reused existing defs: Revenue Growth → 188, Operating Margin → 039, Sales to capital → 045
 and 520, Terminal Value And Excess Returns → 880, Implied Market Share → 882, WACC → 183,

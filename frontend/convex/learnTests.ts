@@ -32,6 +32,14 @@ async function requireTest(
   return test;
 }
 
+async function deleteDrafts(ctx: MutationCtx, userId: Id<"users">, testId: Id<"learnTests">): Promise<void> {
+  const drafts = await ctx.db
+    .query("learnDrafts")
+    .withIndex("by_user_test", (q) => q.eq("userId", userId).eq("testId", testId))
+    .collect();
+  for (const d of drafts) await ctx.db.delete(d._id);
+}
+
 function questionCounts(json: string): { mc: number; short: number } {
   try {
     const list = JSON.parse(json) as { type?: string }[];
@@ -147,6 +155,7 @@ export const deleteTest = mutation({
       .withIndex("by_user_test", (q) => q.eq("userId", userId).eq("testId", args.testId))
       .collect();
     for (const a of attempts) await ctx.db.delete(a._id);
+    await deleteDrafts(ctx, userId, args.testId);
     await ctx.db.delete(args.testId);
   },
 });
@@ -181,6 +190,7 @@ export const saveAttempt = mutation({
     if (!Number.isFinite(args.score) || !Number.isFinite(args.total) || args.total < 0 || args.score < 0 || args.score > args.total) {
       throw new Error("The score is not valid.");
     }
+    await deleteDrafts(ctx, userId, args.testId);
     return ctx.db.insert("learnAttempts", {
       userId,
       testId: args.testId,
@@ -189,6 +199,51 @@ export const saveAttempt = mutation({
       total: args.total,
       completedAt: Date.now(),
     });
+  },
+});
+
+/** The caller's unfinished answers to one test, or null. */
+export const getDraft = query({
+  args: { testId: v.id("learnTests") },
+  handler: async (ctx, args) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) return null;
+    const test = await ctx.db.get(args.testId);
+    if (!test || test.userId !== userId) return null;
+    const draft = await ctx.db
+      .query("learnDrafts")
+      .withIndex("by_user_test", (q) => q.eq("userId", userId).eq("testId", args.testId))
+      .first();
+    return draft ? { answers: draft.answers, updatedAt: draft.updatedAt } : null;
+  },
+});
+
+/** Save the unfinished answers to one test (one draft per user and test). */
+export const saveDraft = mutation({
+  args: { testId: v.id("learnTests"), answers: v.string() },
+  handler: async (ctx, args) => {
+    const userId = await requireUser(ctx);
+    await requireTest(ctx, args.testId, userId);
+    if (args.answers.length > MAX_ANSWERS_JSON) throw new Error("These answers are too long to save.");
+    const existing = await ctx.db
+      .query("learnDrafts")
+      .withIndex("by_user_test", (q) => q.eq("userId", userId).eq("testId", args.testId))
+      .first();
+    if (existing) {
+      await ctx.db.patch(existing._id, { answers: args.answers, updatedAt: Date.now() });
+    } else {
+      await ctx.db.insert("learnDrafts", { userId, testId: args.testId, answers: args.answers, updatedAt: Date.now() });
+    }
+  },
+});
+
+/** Drop the unfinished answers to one test (Retake). */
+export const clearDraft = mutation({
+  args: { testId: v.id("learnTests") },
+  handler: async (ctx, args) => {
+    const userId = await requireUser(ctx);
+    await requireTest(ctx, args.testId, userId);
+    await deleteDrafts(ctx, userId, args.testId);
   },
 });
 

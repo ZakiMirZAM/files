@@ -1,4 +1,5 @@
 import type { FormulaNode } from "./formulaTree";
+import type { GenericStrategy } from "./stageContext/types";
 
 export type SectionKey = "economic" | "credit" | "sector" | "industry" | "comparative" | "individual" | "final_review";
 
@@ -597,6 +598,95 @@ export interface StoryChecks {
 export type StoryForecast = IndividualForecast & { storyChecks: StoryChecks };
 
 export type StoryDcfResult = StoryForecast | { applicable: false; reason: string };
+
+// ── DCF lab, "Your numbers" (GET and POST /api/individual/{t}/dcf-lab) ──
+
+export type DcfLabReinvestment = "earnings" | "salesToCapital";
+export type DcfLabEndValue = "perpetuity" | "liquidation";
+
+/** The 28 lab inputs, in engine units (fractions, dollars, years). The POST
+ *  body holds only the inputs the reader changed; absent or null keeps the
+ *  model's number (backend/api.py DcfLabBody). */
+export interface DcfLabInputs {
+  baseRevenue?: number | null;
+  revenueGrowth?: number | null;
+  highGrowthYears?: number | null;
+  fadeYears?: number | null;
+  stableGrowth?: number | null;
+  marginToday?: number | null;
+  targetMargin?: number | null;
+  marginYears?: number | null;
+  taxRate?: number | null;
+  reinvestment?: DcfLabReinvestment | null;
+  returnOnCapital?: number | null;
+  salesToCapital?: number | null;
+  stableReturn?: number | null;
+  wacc?: number | null;
+  riskFree?: number | null;
+  equityPremium?: number | null;
+  beta?: number | null;
+  costOfDebt?: number | null;
+  debtWeight?: number | null;
+  marginalTax?: number | null;
+  cash?: number | null;
+  debt?: number | null;
+  minorityInterest?: number | null;
+  shares?: number | null;
+  endValue?: DcfLabEndValue | null;
+  liquidationProceeds?: number | null;
+  failureProbability?: number | null;
+  distressProceeds?: number | null;
+}
+
+export type DcfLabInputName = keyof DcfLabInputs;
+
+/** GET dcf-lab: every input with the model's own number. */
+export interface DcfLabDefaultsReady {
+  applicable: true;
+  inputs: Required<DcfLabInputs>;
+  bounds: Partial<Record<DcfLabInputName, { min: number; max: number }>>;
+  choices: { reinvestment: DcfLabReinvestment[]; endValue: DcfLabEndValue[] };
+  baseYear: number | null;
+  valuePerShare: number | null;
+  currentPrice: number | null;
+  riskFreeForStableGrowth: number;
+}
+
+export type DcfLabDefaults = DcfLabDefaultsReady | { applicable: false; reason: string };
+
+export interface DcfLabChecks {
+  /** "kept" carries the rule (backend/valuation/lab.py RULE_*). */
+  inputs: Record<DcfLabInputName, StoryInputCheck>;
+  highGrowthYears: number;
+  fadeYears: number;
+  marginYears: number | null;
+  costOfCapital: {
+    flat: boolean;
+    riskFree: number;
+    equityPremium: number;
+    beta: number | null;
+    costOfEquity: number;
+    costOfDebt: number | null;
+    debtWeight: number;
+    marginalTax: number;
+    wacc: number;
+  };
+  waccStable: number | null;
+  riskFreeUsed: number;
+  reinvestmentStable?: number | null;
+  endValue: DcfLabEndValue;
+  liquidationProceeds: number | null;
+  terminalShare: number | null;
+  valueIfItWorksPerShare: number;
+  failureProbability: number;
+  distressPerShare: number;
+  valuePerShare: number;
+  modelValuePerShare: number | null;
+}
+
+export type DcfLabForecast = IndividualForecast & { labChecks: DcfLabChecks };
+
+export type DcfLabResult = DcfLabForecast | { applicable: false; reason: string };
 
 /** The factual bundle the story conversion reads. Only the fields the page
  *  uses are typed; the rest is passed through untouched. */
@@ -1436,6 +1526,8 @@ export interface IndividualAnalysis {
   leverageRoe?: LeverageRoe | null;
   usesOfCash?: UsesOfCash | null;
   moatDirection?: MoatDirection | null;
+  /** Porter generic-strategy figures with industry ranks (backend company_profile/generic_strategy.py). */
+  genericStrategy?: GenericStrategy | null;
   capexSplit?: CapexSplitBlock | null;
   nextTwoYears?: NextTwoYearsBlock | null;
   peGrowth?: PeGrowth | null;

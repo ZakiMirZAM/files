@@ -108,7 +108,12 @@ async function readerOptions(
     ]);
     // Cached, so the bundle's own resolve a moment later costs nothing.
     const named = await sources.resolveSubject(stage, subject, signal);
-    const rows = await reader.readAnswers(notes.noteScopes(named));
+    // The ticker is the route ticker upper-cased (resolveSubject folds no
+    // alias), which is the scope key IndividualPage saves the company decks
+    // under. Only the company stage reads that scope.
+    const rows = await reader.readAnswers(
+      notes.noteScopes({ ...named, ticker: stage === "company" ? named.ticker : null }),
+    );
     const text = notes.formatReaderNotes(rows, reader.excludeQuestionId);
     const picks = notes.picksFromRows(rows, named.industry);
     return {

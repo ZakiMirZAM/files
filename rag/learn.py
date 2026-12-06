@@ -47,7 +47,7 @@ Cover the request in the order a course would teach it, one idea per card, so th
 
 CARD FORMAT
 front: one clear question that tests understanding or use, in one sentence.
-back: three to seven bullets. Each bullet is a line that begins with "- " and holds one idea as a full sentence. Put a blank line between bullets. Write a formula on its own bullet with "=", for example "- Return on equity = Net income / Average shareholders' equity". Indent a sub-bullet with two spaces only to define the variables of a formula or to give a list the source itself gives.
+back: as many bullets as the idea needs to be fully understood. Each bullet is a line that begins with "- " and holds one idea as a full sentence. Put a blank line between bullets. Write a formula on its own bullet with "=", for example "- Return on equity = Net income / Average shareholders' equity". Indent a sub-bullet with two spaces only to define the variables of a formula or to give a list the source itself gives.
 When a bullet is your own analysis rather than what the source says, begin it exactly with "Beyond the text," and apply what fits the idea: its assumptions, its limitations, trade-offs and incentives, how it helps pick the best company or industry, long term against short term, and the strongest opposing view.
 tags: one to four lowercase, hyphenated topic tags, for example "ratio-analysis".
 
@@ -69,14 +69,16 @@ Return exactly the number of cards the message asks for."""
 
 LEARN_QUIZ_SYSTEM = """\
 You write a practice test for a reader who is learning finance, accounting, economics and investing. The user message gives the subject of the test, either the reader's own request or a deck of the reader's flashcards, and the exact number of multiple-choice and short-answer questions to write in this batch. It may also list questions already written for the same test. Never repeat or closely rephrase one of those.
+Every question must be unique. Within this batch and against every listed question, never reuse a scenario, the same input numbers, the same set of answer choices, or the same idea asked in other words. Never use a template: a question that only swaps new numbers into the wording of another question is a repeat. Build each question from its own idea, example, case or passage in the source, and make it test a different point of the subject. When two questions use one formula, they must ask different things about it (what it measures, which input moves the result, how to read the result, a case where it misleads), each set in its own situation.
 
 RESEARCH
 When the subject is a deck of flashcards, the cards are the primary source: test what the cards teach, and use search_vault or the web only to confirm a fact or to build a believable wrong choice. When the subject is a request, call search_vault first, several times with different wording, then use WebSearch or WebFetch when the vault does not cover a point or a fact must be current or exact, and general knowledge last. Never refuse. Never invent a figure, a formula or a definition.
 
 THE QUESTIONS
 Test understanding and use more than recall of wording: applying a formula to numbers, reading what a result means, choosing between two methods, finding the error in a statement, and explaining why. Mix easy and hard questions and spread them across the whole subject.
+Never make a test only of calculations, even for a quantitative subject such as the CFA Quantitative Methods readings, because the exam also asks conceptual questions. Calculations are at most about half of the questions. The rest are conceptual: what a measure means, which assumption a method needs, when a method fails or misleads, how to read a result, which method fits a situation, and why a rule holds.
 Multiple choice: one question and exactly four choices, with exactly one correct choice. The three wrong choices are mistakes a learner really makes (a wrong sign, the wrong denominator, a confused definition), each about as long as the correct choice. Never use "all of the above" or "none of the above". The explanation says in two or three sentences why the correct choice is right and what mistake the most tempting wrong choice makes. When a question uses numbers, work the arithmetic and check it before writing the choices.
-Short answer: a question that one to four sentences can answer. The answer is the model answer a grader would accept, in one to four sentences, and it names every point a full answer must contain.
+Short answer: a question a learner can answer in their own words. The answer is the model answer a grader would accept, at the length the question needs, and it names every point a full answer must contain.
 
 STYLE (hard rules)
 - Plain words a learner can follow. Define a term inside the question when the question depends on it.
@@ -98,7 +100,7 @@ Judge whether the reader's answer contains the points the model answer names and
 The score is exactly one of three values: 1 when the answer is correct and complete, 0.5 when it is partly correct or misses a point the model answer requires, and 0 when it is wrong, empty or off the question.
 
 FEEDBACK
-Two to five sentences, addressed to the reader as "you", never as "the reader". Say first what the answer got right, then what is missing or wrong and what the correct point is. When the reader's own score differs from yours, say why in one sentence. No headings, no lists and no citations.
+Address the reader as "you", never as "the reader", at whatever length the feedback needs. Say first what the answer got right, then what is missing or wrong and what the correct point is. When the reader's own score differs from yours, say why. Bullet points are allowed for separate missing points. No headings and no citations.
 
 STYLE
 Plain words. No em dashes or en dashes: use a period, a comma or parentheses. Straight quotes only. No filler words and no closing pleasantries.
@@ -107,21 +109,37 @@ WHAT YOU RETURN
 Return one JSON object and nothing else: no text before or after it and no code fence.
 {"score": <1, 0.5 or 0>, "feedback": "..."}"""
 
+LEARN_UNIQUE_SYSTEM = """\
+You check one practice test for repeated questions. The message lists the test's questions, each with its number. A reader must never meet the same question twice.
+
+Two questions repeat when they test the same idea, rule, example, case or calculation, even when the wording, the story around it or the numbers differ. A question that swaps new numbers into another question is a repeat. Two questions that use the same formula or concept but ask about clearly different things (what it measures, which input moves it, how to read the result, a case where it misleads) are not repeats.
+
+Read every question. For each repeat, name the earlier question and the later one that repeats it. Do not call any tool: everything you need is in the message.
+
+Return one JSON object and nothing else: no text before or after it and no code fence.
+{"repeats": [[<earlier number>, <later number>], ...]}
+Return {"repeats": []} when there is no repeat."""
+
 PROMPTS = {
     "LEARN_CARDS_SYSTEM": LEARN_CARDS_SYSTEM,
     "LEARN_QUIZ_SYSTEM": LEARN_QUIZ_SYSTEM,
     "LEARN_GRADE_SYSTEM": LEARN_GRADE_SYSTEM,
+    "LEARN_UNIQUE_SYSTEM": LEARN_UNIQUE_SYSTEM,
 }
 
 # --- route budgets ---------------------------------------------------------------
 # Reasoning effort per route label, merged into server.EFFORT_BY_LABEL ("medium",
 # the owner's setting for every route since 2026-09-05).
-EFFORT_BY_LABEL = {"/learn/cards": "medium", "/learn/quiz": "medium", "/learn/grade": "medium"}
+EFFORT_BY_LABEL = {"/learn/cards": "medium", "/learn/quiz": "medium", "/learn/grade": "medium",
+                   "/learn/unique": "medium"}
 CARDS_MAX_TURNS, CARDS_BUDGET_USD = 24, 3.0
 QUIZ_MAX_TURNS, QUIZ_BUDGET_USD = 20, 3.0
 # Grade runs with allow_web=False (the narrowest tool set options_for offers) and the
 # prompt says to call no tool; three turns leave room for one stray call.
 GRADE_MAX_TURNS, GRADE_BUDGET_USD = 3, 0.5
+# The repeat review reads the whole test at once and calls no tool.
+UNIQUE_MAX_TURNS, UNIQUE_BUDGET_USD = 3, 2.0
+MAX_UNIQUE_QUESTIONS, MAX_UNIQUE_CHARS = 1_000, 600
 
 # --- request caps ----------------------------------------------------------------
 MAX_CARDS_PER_CALL = 25
@@ -132,8 +150,10 @@ MAX_SOURCE_CARDS, MAX_SOURCE_FRONT, MAX_SOURCE_BACK, MAX_SOURCE_TOTAL = 400, 300
 MAX_QUESTION, MAX_MODEL_ANSWER, MAX_USER_ANSWER = 2_000, 4_000, 6_000
 
 # --- output caps -----------------------------------------------------------------
-MAX_FRONT, MAX_BACK, MAX_TAGS, MAX_TAG = 600, 5_000, 6, 40
-MAX_PROMPT_OUT, MAX_CHOICE, MAX_EXPLANATION, MAX_FEEDBACK = 1_500, 600, 2_000, 3_000
+# Raised 2026-11-13 (owner: no length limits on any AI output). These are now
+# runaway guards only; a Convex document still holds at most 1 MiB.
+MAX_FRONT, MAX_BACK, MAX_TAGS, MAX_TAG = 2_000, 30_000, 6, 40
+MAX_PROMPT_OUT, MAX_CHOICE, MAX_EXPLANATION, MAX_FEEDBACK = 4_000, 1_000, 20_000, 20_000
 
 ERR_JSON = "invalid JSON"
 ERR_REQUEST = "request is required"
@@ -206,6 +226,48 @@ def bulletize(back: str) -> str:
 def _key(text: str) -> str:
     """Comparison key for de-duplication: lower case, letters and digits only."""
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+# --- every test question unique (owner rule, 2026-11-15) ---------------------------
+# Same rule as frontend/src/lib/questionDedupe.ts; keep the two in step.
+_STOP = set("""the and for are was with that this what which who how why its his her their from into than
+then does did has have had would will can could should most best following statement statements true
+correct about when where is of to in a an on by or be""".split())
+_WORD_RE = re.compile(r"[a-z0-9]+(?:[.,][0-9]+)*")
+_FIG_RE = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def fingerprint(prompt: str, choices: list[str] | None = None) -> dict:
+    words = _WORD_RE.findall(prompt.lower())
+    content = {w for w in words if any(c.isdigit() for c in w) or (len(w) >= 3 and w not in _STOP)}
+    nums = {n.replace(",", "") for n in _FIG_RE.findall(prompt)}
+    ckey = "|".join(sorted(" ".join(_WORD_RE.findall(c.lower())) for c in choices)) \
+        if choices and len(choices) >= 2 else ""
+    shape = {w for w in content if not any(c.isdigit() for c in w)}
+    return {"key": " ".join(words), "content": content, "shape": shape, "nums": nums, "choices": ckey}
+
+
+def is_repeat(a: dict, b: dict) -> bool:
+    """True when question `a` repeats `b`: the same wording, the same answer choices
+    (numeric, or with 30% of the wording shared), nearly the same wording (75% of
+    the content words shared), the same wording with only the numbers changed (80%
+    of the words other than numbers shared: a template), or the same input numbers
+    with similar wording (45%)."""
+    if not a["key"] or not b["key"]:
+        return False
+    if a["key"] == b["key"]:
+        return True
+    union = len(a["content"] | b["content"])
+    overlap = len(a["content"] & b["content"]) / union if union else 1.0
+    if a["choices"] and a["choices"] == b["choices"] and (any(c.isdigit() for c in a["choices"]) or overlap >= 0.3):
+        return True
+    if overlap >= 0.75:
+        return True
+    # A template: the same wording with new numbers dropped in (owner, 2026-11-15).
+    su = len(a["shape"] | b["shape"])
+    if su >= 4 and len(a["shape"] & b["shape"]) / su >= 0.8:
+        return True
+    return bool(a["nums"]) and a["nums"] == b["nums"] and overlap >= 0.45
 
 
 def _avoid_list(raw) -> tuple[str | None, list[str]]:
@@ -427,7 +489,7 @@ def parse_quiz_output(text, mc_count: int, short_count: int, avoid: list[str] | 
     if items is None:
         return None
     rng = rng or random.Random()
-    seen = {_key(a) for a in (avoid or [])}
+    kept = [fingerprint(a) for a in (avoid or [])]
     mcs: list[dict] = []
     shorts: list[dict] = []
     for item in items:
@@ -442,12 +504,48 @@ def parse_quiz_output(text, mc_count: int, short_count: int, avoid: list[str] | 
             continue
         if q is None or len(bucket) >= cap:
             continue
-        k = _key(q["prompt"])
-        if k in seen:
+        f = fingerprint(q["prompt"], q.get("choices"))
+        if any(is_repeat(f, k) for k in kept):
             continue
-        seen.add(k)
+        kept.append(f)
         bucket.append(q)
     return (mcs + shorts) or None
+
+
+# --- /learn/unique: the final repeat review (owner, 2026-11-15) --------------------
+ERR_UNIQUE = "questions must be a list of 2 to 1000 strings"
+
+
+def validate_unique_request(data) -> tuple[str | None, list[str] | None]:
+    qs = data.get("questions") if isinstance(data, dict) else None
+    if not isinstance(qs, list) or not 2 <= len(qs) <= MAX_UNIQUE_QUESTIONS \
+            or not all(isinstance(q, str) and q.strip() for q in qs):
+        return ERR_UNIQUE, None
+    return None, [" ".join(q.split())[:MAX_UNIQUE_CHARS] for q in qs]
+
+
+def build_unique_prompt(questions: list[str]) -> str:
+    return "The test's questions:\n\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(questions, 1))
+
+
+def parse_unique_output(text, n: int) -> list[int] | None:
+    """The 0-based indexes to drop (the later question of each repeat pair), or None
+    when the output cannot be read. Pairs out of range or pointing at themselves are
+    ignored. The first question of every group of repeats is kept."""
+    found = extract_json(text)
+    if not isinstance(found, dict) or not isinstance(found.get("repeats"), list):
+        return None
+    drop: set[int] = set()
+    for pair in found["repeats"]:
+        if not isinstance(pair, list) or len(pair) != 2:
+            continue
+        a, b = _whole(pair[0]), _whole(pair[1])
+        if a is None or b is None or a == b or not (1 <= a <= n and 1 <= b <= n):
+            continue
+        # Always the later one: in a chain (4 repeats 1, 6 repeats 4) both 4 and 6
+        # go and 1 stays, so no repeat survives.
+        drop.add(max(a, b) - 1)
+    return sorted(drop)
 
 
 # --- /learn/grade ----------------------------------------------------------------
@@ -589,4 +687,22 @@ def make_handlers(run_agent, pick_model, default_model: str, guidance: str = "")
             return _fail(503, ERR_UNREADABLE)
         return web.json_response(parsed)
 
-    return {"cards": cards, "quiz": quiz, "grade": grade}
+    async def unique(request: web.Request) -> web.Response:
+        data = await _body(request)
+        if data is None:
+            return _fail(400, ERR_JSON)
+        err, questions = validate_unique_request(data)
+        if err:
+            return _fail(400, err)
+        text = await _run("/learn/unique", build_unique_prompt(questions), data,
+                          LEARN_UNIQUE_SYSTEM, UNIQUE_MAX_TURNS, UNIQUE_BUDGET_USD, False)
+        if text is None:
+            return _fail(503, ERR_BACKEND)
+        drop = parse_unique_output(text, len(questions))
+        if drop is None:
+            print(f"[/learn/unique] unreadable model output ({len(text)} chars)", flush=True)
+            return _fail(503, ERR_UNREADABLE)
+        print(f"[/learn/unique] {len(drop)} repeats in {len(questions)} questions", flush=True)
+        return web.json_response({"drop": drop})
+
+    return {"cards": cards, "quiz": quiz, "grade": grade, "unique": unique}

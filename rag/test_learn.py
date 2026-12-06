@@ -101,7 +101,7 @@ def test_parse_cards_accepts_bare_list_and_rejects_unusable():
     assert learn.parse_cards_output('{"cards": []}', 5) is None
     assert learn.parse_cards_output('{"cards": "x"}', 5) is None
     assert learn.parse_cards_output("sorry", 5) is None
-    assert learn.parse_cards_output(json.dumps({"cards": [{"front": "x" * 700, "back": "b"}]}), 5) is None
+    assert learn.parse_cards_output(json.dumps({"cards": [{"front": "x" * (learn.MAX_FRONT + 1), "back": "b"}]}), 5) is None
 
 
 # --- /learn/quiz --------------------------------------------------------------------
@@ -307,3 +307,66 @@ def test_bulletize_puts_a_marker_on_every_top_level_paragraph():
 def test_parse_cards_bulletizes_the_back():
     out = json.dumps({"cards": [{"front": "Q", "back": "- One.\n\nTwo."}]})
     assert learn.parse_cards_output(out, 1)[0]["back"] == "- One.\n\n- Two."
+
+
+# --- every test question unique (owner, 2026-11-15) --------------------------------
+def test_quiz_drops_reworded_repeats_with_the_same_numbers_or_choices():
+    import json
+    items = [
+        {"type": "mc", "prompt": "A firm has equity of $600, debt of $400, a cost of equity of 10% and an "
+                                 "after-tax cost of debt of 5%. What is its WACC?",
+         "choices": ["8.0%", "7.5%", "10.0%", "6.0%"], "answer": 0, "explanation": "0.6 x 10% + 0.4 x 5%."},
+        {"type": "mc", "prompt": "Given equity of $600 and debt of $400, with a 10% cost of equity and a 5% "
+                                 "after-tax cost of debt, calculate the WACC.",
+         "choices": ["10.0%", "6.0%", "8.0%", "7.5%"], "answer": 2, "explanation": "Same weights."},
+        {"type": "mc", "prompt": "A firm has equity of $900, debt of $100, a cost of equity of 12% and an "
+                                 "after-tax cost of debt of 4%. What is its WACC?",
+         "choices": ["11.2%", "12.0%", "8.0%", "10.4%"], "answer": 0, "explanation": "0.9 x 12% + 0.1 x 4%."},
+        {"type": "short", "prompt": "Explain why a company with a high ROIC can still destroy value.",
+         "answer": "When ROIC is below WACC on new capital."},
+        {"type": "short", "prompt": "Explain why a company with high ROIC can still destroy value?",
+         "answer": "Same."},
+    ]
+    out = learn.parse_quiz_output(json.dumps({"questions": items}), 5, 5)
+    prompts = [q["prompt"] for q in out]
+    # The $900 question is the $600 one with new numbers dropped in: a template, so a repeat.
+    assert len(out) == 2
+    assert prompts[0].startswith("A firm has equity of $600") and prompts[1].startswith("Explain why")
+
+
+def test_quiz_drops_a_repeat_of_an_avoid_item():
+    import json
+    items = [{"type": "short", "prompt": "Explain why a company with high ROIC can still destroy value?",
+              "answer": "When ROIC is below WACC."}]
+    avoid = ["Explain why a company with a high ROIC can still destroy value."]
+    assert learn.parse_quiz_output(json.dumps({"questions": items}), 0, 1, avoid) is None
+
+
+def test_word_only_choice_sets_can_serve_two_questions():
+    a = learn.fingerprint("What happens to a bond's price when market interest rates go up?",
+                          ["It rises", "It falls", "It stays the same", "It cannot be known"])
+    b = learn.fingerprint("If a company buys back shares with cash, what happens to its earnings per share?",
+                          ["It rises", "It falls", "It stays the same", "It cannot be known"])
+    assert not learn.is_repeat(b, a)
+
+
+# --- /learn/unique: the final repeat review ----------------------------------------
+def test_unique_drops_the_later_question_of_each_repeat_even_in_a_chain():
+    out = '{"repeats": [[1, 4], [4, 6], [2, 2], [9, 1], [3, "x"]]}'
+    assert learn.parse_unique_output(out, 6) == [3, 5]
+    assert learn.parse_unique_output('{"repeats": []}', 6) == []
+    assert learn.parse_unique_output("no json here", 6) is None
+
+
+def test_unique_request_validation():
+    assert learn.validate_unique_request({"questions": ["a"]})[0] == learn.ERR_UNIQUE
+    assert learn.validate_unique_request({"questions": ["a", 3]})[0] == learn.ERR_UNIQUE
+    assert learn.validate_unique_request({"questions": ["a"] * 1001})[0] == learn.ERR_UNIQUE
+    err, qs = learn.validate_unique_request({"questions": ["  What  is\nWACC? ", "x" * 5000]})
+    assert err is None and qs[0] == "What is WACC?" and len(qs[1]) == learn.MAX_UNIQUE_CHARS
+    assert learn.build_unique_prompt(["A", "B"]).endswith("1. A\n2. B")
+
+
+def test_quiz_prompt_asks_for_conceptual_questions_too():
+    assert "Never make a test only of calculations" in learn.LEARN_QUIZ_SYSTEM
+    assert "Never use a template" in learn.LEARN_QUIZ_SYSTEM

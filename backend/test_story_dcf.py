@@ -65,7 +65,8 @@ def test_story_forecast_has_the_page_forecast_shape():
     assert sf["valuationSelection"] is None and sf["exitCrossCheckPerShare"] is None
     assert sf["assumptions"]["operatingMarginTarget"] == 0.2
     assert set(sf["storyChecks"]["inputs"]) == {"totalMarket", "marketGrowth10y", "shareYear10",
-        "targetMargin", "salesToCapital", "failureProbability", "distressProceeds", "stableRoic"}
+        "targetMargin", "salesToCapital", "failureProbability", "distressProceeds", "stableRoic",
+        "growthYears", "fadeYears"}
     assert sf["storyChecks"]["wacc"] == f["assumptions"]["wacc"]
 
 def test_failure_probability_sets_the_one_value_per_share():
@@ -97,6 +98,33 @@ def test_body_names_map_onto_story_inputs():
         "distressProceeds": 5.0, "stableRoic": 0.09})
     assert s == StoryInputs(1.0, 0.02, 0.1, 0.2, 2.0, 0.1, 5.0, 0.09)
 
+def test_body_maps_the_story_years():
+    s = sd.story_inputs_from_body({"stages": 3, "growthYears": 14, "fadeYears": 6})
+    assert (s.stages, s.growth_years, s.fade_years) == (3, 14, 6)
+    s = sd.story_inputs_from_body({"growthYears": None})
+    assert s.growth_years is None and s.fade_years is None
+
+def test_story_checks_carry_the_years_that_ran():
+    rows = _mature_dividend_payer(); f = _model(rows)
+    plain = sd.build_story_forecast(f, _latest(rows), StoryInputs())
+    assert plain["storyChecks"]["stages"] == {"story": None, "used": 3, "nHigh": 5, "nTransition": 5}
+    sf = sd.build_story_forecast(f, _latest(rows), sd.story_inputs_from_body(
+        {"stages": 3, "growthYears": 14, "fadeYears": 6}))
+    assert sf["storyChecks"]["stages"] == {"story": 3, "used": 3, "nHigh": 14, "nTransition": 6}
+    assert len(sf["rows"]) == 20 and sf["assumptions"]["horizonYears"] == 20
+    assert sf["years"][-1] == f["baseYear"] + 20
+    assert sf["storyChecks"]["inputs"]["growthYears"] == {"status": "applied", "rule": None}
+    assert sf["storyChecks"]["inputs"]["fadeYears"] == {"status": "applied", "rule": None}
+
+def test_all_null_story_still_equals_each_stage_variant_through_the_body():
+    for rows in (_mature_dividend_payer(), _profitable_fast_grower()):
+        f = _model(rows)
+        for n in ("1", "2", "3"):
+            sf = sd.build_story_forecast(f, _latest(rows), sd.story_inputs_from_body(
+                {"stages": int(n), "growthYears": None, "fadeYears": None}))
+            assert sf["intrinsicPerShare"] == approx(
+                f["valuationSelection"]["stageVariants"][n]["intrinsicPerShare"], rel=1e-3), n
+
 # --- routes ----------------------------------------------------------------
 def _client(monkeypatch):
     import api
@@ -122,6 +150,17 @@ def test_story_dcf_rejects_nonsense_at_the_boundary(monkeypatch):
     c = _client(monkeypatch)
     for body in ({"marketGrowth10y": 9}, {"failureProbability": 1.5}, {"totalMarket": "abc"},
                  {"totalMarket": 0}, {"salesToCapital": -1}, {"unknownField": 1}):
+        assert c.post("/api/individual/TEST/story-dcf", json=body).status_code == 422, body
+
+def test_story_dcf_route_takes_the_years(monkeypatch):
+    # The body's growthYears and fadeYears reach the engine through the route.
+    c = _client(monkeypatch)
+    out = c.post("/api/individual/TEST/story-dcf", json={"stages": 3, "growthYears": 14, "fadeYears": 6}).json()
+    assert len(out["rows"]) == 20 and out["storyChecks"]["stages"]["nHigh"] == 14
+    assert out["storyChecks"]["stages"]["nTransition"] == 6
+    plain = c.post("/api/individual/TEST/story-dcf", json={"stages": 3}).json()
+    assert len(plain["rows"]) == 10 and plain["intrinsicPerShare"] != out["intrinsicPerShare"]
+    for body in ({"growthYears": 31}, {"fadeYears": 21}, {"growthYears": -1}, {"growthYears": 2.5}):
         assert c.post("/api/individual/TEST/story-dcf", json=body).status_code == 422, body
 
 def test_story_forecast_never_mutates_the_cached_forecast():
@@ -174,6 +213,20 @@ def test_company_history_and_marginal_sales_to_capital():
     assert h[-1]["operatingMargin"] == approx(0.1)
     assert sd.marginal_sales_to_capital(rows) == approx(100.0 / 50.0)
     assert sd.marginal_sales_to_capital(rows[:5]) is None
+
+def test_return_over_cost_is_each_year_roic_minus_today_wacc():
+    hist = [{"roic": r} for r in (0.05, 0.06, None, 0.07, 0.08, 0.09, 0.10, 0.11, 0.12, 0.13, 0.14)]
+    out = sd.return_over_cost(hist, 0.08)
+    assert out["latest"] == approx(0.06)
+    assert out["fiveYearMedian"] == approx(0.12 - 0.08)              # 0.10 .. 0.14
+    assert out["tenYearMedian"] == approx(0.095 - 0.08)              # ten years with a ROIC
+    short = sd.return_over_cost(hist[-4:], 0.08)
+    assert short["latest"] == approx(0.06) and short["fiveYearMedian"] is None
+    assert sd.return_over_cost(hist, None) == {"latest": None, "fiveYearMedian": None, "tenYearMedian": None}
+    assert sd.return_over_cost(hist[:-1] + [{"roic": None}], 0.08)["latest"] is None
+    lines = _ctx()["dataBlock"].splitlines()
+    assert any(l.startswith("Firm return on capital minus cost of capital: ") for l in lines)
+    assert not any(l.startswith("Ten-year median return on capital") for l in lines)   # nine years
 
 def test_marginal_sales_to_capital_drops_ratios_outside_the_model_bounds():
     # Buybacks can leave invested capital almost flat while revenue grows
@@ -273,6 +326,9 @@ _BLOCK_LABELS = [
       for stat in ("median", "upper quartile", "top decile")),
     "Synthetic rating", "Synthetic rating class", "Interest coverage",
     "Cash", "Gross debt", "Minority interest", "Diluted shares", "Risk-free rate", "WACC",
+    "Firm return on capital minus cost of capital",
+    "Five-year median return on capital minus cost of capital",
+    "Ten-year median return on capital minus cost of capital",
     "Model high growth rate", "Model stable growth rate", "Model operating margin today",
     "Model long-run operating margin", "Model sales to capital",
     "Model return on capital after growth ends", "Model tax rate", "Model intrinsic value per share",
@@ -293,8 +349,11 @@ def _grader():
 
 def _full_block():
     c = _ctx(_FULL_RANGES)
-    # This fixture leaves three figures empty; fill them so every grammar line prints.
+    # This fixture leaves four figures empty (nine years of history, so no ten-year
+    # median); fill them so every grammar line prints. One return-over-cost line is
+    # negative, so the minus sign goes through the grader too.
     return sd.story_data_block({**c, "marginalSalesToCapital5y": 1.38,
+                                "returnOverCost": {**c["returnOverCost"], "tenYearMedian": -0.0125},
                                 "credit": {**c["credit"], "interestCoverage": 22.4},
                                 "balance": {**c["balance"], "minorityInterest": 12.0},
                                 "model": {**c["model"], "salesToCapital": 1.42}})
@@ -380,10 +439,12 @@ def test_story_dcf_body_takes_a_stage_count(monkeypatch):
     c = _client(monkeypatch)
     for n in (1, 2, 3):
         r = c.post("/api/individual/TEST/story-dcf", json={"stages": n}).json()
-        assert r["storyChecks"]["stages"] == {"story": n, "used": n}
+        shape = {1: (0, 0), 2: (5, 0), 3: (5, 5)}[n]
+        assert r["storyChecks"]["stages"] == {"story": n, "used": n,
+                                               "nHigh": shape[0], "nTransition": shape[1]}
         assert len(r["rows"]) == {1: 0, 2: 5, 3: 10}[n] and r["assumptions"]["horizonYears"] == len(r["rows"])
     assert c.post("/api/individual/TEST/story-dcf", json={"stages": None}).json()["storyChecks"]["stages"] == \
-        {"story": None, "used": 3}
+        {"story": None, "used": 3, "nHigh": 5, "nTransition": 5}
     for bad in (0, 4, 2.5, "2", True):
         assert c.post("/api/individual/TEST/story-dcf", json={"stages": bad}).status_code == 422, bad
 

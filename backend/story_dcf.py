@@ -39,7 +39,7 @@ _BODY_FIELDS = {
     "shareYear10": "share_year10", "targetMargin": "target_margin",
     "salesToCapital": "sales_to_capital", "failureProbability": "failure_probability",
     "distressProceeds": "distress_proceeds", "stableRoic": "stable_roic",
-    "stages": "stages",
+    "stages": "stages", "growthYears": "growth_years", "fadeYears": "fade_years",
 }
 
 
@@ -139,7 +139,8 @@ def build_story_forecast(forecast: dict, latest: Mapping, story: StoryInputs) ->
         "storyChecks": {
             "inputs": v["checks"],
             "revenueGrowth": v["revenueGrowth"],
-            "stages": v["stages"],
+            # The stage lengths that ran: the story's years, else the stage count's shape.
+            "stages": {**v["stages"], "nHigh": kw["n_high"], "nTransition": kw["n_transition"]},
             "marketYear10": v["marketYear10"],
             "revenueYear10": v["revenueYear10"],
             "impliedShareYear10": v["impliedShareYear10"],
@@ -349,8 +350,27 @@ def build_story_context(*, ticker: str, analysis: dict, rows: list, ranges: dict
         },
         "defaultRates": dict(TEN_YEAR_DEFAULT_RATE),
     }
+    ctx["returnOverCost"] = return_over_cost(history, a.get("wacc"))
     ctx["dataBlock"] = story_data_block(ctx)
     return ctx
+
+
+def return_over_cost(history: list[dict], wacc: Any) -> dict:
+    """The Firm ROIC of each history year minus today's WACC (the only cost of
+    capital the site computes; no past WACC is on file): the latest year, and the
+    median of the last five and ten years with a ROIC. A median needs its full
+    count of years, as fiveYearMedianMargin does; a missing figure is None."""
+    out = {"latest": None, "fiveYearMedian": None, "tenYearMedian": None}
+    if not _finite(wacc) or not history:
+        return out
+    if _finite(history[-1].get("roic")):
+        out["latest"] = history[-1]["roic"] - wacc
+    diffs = [h["roic"] - wacc for h in history if _finite(h.get("roic"))]
+    if len(diffs) >= 5:
+        out["fiveYearMedian"] = statistics.median(diffs[-5:])
+    if len(diffs) >= _HISTORY_YEARS:
+        out["tenYearMedian"] = statistics.median(diffs[-_HISTORY_YEARS:])
+    return out
 
 
 # ── Data block ───────────────────────────────────────────────────────────────
@@ -415,6 +435,9 @@ _RANGE_FIELDS = (("operatingMargin", "operating margin", _pct),
                  ("salesToCapital", "sales to capital", _ratio),
                  ("roic", "ROIC", _pct), ("revenueGrowth", "revenue growth", _pct))
 _RANGE_STATS = (("median", "median"), ("p75", "upper quartile"), ("p90", "top decile"))
+_RETURN_OVER_COST = (("latest", "Firm return on capital minus cost of capital"),
+                     ("fiveYearMedian", "Five-year median return on capital minus cost of capital"),
+                     ("tenYearMedian", "Ten-year median return on capital minus cost of capital"))
 _MODEL_FIELDS = (("revenueGrowthInitial", "Model high growth rate", _pct),
                  ("revenueGrowthTerminal", "Model stable growth rate", _pct),
                  ("operatingMarginCurrent", "Model operating margin today", _pct),
@@ -478,6 +501,13 @@ def story_data_block(ctx: dict) -> str:
     put("Diluted shares", balance.get("dilutedShares"), _count)
     put("Risk-free rate", ctx.get("riskFreeRate"), _pct)
     put("WACC", ctx.get("wacc"), _pct)
+    # Return on capital minus cost of capital. "Firm" only on the latest line and no
+    # "Firm" on the medians, so no label's words are a subset of another's (the
+    # rule the five-year median margin follows), and the line carries no spread-
+    # style word, so a proof's figure binds to it, not to Firm ROIC or WACC.
+    over = ctx.get("returnOverCost") or {}
+    for key, label in _RETURN_OVER_COST:
+        put(label, over.get(key), _pct)
 
     model = ctx.get("model") or {}
     for key, label, fmt in _MODEL_FIELDS:

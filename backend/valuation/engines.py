@@ -338,7 +338,8 @@ def run_fcff_revenue(*,
                      reinvest_method: str = "earnings",
                      sales_to_capital: Optional[float] = None,
                      equity_adjust: float = 0.0,
-                     shares: Optional[float] = None) -> Optional[dict]:
+                     shares: Optional[float] = None,
+                     margin_years: Optional[int] = None) -> Optional[dict]:
     """Revenue-driven multi-stage FCFF valuation — the production engine behind
     every stage variant (the pure ``run_fcff`` above is the EBIT-driven form
     the book's worked examples replicate).
@@ -355,7 +356,13 @@ def run_fcff_revenue(*,
 
     1-stage (n_high = n_transition = 0) is the stable-growth perpetuity off
     the CURRENT margin. Returns None when the inputs cannot support the model
-    — never a fabricated value."""
+    — never a fabricated value.
+
+    ``margin_years`` (the DCF lab only): the year in which the margin reaches
+    its target, when that is sooner than the end of the explicit period. A
+    long growth period then no longer stretches the margin path, and a
+    cyclical margin can normalise in a year or two. ``None`` (every model
+    path) keeps the fade across the whole explicit period, byte for byte."""
     use_s2c = reinvest_method == "salesToCapital"
     if (base_revenue is None or base_revenue <= 0
             or margin_cur is None or margin_tgt is None
@@ -416,8 +423,11 @@ def run_fcff_revenue(*,
     rev = base_revenue
     ebit_after_tax = 0.0
     proj_rows: list[dict] = []
+    # Years over which the margin reaches its target: the whole explicit
+    # period unless the lab names a shorter one.
+    fade_years = total if margin_years is None else max(1, min(int(margin_years), total))
     for plan, roic_t in zip(plans, roic_path):
-        frac = (plan.t - 1) / (total - 1) if total > 1 else 1.0
+        frac = min(1.0, (plan.t - 1) / (fade_years - 1)) if fade_years > 1 else 1.0
         margin_t = margin_cur + (margin_tgt - margin_cur) * frac
         prev_rev = rev
         rev = rev * (1.0 + plan.growth)

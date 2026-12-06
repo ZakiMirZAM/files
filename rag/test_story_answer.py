@@ -18,9 +18,25 @@ OK = {"ticker": "RACE", "company": "Ferrari", "questionId": "indiv.story.market"
 def test_validate_accepts_every_story_and_check_id_and_rejects_others():
     for qid in story_answer.QUESTION_IDS:
         assert story_answer.validate_request({**OK, "questionId": qid})[0] is None
-    assert len(story_answer.QUESTION_IDS) == 11
+    assert len(story_answer.QUESTION_IDS) == 12
+    assert "indiv.story.path_to_returns" in story_answer.QUESTION_IDS
     for bad in ("indiv.story.nope", "", None, 3):
         assert story_answer.validate_request({**OK, "questionId": bad})[0] == story_answer.ERR_ID
+
+
+def test_reader_notes_are_optional_capped_and_titled_in_the_prompt():
+    v = story_answer.validate_request
+    _e, p = v(OK)
+    assert p["readerNotes"] == "" and story_answer.READER_NOTES_TITLE not in story_answer.build_prompt(p)
+    assert v({**OK, "readerNotes": None})[0] is None
+    assert v({**OK, "readerNotes": "x" * 6000})[0] is None
+    assert v({**OK, "readerNotes": "x" * 6001})[0] == story_answer.ERR_NOTES_LONG
+    assert v({**OK, "readerNotes": ["x"]})[0] == story_answer.ERR_NOTES
+    _e, p = v({**OK, "questionId": "indiv.story.path_to_returns",
+               "readerNotes": "  Competition: rivals cut prices.  "})
+    text = story_answer.build_prompt(p, "\n\nGUIDE")
+    assert "The reader's notes from other parts of the site:\nCompetition: rivals cut prices." in text
+    assert text.index("The reader's answer:") < text.index("The reader's notes") < text.index("GUIDE")
 
 
 def test_validate_caps_and_required_fields():
@@ -123,6 +139,18 @@ def test_handler_runs_the_answer_prompt_with_web_and_research(monkeypatch):
     assert seen["budget"] == server.STORY_ANSWER_BUDGET_USD == 1.5
     assert seen["label"] == "/story-answer" and seen["web"] is True
     assert server.research_tools.GUIDANCE in seen["prompt"]
+
+
+def test_handler_passes_reader_notes_to_the_prompt(monkeypatch):
+    seen = {}
+    async def fake(prompt, *a, **k):
+        seen["prompt"] = prompt
+        return '{"answer": "A.", "builtOnReader": true}', []
+    monkeypatch.setattr(server, "run_agent", fake)
+    assert call({**OK, "readerNotes": "Management: buys back stock at any price."})[0] == 200
+    assert ("The reader's notes from other parts of the site:\n"
+            "Management: buys back stock at any price.") in seen["prompt"]
+    assert call({**OK, "readerNotes": "x" * 6001})[0] == 400
 
 
 def test_handler_failures_are_json(monkeypatch):

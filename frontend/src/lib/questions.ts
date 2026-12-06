@@ -97,6 +97,7 @@ export const QUALITATIVE_QUESTIONS: Record<SectionKey, QualitativeGroup[]> = {
         { id: "econ.herd", text: "How strong is herd behavior right now, with buyers piling in mainly because everyone else is buying?" },
         { id: "econ.valuation_vs_fundamentals", text: "Are prices being set by story and momentum rather than fundamentals like earnings, cash flow, and reasonable valuations?" },
         { id: "econ.greed_to_fear", text: "If a first real market decline hit, how fast could the mood flip from greed to fear, and what would signal that the turn has begun?" },
+        { id: "econ.pessimist", text: "How would a pessimist think about this economy?" },
       ],
     },
     {
@@ -521,6 +522,7 @@ export const QUALITATIVE_QUESTIONS: Record<SectionKey, QualitativeGroup[]> = {
         { id: "sec.sentiment", text: "How does sell-side and retail sentiment toward the sector compare to the fundamentals?" },
         { id: "sec.short_interest", text: "What does short interest look like across the sector?" },
         { id: "sec.contrarian", text: "Is there a contrarian opportunity here, sector hated, but fundamentals improving?" },
+        { id: "sec.pessimist", text: "How would a pessimist think about this sector?" },
       ],
     },
     {
@@ -607,6 +609,7 @@ export const QUALITATIVE_QUESTIONS: Record<SectionKey, QualitativeGroup[]> = {
         { id: "ind.investor_psych", text: "Describe the psychology of investors who invest within this industry." },
         { id: "ind.reputability", text: "How reputable and likable is the industry, does it project clear core values?" },
         { id: "ind.management_mindsets", text: "What's the mindset of management at the highest market-cap companies in the industry?" },
+        { id: "ind.pessimist", text: "How would a pessimist think about this industry?" },
       ],
     },
     {
@@ -1103,6 +1106,7 @@ export const QUALITATIVE_QUESTIONS: Record<SectionKey, QualitativeGroup[]> = {
         { id: "indiv.bubble_overvalued", text: "Explain why this equity is overvalued based on investor behavior and statement trends (price and valuation climbing faster than revenue, earnings, and cash flow). Which of the bubble patterns below are at work?" },
         { id: "indiv.bubble_narrative", text: "Is a 'new era' story driving the price: a belief in permanent prosperity, recovery euphoria after war or past recessions, and a few highly visible winners taken as proof the boom will last?" },
         { id: "indiv.bubble_psychology", text: "Are buyers acting on overconfidence, herd mentality, and fear of missing out (FOMO) so the price is set by the crowd rather than by fundamentals like earnings and cash flow?" },
+        { id: "indiv.bubble_seller", text: "What does a seller think about this investment?" },
         { id: "indiv.bubble_turn", text: "What could end the bubble: rising interest rates while companies and households already carry heavy debt, and a first market decline that flips the mood from greed to fear?" },
       ],
     },

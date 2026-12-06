@@ -1,8 +1,63 @@
 import { useMemo, Fragment, type ReactNode } from "react";
+import katex from "katex";
+import "katex/dist/katex.min.css";
 import { parseMarkdown, parseInline, type MdBlock } from "../lib/markdown";
+import { SourceLink } from "./SourceLink";
 
 interface MarkdownProps {
   content: string;
+}
+
+/** Longest TeX source handed to KaTeX; anything longer shows as source. */
+const MAX_TEX_LENGTH = 5000;
+
+/**
+ * LaTeX through KaTeX. KaTeX escapes its input and `trust: false` blocks \href
+ * and friends, so the HTML it returns is safe to insert. A malformed formula
+ * renders as its source in red. AI text is untrusted and saved, so anything
+ * KaTeX still throws on (deep nesting overflows the stack) returns null here
+ * and the caller shows the source, instead of crashing on every reload.
+ * `maxSize` caps user-sized boxes (\rule, \kern) in em; `maxExpand` caps macro expansion.
+ */
+export function renderTex(tex: string, display: boolean): string | null {
+  if (tex.length > MAX_TEX_LENGTH) return null;
+  try {
+    return katex.renderToString(tex, {
+      displayMode: display,
+      throwOnError: false,
+      trust: false,
+      strict: "ignore",
+      output: "html",
+      maxSize: 20,
+      maxExpand: 1000,
+    });
+  } catch {
+    return null;
+  }
+}
+
+function TeX({ tex, display }: { tex: string; display: boolean }): ReactNode {
+  const html = useMemo(() => renderTex(tex, display), [tex, display]);
+  if (html === null) {
+    return <code className="font-mono text-[0.85em] text-white/80 break-all">{tex}</code>;
+  }
+  // overflow-hidden + paint containment keep oversized or shifted boxes
+  // (\raisebox, negative \kern) from drawing over the rest of the page.
+  if (display) {
+    return (
+      <div
+        data-equation
+        className="my-5 px-4 py-4 rounded-sm border border-gold/15 bg-white/[0.03] overflow-x-auto overflow-y-hidden [contain:paint] text-white/90"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  }
+  return (
+    <span
+      className="inline-block max-w-full align-middle overflow-hidden [contain:paint] text-white/90"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }
 
 /** Render inline **bold** / *italic* / `code` for a single string. */
@@ -11,8 +66,21 @@ function Inline({ text }: { text: string }): ReactNode {
   return (
     <>
       {tokens.map((t, i) => {
-        if (t.kind === "bold") return <strong key={i} className="text-white/90 font-semibold">{t.value}</strong>;
-        if (t.kind === "italic") return <em key={i} className="text-white/80">{t.value}</em>;
+        if (t.kind === "math") return <TeX key={i} tex={t.value} display={false} />;
+        if (t.kind === "source") return <SourceLink key={i} tag={t.value} />;
+        // Emphasis content is parsed again, so math and source links inside it still render.
+        if (t.kind === "bold")
+          return (
+            <strong key={i} className="text-white/90 font-semibold">
+              <Inline text={t.value} />
+            </strong>
+          );
+        if (t.kind === "italic")
+          return (
+            <em key={i} className="text-white/80">
+              <Inline text={t.value} />
+            </em>
+          );
         if (t.kind === "code")
           return (
             <code key={i} className="font-mono text-[0.85em] text-gold bg-white/[0.06] px-1.5 py-0.5 rounded">
@@ -198,6 +266,8 @@ function asEquation(text: string): string | null {
 
 function Block({ block }: { block: MdBlock }): ReactNode {
   switch (block.type) {
+    case "math":
+      return <TeX tex={block.tex} display />;
     case "heading": {
       if (block.level === 1) {
         // The file's H1 is the metric name, already shown in the dropdown header.

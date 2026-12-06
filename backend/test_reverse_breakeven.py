@@ -267,3 +267,71 @@ def test_an_unsolved_driver_shows_the_run_at_the_end_nearest_the_price():
     _check_breakdown(m["valuation"], 1e6)
     assert m["valuation"]["gapToPrice"] < 0        # the shortfall
     assert m["valuation"]["rows"][-1]["operatingMargin"] == 0.8
+
+
+# ── implied_growth_years ────────────────────────────────────────────────────
+
+YEARS_WACC = 0.10
+YEARS_RUN = rb.engine_runner(lambda b: YEARS_WACC)
+
+
+def _years_kw(**over):
+    # No tax, flat 20% margin, 10% growth on a 20% return, 2% stable growth.
+    kw = {"base_revenue": 100.0, "margin_cur": 0.20, "margin_tgt": 0.20, "tax": 0.0,
+          "g_high": 0.10, "g_stable": 0.02, "n_high": 5, "n_transition": 0,
+          "beta_high": 1.3, "roic_high": 0.20, "roic_stable": 0.15,
+          "reinvest_method": "earnings", "sales_to_capital": 2.0,
+          "equity_adjust": 0.0, "shares": 1.0}
+    return {**kw, **over}
+
+
+def test_growth_years_by_hand():
+    # n=0: 20 x 1.02 x (1 - 0.02/0.10) / 0.08 = 204.
+    # n=1: FCFF 22 x 0.8 = 17.6 / 1.1 = 16, end value 22 x 1.02 x 0.8 / 0.08 / 1.1 = 204: 220.
+    # n=2: 11/1.1 + 19.36/1.21 + 246.84/1.21 = 10 + 16 + 204 = 230.
+    out = rb.implied_growth_years(_years_kw(), YEARS_RUN, 225.0, wacc_stable=YEARS_WACC, max_years=5)
+    values = [c["valuePerShare"] for c in out["curve"]]
+    assert values[:3] == [approx(204.0, abs=0.01), approx(220.0, abs=0.01), approx(230.0, abs=0.01)]
+    assert out["status"] == "solved" and out["impliedYears"] == 1.5
+    assert [c["years"] for c in out["curve"]] == list(range(6))
+
+
+def test_growth_years_curve_rises_when_the_return_beats_the_cost_of_capital():
+    kw = _kw()                                     # ROIC 15% against an 8% cost of capital
+    out = rb.implied_growth_years(kw, rb.engine_runner(lambda b: WACC), 1e9, wacc_stable=WACC)
+    values = [c["valuePerShare"] for c in out["curve"]]
+    assert len(values) == 31 and all(v is not None for v in values)
+    assert all(b > a for a, b in zip(values, values[1:]))
+    assert out["status"] == "below_range" and out["impliedYears"] is None
+
+
+def test_growth_years_statuses():
+    kw = _years_kw()
+    above = rb.implied_growth_years(kw, YEARS_RUN, 100.0, wacc_stable=YEARS_WACC)
+    assert above["status"] == "above_range" and above["impliedYears"] is None
+    below = rb.implied_growth_years(kw, YEARS_RUN, 1e9, wacc_stable=YEARS_WACC)
+    assert below["status"] == "below_range"
+    none = rb.implied_growth_years(_years_kw(roic_high=0.08), YEARS_RUN, 300.0,
+                                   wacc_stable=YEARS_WACC)
+    assert none["status"] == "no_excess_return" and none["impliedYears"] is None
+    for r in (above, below, none):
+        assert r["reason"] and "—" not in r["reason"]
+    assert rb.implied_growth_years(kw, YEARS_RUN, 0.0, wacc_stable=YEARS_WACC)["status"] == "no_target"
+    dead = rb.implied_growth_years(kw, lambda k: None, 225.0, wacc_stable=YEARS_WACC)
+    assert dead["status"] == "no_value"
+
+
+def test_growth_years_n0_uses_the_stable_beta_of_the_multi_year_runs():
+    seen = []
+    def run(k):
+        seen.append(k["beta_high"])
+        return YEARS_RUN(k)
+    rb.implied_growth_years(_years_kw(), run, 225.0, wacc_stable=YEARS_WACC, max_years=2)
+    assert seen == [1.0, 1.3, 1.3]
+
+
+def test_growth_years_never_mutates_kw():
+    kw = _years_kw()
+    before = copy.deepcopy(kw)
+    rb.implied_growth_years(kw, YEARS_RUN, 225.0, wacc_stable=YEARS_WACC)
+    assert kw == before

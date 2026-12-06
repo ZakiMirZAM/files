@@ -12,6 +12,7 @@
 
 import type { RuntimeGroup, RuntimeQuestion } from "./types";
 import { q, ctx } from "./deckBuilders";
+import { EVOLUTION_DRIVER_QUESTIONS } from "./forceForecastCopy";
 import type {
   GroupMapGroup,
   ShareReturnFit,
@@ -569,6 +570,9 @@ export function buildEvolutionDeck(
           "Name the policy change likely to raise the capital needed or the minimum size required to compete here. A rule that raises the price of admission protects whoever is already inside.",
           figures,
         ),
+        // Evolution drivers (owner-approved 2026-11-26, forceForecastCopy.ts),
+        // shown before the closing question so it can pull them together.
+        ...EVOLUTION_DRIVER_QUESTIONS.map((d) => q(d.id, d.text, figures)),
         q(
           "ind.evolve.5",
           `Putting the six charts above and your answers together, decide whether the barriers protecting established companies are rising, holding, or falling, and name the process driving it. ${EVOLUTION_COPY.lifeCycleNote} No length limit; summarize everything from the questions above into the best complete picture you can.`,

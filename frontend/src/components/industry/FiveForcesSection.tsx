@@ -5,7 +5,8 @@
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { IndustryStructure } from "../../lib/industryStructureApi";
-import type { RuntimeGroup, SectionKey } from "../../lib/types";
+import type { RuntimeGroup, RuntimeQuestion, SectionKey } from "../../lib/types";
+import { FIVE_YEARS_OUT, FORCE_FORECAST_QUESTIONS, FUTURE_RATING_IDS } from "../../lib/forceForecastCopy";
 import {
   buildEntryTiles,
   buildRivalryTiles,
@@ -56,10 +57,16 @@ const FORCE_RATING_IDS: Record<ForceKey, string> = {
 
 // The question decks that take no arguments are the same objects on every
 // render, so they are built once here rather than memoized per component.
+// A force's five-years-out question, where one exists, goes last in its card.
+const withForecast = (key: ForceKey, questions: RuntimeQuestion[]): RuntimeQuestion[] => {
+  const forecast = FORCE_FORECAST_QUESTIONS[key];
+  return forecast ? [...questions, forecast] : questions;
+};
+
 const FORCE_GROUPS: Record<ForceKey, RuntimeGroup> = {
   entry: { title: FORCE_TITLES.entry, questions: buildEntryQuestions() },
-  rivalry: { title: FORCE_TITLES.rivalry, questions: buildRivalryQuestions() },
-  substitutes: { title: FORCE_TITLES.substitutes, questions: buildSubstitutesQuestions() },
+  rivalry: { title: FORCE_TITLES.rivalry, questions: withForecast("rivalry", buildRivalryQuestions()) },
+  substitutes: { title: FORCE_TITLES.substitutes, questions: withForecast("substitutes", buildSubstitutesQuestions()) },
   buyers: { title: FORCE_TITLES.buyers, questions: buildBuyersQuestions() },
   suppliers: { title: FORCE_TITLES.suppliers, questions: buildSuppliersQuestions() },
 };
@@ -68,6 +75,23 @@ const SYNTHESIS_GROUP: RuntimeGroup = {
   title: FORCES_SYNTHESIS_TITLE,
   questions: [FORCES_SYNTHESIS],
 };
+
+/** The 1-to-5 number of each force's saved reason-first rating, by id. */
+function readRatings(
+  answers: { questionId: string; answer: string }[] | undefined,
+  ids: Record<ForceKey, string>,
+): Partial<Record<ForceKey, number>> {
+  const result: Partial<Record<ForceKey, number>> = {};
+  if (!answers) return result;
+  for (const key of FORCE_KEYS) {
+    const ans = answers.find((a) => a.questionId === ids[key]);
+    if (ans?.answer) {
+      const decoded = decodeReasonedRating(ans.answer);
+      if (decoded.rating != null) result[key] = decoded.rating;
+    }
+  }
+  return result;
+}
 
 interface FiveForcesSectionProps {
   structure: IndustryStructure;
@@ -140,21 +164,8 @@ export function FiveForcesSection({
     scopeKey: industry,
   });
 
-  const ratings = useMemo(() => {
-    const result: Partial<Record<ForceKey, number>> = {};
-    if (!answers) return result;
-    for (const key of FORCE_KEYS) {
-      const qid = FORCE_RATING_IDS[key];
-      const ans = answers.find((a) => a.questionId === qid);
-      if (ans?.answer) {
-        const decoded = decodeReasonedRating(ans.answer);
-        if (decoded.rating != null) {
-          result[key] = decoded.rating;
-        }
-      }
-    }
-    return result;
-  }, [answers]);
+  const ratings = useMemo(() => readRatings(answers, FORCE_RATING_IDS), [answers]);
+  const futureRatings = useMemo(() => readRatings(answers, FUTURE_RATING_IDS), [answers]);
 
   // What each force card shows beyond its shared frame: which tiles, whether
   // it carries a reference paragraph, and what it renders inside.
@@ -216,7 +227,7 @@ export function FiveForcesSection({
         ratings={ratings}
       />
 
-      <ForcesRadar ratings={ratings} />
+      <ForcesRadar ratings={ratings} futureRatings={futureRatings} />
 
       {/* Only the selected force's card is shown. */}
       {activeForce != null && (
@@ -230,6 +241,11 @@ export function FiveForcesSection({
           rating={{
             questionId: FORCE_RATING_IDS[activeForce],
             prompt: SUMMARY_PROMPTS[activeForce],
+            scaleLabel: SCALE_LABELS[activeForce],
+          }}
+          futureRating={{
+            questionId: FUTURE_RATING_IDS[activeForce],
+            prompt: FIVE_YEARS_OUT,
             scaleLabel: SCALE_LABELS[activeForce],
           }}
           reference={CARD_EXTRAS[activeForce].reference}

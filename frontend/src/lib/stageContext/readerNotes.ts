@@ -33,8 +33,9 @@ const NOTE_PREFIXES: Record<string, string[]> = {
   economic: ["econ.verdict."],
   credit: ["credit.connect."],
   sector: ["sec.connect."],
-  industry: ["ind.connect.", "ind.forces."],
-  comparative: ["comp.connect."],
+  industry: ["ind.connect.", "ind.forces.", "ind.evolve.", "ind.sg_"],
+  comparative: ["comp.connect.", "comp.h2h."],
+  individual: ["indiv.rival.", "indiv.position."],
 };
 
 /** One (section, scopeKey) pair the reader's earlier answers live under. */
@@ -52,10 +53,15 @@ export interface NoteScope {
  * industry's name (`IndustryDetail` serves both modes and passes the industry
  * as the scope key for each). Every one of those was verified against the page
  * that mounts the deck.
+ *
+ * The company decks (rivals, position) are saved by `IndividualPage` under the
+ * route ticker, upper-cased, so `ticker` must be that same string. It is read
+ * only when given, which is only on the company stage.
  */
 export function noteScopes(names: {
   sector?: string | null;
   industry?: string | null;
+  ticker?: string | null;
 }): NoteScope[] {
   const out: NoteScope[] = [
     { section: "economic", scopeKey: "global" },
@@ -66,6 +72,7 @@ export function noteScopes(names: {
     out.push({ section: "industry", scopeKey: names.industry });
     out.push({ section: "comparative", scopeKey: names.industry });
   }
+  if (names.ticker) out.push({ section: "individual", scopeKey: names.ticker });
   return out;
 }
 
@@ -98,6 +105,7 @@ const SECTION_NAME: Record<string, string> = {
   sector: "Sector stage",
   industry: "Industry stage",
   comparative: "Comparative stage",
+  individual: "Company stage",
 };
 
 /** The five forces, by the key inside their question id. */
@@ -137,10 +145,28 @@ export function isNoteQuestion(section: string, questionId: string): boolean {
   return (NOTE_PREFIXES[section] ?? []).some((p) => questionId.startsWith(p));
 }
 
+/** The closing question of each deck that has no `.synthesis` id. */
+const CLOSING_IDS = new Set([
+  "ind.forces.account",
+  "ind.evolve.5",
+  "comp.h2h.q8",
+  "indiv.rival.response",
+  "indiv.position.durability",
+]);
+
 /** True when a question is a stage's closing synthesis, which is kept first. */
 export function isSynthesis(questionId: string): boolean {
-  return questionId.endsWith(".synthesis") || questionId === "ind.forces.account";
+  return questionId.endsWith(".synthesis") || CLOSING_IDS.has(questionId);
 }
+
+/** Id prefixes whose tail reads better behind a short family name. */
+const FAMILY_LABEL: [prefix: string, family: string][] = [
+  ["ind.evolve.", "industry evolution "],
+  ["ind.sg_", "strategic groups: "],
+  ["comp.h2h.q", "Head to Head "],
+  ["indiv.rival.", "rivals: "],
+  ["indiv.position.", "position: "],
+];
 
 /** The words in front of one answer: its stage, then what it answered. */
 export function labelFor(row: SavedAnswerRow): string {
@@ -151,7 +177,18 @@ export function labelFor(row: SavedAnswerRow): string {
     const force = FORCE_NAME[forceRating[1]] ?? forceRating[1];
     return `${stage}, five forces, ${force}`;
   }
+  const forceFuture = /^ind\.forces\.([a-z]+)\.(future|future_rating)$/.exec(id);
+  if (forceFuture) {
+    const force = FORCE_NAME[forceFuture[1]] ?? forceFuture[1];
+    const rated = forceFuture[2] === "future_rating" ? ", rating" : "";
+    return `${stage}, five forces, ${force} five years out${rated}`;
+  }
   if (id === "ind.forces.account") return `${stage}, five forces, the reader's account`;
+  for (const [prefix, family] of FAMILY_LABEL) {
+    if (id.startsWith(prefix)) {
+      return `${stage}, ${family}${id.slice(prefix.length).split("_").join(" ")}`;
+    }
+  }
   const tail = id.slice(id.lastIndexOf(".") + 1).split("_").join(" ");
   return `${stage}, ${tail}`;
 }

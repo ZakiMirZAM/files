@@ -37,7 +37,7 @@ export function ReverseDcfValuation({ data }: { data: ReverseBreakevenApplicable
 
   return (
     <div>
-      <p className="eyebrow mb-3">The valuation that justifies today's price</p>
+      <h4 className="font-display text-lg font-semibold text-white mb-3">The valuation that justifies today's price</h4>
       {driver?.valuation ? (
         <>
           <div role="group" aria-label="Driver" className="inline-flex flex-wrap rounded-sm border border-gold/15 overflow-hidden mb-4">
@@ -48,9 +48,9 @@ export function ReverseDcfValuation({ data }: { data: ReverseBreakevenApplicable
                 onClick={() => setPicked(d.driver)}
                 aria-pressed={d.driver === driver.driver}
                 className={cn(
-                  "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
+                  "px-2.5 py-1 text-xs font-mono transition-colors",
                   i > 0 && "border-l border-gold/15",
-                  d.driver === driver.driver ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                  d.driver === driver.driver ? "bg-gold/15 text-gold" : "text-white/70 hover:text-white",
                 )}
               >
                 {BREAKEVEN_DRIVERS[d.driver].label}
@@ -113,10 +113,10 @@ function Column({ title, v, rows, side, verdict }: {
         <table className="border-collapse text-sm w-full" style={{ minWidth: 640 }}>
           <thead>
             <tr>
-              <th scope="col" className="text-left px-2 py-2 border-b border-gold/15"><span className="label">Year</span></th>
+              <th scope="col" className="text-left px-2 py-2 border-b border-gold/15"><span className="text-sm font-medium text-white">Year</span></th>
               {COLUMNS.map(({ label, def }) => (
                 <th key={label} scope="col" className="text-right px-2 py-2 border-b border-gold/15 align-bottom">
-                  <span className="label"><MetricTerm metric={label} resolve={() => def} asSpan /></span>
+                  <span className="text-sm font-medium text-white"><MetricTerm metric={label} resolve={() => def} asSpan /></span>
                 </th>
               ))}
             </tr>

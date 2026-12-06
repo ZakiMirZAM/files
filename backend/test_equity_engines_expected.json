@@ -1,0 +1,3884 @@
+{
+ "damodaran": {
+  "fcfe_regulatory": {
+   "bank_b11": {
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": 24.0,
+    "equityAssetRatio": 0.0833,
+    "equityReinvestmentRate": 0.65,
+    "growthInitial": 0.07,
+    "growthSource": "retention x ROE (the equity reinvestment rate could not be measured)",
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 46.79,
+    "marginOfSafety": 0.9497,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.35,
+    "pvFcfe": 11.96,
+    "pvTerminal": 34.84,
+    "recommended": true,
+    "retention": 0.65,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "eps": 3.8,
+      "equityReinvested": 2.47,
+      "fcfe": 1.33,
+      "growth": 0.07,
+      "pv": 1.22,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "eps": 4.06,
+      "equityReinvested": 2.49,
+      "fcfe": 1.57,
+      "growth": 0.066,
+      "pv": 1.32,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.21,
+      "eps": 4.33,
+      "equityReinvested": 2.49,
+      "fcfe": 1.84,
+      "growth": 0.062,
+      "pv": 1.41,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 42.7,
+      "eps": 4.6,
+      "equityReinvested": 2.48,
+      "fcfe": 2.12,
+      "growth": 0.058,
+      "pv": 1.49,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 45.18,
+      "eps": 4.87,
+      "equityReinvested": 2.44,
+      "fcfe": 2.43,
+      "growth": 0.054,
+      "pv": 1.56,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 47.62,
+      "eps": 5.13,
+      "equityReinvested": 2.38,
+      "fcfe": 2.75,
+      "growth": 0.05,
+      "pv": 1.61,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 50.0,
+      "eps": 5.38,
+      "equityReinvested": 2.3,
+      "fcfe": 3.08,
+      "growth": 0.046,
+      "pv": 1.66,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 52.3,
+      "eps": 5.63,
+      "equityReinvested": 2.2,
+      "fcfe": 3.44,
+      "growth": 0.042,
+      "pv": 1.69,
+      "year": 8
+     }
+    ],
+    "terminalValue": 70.75
+   },
+   "bank_below_ke": {
+    "applicable": true,
+    "bvps0": 12.3,
+    "costOfEquity": 0.1,
+    "currentPrice": 8.0,
+    "equityAssetRatio": 0.0714,
+    "equityReinvestmentRate": 0.2873,
+    "growthInitial": 0.0172,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0172,
+    "horizonYears": 8,
+    "intrinsicPerShare": 6.35,
+    "marginOfSafety": -0.2057,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.6,
+    "pvFcfe": 2.96,
+    "pvTerminal": 3.4,
+    "recommended": true,
+    "retention": 0.4,
+    "roeUsed": 0.06,
+    "rows": [
+     {
+      "bvpsBegin": 12.3,
+      "eps": 0.74,
+      "equityReinvested": 0.21,
+      "fcfe": 0.53,
+      "growth": 0.0172,
+      "pv": 0.48,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.51,
+      "eps": 0.75,
+      "equityReinvested": 0.22,
+      "fcfe": 0.53,
+      "growth": 0.0172,
+      "pv": 0.44,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.73,
+      "eps": 0.76,
+      "equityReinvested": 0.22,
+      "fcfe": 0.54,
+      "growth": 0.0172,
+      "pv": 0.41,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.95,
+      "eps": 0.78,
+      "equityReinvested": 0.22,
+      "fcfe": 0.55,
+      "growth": 0.0172,
+      "pv": 0.38,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 13.17,
+      "eps": 0.79,
+      "equityReinvested": 0.23,
+      "fcfe": 0.56,
+      "growth": 0.0172,
+      "pv": 0.35,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 13.4,
+      "eps": 0.8,
+      "equityReinvested": 0.23,
+      "fcfe": 0.57,
+      "growth": 0.0172,
+      "pv": 0.32,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 13.63,
+      "eps": 0.82,
+      "equityReinvested": 0.23,
+      "fcfe": 0.58,
+      "growth": 0.0172,
+      "pv": 0.3,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 13.86,
+      "eps": 0.83,
+      "equityReinvested": 0.24,
+      "fcfe": 0.59,
+      "growth": 0.0172,
+      "pv": 0.28,
+      "year": 8
+     }
+    ],
+    "terminalValue": 7.29
+   },
+   "bank_unusable_price": {
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": null,
+    "equityAssetRatio": 0.0833,
+    "equityReinvestmentRate": 0.65,
+    "growthInitial": 0.07,
+    "growthSource": "retention x ROE (the equity reinvestment rate could not be measured)",
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 46.79,
+    "marginOfSafety": null,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.35,
+    "pvFcfe": 11.96,
+    "pvTerminal": 34.84,
+    "recommended": true,
+    "retention": 0.65,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "eps": 3.8,
+      "equityReinvested": 2.47,
+      "fcfe": 1.33,
+      "growth": 0.07,
+      "pv": 1.22,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "eps": 4.06,
+      "equityReinvested": 2.49,
+      "fcfe": 1.57,
+      "growth": 0.066,
+      "pv": 1.32,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.21,
+      "eps": 4.33,
+      "equityReinvested": 2.49,
+      "fcfe": 1.84,
+      "growth": 0.062,
+      "pv": 1.41,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 42.7,
+      "eps": 4.6,
+      "equityReinvested": 2.48,
+      "fcfe": 2.12,
+      "growth": 0.058,
+      "pv": 1.49,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 45.18,
+      "eps": 4.87,
+      "equityReinvested": 2.44,
+      "fcfe": 2.43,
+      "growth": 0.054,
+      "pv": 1.56,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 47.62,
+      "eps": 5.13,
+      "equityReinvested": 2.38,
+      "fcfe": 2.75,
+      "growth": 0.05,
+      "pv": 1.61,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 50.0,
+      "eps": 5.38,
+      "equityReinvested": 2.3,
+      "fcfe": 3.08,
+      "growth": 0.046,
+      "pv": 1.66,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 52.3,
+      "eps": 5.63,
+      "equityReinvested": 2.2,
+      "fcfe": 3.44,
+      "growth": 0.042,
+      "pv": 1.69,
+      "year": 8
+     }
+    ],
+    "terminalValue": 70.75
+   },
+   "buybacks_b1": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 8,
+    "intrinsicPerShare": 16.53,
+    "marginOfSafety": -0.6695,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.4,
+    "pvFcfe": 7.34,
+    "pvTerminal": 9.19,
+    "recommended": false,
+    "retention": 0.6,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.17,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.1,
+      "eps": 1.38,
+      "equityReinvested": 0.1,
+      "fcfe": 1.28,
+      "growth": 0.0082,
+      "pv": 1.09,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.2,
+      "eps": 1.39,
+      "equityReinvested": 0.1,
+      "fcfe": 1.29,
+      "growth": 0.0082,
+      "pv": 1.01,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.3,
+      "eps": 1.4,
+      "equityReinvested": 0.1,
+      "fcfe": 1.3,
+      "growth": 0.0082,
+      "pv": 0.94,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.4,
+      "eps": 1.41,
+      "equityReinvested": 0.1,
+      "fcfe": 1.31,
+      "growth": 0.0082,
+      "pv": 0.87,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 12.5,
+      "eps": 1.42,
+      "equityReinvested": 0.1,
+      "fcfe": 1.32,
+      "growth": 0.0082,
+      "pv": 0.81,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 12.6,
+      "eps": 1.44,
+      "equityReinvested": 0.1,
+      "fcfe": 1.33,
+      "growth": 0.0082,
+      "pv": 0.75,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 12.71,
+      "eps": 1.45,
+      "equityReinvested": 0.1,
+      "fcfe": 1.34,
+      "growth": 0.0082,
+      "pv": 0.7,
+      "year": 8
+     }
+    ],
+    "terminalValue": 17.65
+   },
+   "mature_b1": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 8,
+    "intrinsicPerShare": 16.53,
+    "marginOfSafety": -0.6695,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 7.34,
+    "pvTerminal": 9.19,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.17,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.1,
+      "eps": 1.38,
+      "equityReinvested": 0.1,
+      "fcfe": 1.28,
+      "growth": 0.0082,
+      "pv": 1.09,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.2,
+      "eps": 1.39,
+      "equityReinvested": 0.1,
+      "fcfe": 1.29,
+      "growth": 0.0082,
+      "pv": 1.01,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.3,
+      "eps": 1.4,
+      "equityReinvested": 0.1,
+      "fcfe": 1.3,
+      "growth": 0.0082,
+      "pv": 0.94,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.4,
+      "eps": 1.41,
+      "equityReinvested": 0.1,
+      "fcfe": 1.31,
+      "growth": 0.0082,
+      "pv": 0.87,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 12.5,
+      "eps": 1.42,
+      "equityReinvested": 0.1,
+      "fcfe": 1.32,
+      "growth": 0.0082,
+      "pv": 0.81,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 12.6,
+      "eps": 1.44,
+      "equityReinvested": 0.1,
+      "fcfe": 1.33,
+      "growth": 0.0082,
+      "pv": 0.75,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 12.71,
+      "eps": 1.45,
+      "equityReinvested": 0.1,
+      "fcfe": 1.34,
+      "growth": 0.0082,
+      "pv": 0.7,
+      "year": 8
+     }
+    ],
+    "terminalValue": 17.65
+   },
+   "mature_b13_h5": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 30.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 5,
+    "intrinsicPerShare": 13.82,
+    "marginOfSafety": -0.5392,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 4.88,
+    "pvTerminal": 8.94,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.15,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.1,
+      "eps": 1.38,
+      "equityReinvested": 0.1,
+      "fcfe": 1.28,
+      "growth": 0.0082,
+      "pv": 1.06,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.2,
+      "eps": 1.39,
+      "equityReinvested": 0.1,
+      "fcfe": 1.29,
+      "growth": 0.0082,
+      "pv": 0.97,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.3,
+      "eps": 1.4,
+      "equityReinvested": 0.1,
+      "fcfe": 1.3,
+      "growth": 0.0082,
+      "pv": 0.89,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.4,
+      "eps": 1.41,
+      "equityReinvested": 0.1,
+      "fcfe": 1.31,
+      "growth": 0.0082,
+      "pv": 0.81,
+      "year": 5
+     }
+    ],
+    "terminalValue": 14.4
+   },
+   "mature_h1": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.0805,
+    "currentPrice": 25.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 1,
+    "intrinsicPerShare": 17.55,
+    "marginOfSafety": -0.2978,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 1.17,
+    "pvTerminal": 16.38,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.17,
+      "year": 1
+     }
+    ],
+    "terminalValue": 17.7
+   },
+   "mature_ke_eq_g": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.04,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 8,
+    "intrinsicPerShare": 39.93,
+    "marginOfSafety": -0.2014,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 8.78,
+    "pvTerminal": 31.16,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.22,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.1,
+      "eps": 1.38,
+      "equityReinvested": 0.1,
+      "fcfe": 1.28,
+      "growth": 0.0082,
+      "pv": 1.18,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.2,
+      "eps": 1.39,
+      "equityReinvested": 0.1,
+      "fcfe": 1.29,
+      "growth": 0.0082,
+      "pv": 1.15,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.3,
+      "eps": 1.4,
+      "equityReinvested": 0.1,
+      "fcfe": 1.3,
+      "growth": 0.0082,
+      "pv": 1.11,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.4,
+      "eps": 1.41,
+      "equityReinvested": 0.1,
+      "fcfe": 1.31,
+      "growth": 0.0082,
+      "pv": 1.08,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 12.5,
+      "eps": 1.42,
+      "equityReinvested": 0.1,
+      "fcfe": 1.32,
+      "growth": 0.0082,
+      "pv": 1.04,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 12.6,
+      "eps": 1.44,
+      "equityReinvested": 0.1,
+      "fcfe": 1.33,
+      "growth": 0.0082,
+      "pv": 1.01,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 12.71,
+      "eps": 1.45,
+      "equityReinvested": 0.1,
+      "fcfe": 1.34,
+      "growth": 0.0082,
+      "pv": 0.98,
+      "year": 8
+     }
+    ],
+    "terminalValue": 42.64
+   },
+   "mature_ke_far_below": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.004,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 8,
+    "intrinsicPerShare": 10.26,
+    "marginOfSafety": -0.7948,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 10.26,
+    "pvTerminal": null,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.26,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.1,
+      "eps": 1.38,
+      "equityReinvested": 0.1,
+      "fcfe": 1.28,
+      "growth": 0.0082,
+      "pv": 1.27,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.2,
+      "eps": 1.39,
+      "equityReinvested": 0.1,
+      "fcfe": 1.29,
+      "growth": 0.0082,
+      "pv": 1.27,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.3,
+      "eps": 1.4,
+      "equityReinvested": 0.1,
+      "fcfe": 1.3,
+      "growth": 0.0082,
+      "pv": 1.28,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.4,
+      "eps": 1.41,
+      "equityReinvested": 0.1,
+      "fcfe": 1.31,
+      "growth": 0.0082,
+      "pv": 1.29,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 12.5,
+      "eps": 1.42,
+      "equityReinvested": 0.1,
+      "fcfe": 1.32,
+      "growth": 0.0082,
+      "pv": 1.29,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 12.6,
+      "eps": 1.44,
+      "equityReinvested": 0.1,
+      "fcfe": 1.33,
+      "growth": 0.0082,
+      "pv": 1.3,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 12.71,
+      "eps": 1.45,
+      "equityReinvested": 0.1,
+      "fcfe": 1.34,
+      "growth": 0.0082,
+      "pv": 1.3,
+      "year": 8
+     }
+    ],
+    "terminalValue": null
+   },
+   "mature_ke_lt_g": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.031,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 8,
+    "intrinsicPerShare": 55.71,
+    "marginOfSafety": 0.1143,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 9.12,
+    "pvTerminal": 46.6,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.23,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.1,
+      "eps": 1.38,
+      "equityReinvested": 0.1,
+      "fcfe": 1.28,
+      "growth": 0.0082,
+      "pv": 1.2,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.2,
+      "eps": 1.39,
+      "equityReinvested": 0.1,
+      "fcfe": 1.29,
+      "growth": 0.0082,
+      "pv": 1.18,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.3,
+      "eps": 1.4,
+      "equityReinvested": 0.1,
+      "fcfe": 1.3,
+      "growth": 0.0082,
+      "pv": 1.15,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.4,
+      "eps": 1.41,
+      "equityReinvested": 0.1,
+      "fcfe": 1.31,
+      "growth": 0.0082,
+      "pv": 1.13,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 12.5,
+      "eps": 1.42,
+      "equityReinvested": 0.1,
+      "fcfe": 1.32,
+      "growth": 0.0082,
+      "pv": 1.1,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 12.6,
+      "eps": 1.44,
+      "equityReinvested": 0.1,
+      "fcfe": 1.33,
+      "growth": 0.0082,
+      "pv": 1.08,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 12.71,
+      "eps": 1.45,
+      "equityReinvested": 0.1,
+      "fcfe": 1.34,
+      "growth": 0.0082,
+      "pv": 1.05,
+      "year": 8
+     }
+    ],
+    "terminalValue": 59.49
+   },
+   "mature_nobeta": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 40.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0722,
+    "growthInitial": 0.0082,
+    "growthSource": "equity reinvestment rate x noncash ROE",
+    "growthTerminal": 0.0082,
+    "horizonYears": 8,
+    "intrinsicPerShare": 13.82,
+    "marginOfSafety": -0.6544,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 6.94,
+    "pvTerminal": 6.89,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.1,
+      "fcfe": 1.27,
+      "growth": 0.0082,
+      "pv": 1.15,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.1,
+      "eps": 1.38,
+      "equityReinvested": 0.1,
+      "fcfe": 1.28,
+      "growth": 0.0082,
+      "pv": 1.06,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.2,
+      "eps": 1.39,
+      "equityReinvested": 0.1,
+      "fcfe": 1.29,
+      "growth": 0.0082,
+      "pv": 0.97,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.3,
+      "eps": 1.4,
+      "equityReinvested": 0.1,
+      "fcfe": 1.3,
+      "growth": 0.0082,
+      "pv": 0.89,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.4,
+      "eps": 1.41,
+      "equityReinvested": 0.1,
+      "fcfe": 1.31,
+      "growth": 0.0082,
+      "pv": 0.81,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 12.5,
+      "eps": 1.42,
+      "equityReinvested": 0.1,
+      "fcfe": 1.32,
+      "growth": 0.0082,
+      "pv": 0.75,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 12.6,
+      "eps": 1.44,
+      "equityReinvested": 0.1,
+      "fcfe": 1.33,
+      "growth": 0.0082,
+      "pv": 0.68,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 12.71,
+      "eps": 1.45,
+      "equityReinvested": 0.1,
+      "fcfe": 1.34,
+      "growth": 0.0082,
+      "pv": 0.63,
+      "year": 8
+     }
+    ],
+    "terminalValue": 14.76
+   },
+   "no_book": {
+    "applicable": false,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "equityAssetRatio": -0.0208,
+    "reason": "The FCFE model needs positive book value per share, a cost of equity and a positive ROE history.",
+    "recommended": false
+   }
+  },
+  "residual_income": {
+   "bank_b11": {
+    "actualPB": 1.1,
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": 24.0,
+    "fairValueSingleStage": 45.77,
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 46.79,
+    "justifiedPB": 1.3,
+    "marginOfSafety": 0.9497,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.35,
+    "pbVsRoe": {
+     "actualPB": 1.1,
+     "costOfEquity": 0.0926,
+     "justifiedPB": 1.3,
+     "roe": 0.1077,
+     "verdict": "cheap vs ROE"
+    },
+    "pvTerminal": 8.01,
+    "recommended": true,
+    "retention": 0.65,
+    "roeCurrent": 0.1054,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "equityCharge": 3.26,
+      "pv": 0.49,
+      "residualIncome": 0.53,
+      "roe": 0.1077,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "equityCharge": 3.49,
+      "pv": 0.48,
+      "residualIncome": 0.57,
+      "roe": 0.1077,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.21,
+      "equityCharge": 3.72,
+      "pv": 0.47,
+      "residualIncome": 0.61,
+      "roe": 0.1077,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 42.7,
+      "equityCharge": 3.95,
+      "pv": 0.45,
+      "residualIncome": 0.64,
+      "roe": 0.1077,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 45.18,
+      "equityCharge": 4.18,
+      "pv": 0.44,
+      "residualIncome": 0.68,
+      "roe": 0.1077,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 47.62,
+      "equityCharge": 4.41,
+      "pv": 0.42,
+      "residualIncome": 0.72,
+      "roe": 0.1077,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 50.0,
+      "equityCharge": 4.63,
+      "pv": 0.41,
+      "residualIncome": 0.75,
+      "roe": 0.1077,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 52.3,
+      "equityCharge": 4.84,
+      "pv": 0.39,
+      "residualIncome": 0.79,
+      "roe": 0.1077,
+      "year": 8
+     }
+    ],
+    "terminalValue": 16.26
+   },
+   "bank_below_ke": {
+    "actualPB": 2032728.78,
+    "applicable": true,
+    "bvps0": 12.3,
+    "costOfEquity": 0.1,
+    "currentPrice": 8.0,
+    "fairValueSingleStage": 5.83,
+    "growthTerminal": 0.024,
+    "horizonYears": 8,
+    "intrinsicPerShare": 5.83,
+    "justifiedPB": 0.47,
+    "marginOfSafety": -0.2718,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.6,
+    "pbVsRoe": {
+     "actualPB": 2032728.78,
+     "costOfEquity": 0.1,
+     "justifiedPB": 0.47,
+     "roe": 0.06,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": -3.65,
+    "recommended": true,
+    "retention": 0.4,
+    "roeCurrent": 0.06,
+    "roeUsed": 0.06,
+    "rows": [
+     {
+      "bvpsBegin": 12.3,
+      "equityCharge": 1.23,
+      "pv": -0.45,
+      "residualIncome": -0.49,
+      "roe": 0.06,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.59,
+      "equityCharge": 1.26,
+      "pv": -0.42,
+      "residualIncome": -0.5,
+      "roe": 0.06,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.9,
+      "equityCharge": 1.29,
+      "pv": -0.39,
+      "residualIncome": -0.52,
+      "roe": 0.06,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 13.21,
+      "equityCharge": 1.32,
+      "pv": -0.36,
+      "residualIncome": -0.53,
+      "roe": 0.06,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 13.52,
+      "equityCharge": 1.35,
+      "pv": -0.34,
+      "residualIncome": -0.54,
+      "roe": 0.06,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 13.85,
+      "equityCharge": 1.38,
+      "pv": -0.31,
+      "residualIncome": -0.55,
+      "roe": 0.06,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 14.18,
+      "equityCharge": 1.42,
+      "pv": -0.29,
+      "residualIncome": -0.57,
+      "roe": 0.06,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 14.52,
+      "equityCharge": 1.45,
+      "pv": -0.27,
+      "residualIncome": -0.58,
+      "roe": 0.06,
+      "year": 8
+     }
+    ],
+    "terminalValue": -7.83
+   },
+   "bank_unusable_price": {
+    "actualPB": 1.1,
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": null,
+    "fairValueSingleStage": 45.77,
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 46.79,
+    "justifiedPB": 1.3,
+    "marginOfSafety": null,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.35,
+    "pbVsRoe": {
+     "actualPB": 1.1,
+     "costOfEquity": 0.0926,
+     "justifiedPB": 1.3,
+     "roe": 0.1077,
+     "verdict": "cheap vs ROE"
+    },
+    "pvTerminal": 8.01,
+    "recommended": true,
+    "retention": 0.65,
+    "roeCurrent": 0.1054,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "equityCharge": 3.26,
+      "pv": 0.49,
+      "residualIncome": 0.53,
+      "roe": 0.1077,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "equityCharge": 3.49,
+      "pv": 0.48,
+      "residualIncome": 0.57,
+      "roe": 0.1077,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.21,
+      "equityCharge": 3.72,
+      "pv": 0.47,
+      "residualIncome": 0.61,
+      "roe": 0.1077,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 42.7,
+      "equityCharge": 3.95,
+      "pv": 0.45,
+      "residualIncome": 0.64,
+      "roe": 0.1077,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 45.18,
+      "equityCharge": 4.18,
+      "pv": 0.44,
+      "residualIncome": 0.68,
+      "roe": 0.1077,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 47.62,
+      "equityCharge": 4.41,
+      "pv": 0.42,
+      "residualIncome": 0.72,
+      "roe": 0.1077,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 50.0,
+      "equityCharge": 4.63,
+      "pv": 0.41,
+      "residualIncome": 0.75,
+      "roe": 0.1077,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 52.3,
+      "equityCharge": 4.84,
+      "pv": 0.39,
+      "residualIncome": 0.79,
+      "roe": 0.1077,
+      "year": 8
+     }
+    ],
+    "terminalValue": 16.26
+   },
+   "buybacks_b1": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": 19.72,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 19.87,
+    "justifiedPB": 1.64,
+    "marginOfSafety": -0.6026,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.6,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.085,
+     "justifiedPB": 1.64,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 5.62,
+    "recommended": false,
+    "retention": 0.4,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.02,
+      "pv": 0.32,
+      "residualIncome": 0.35,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.55,
+      "equityCharge": 1.07,
+      "pv": 0.31,
+      "residualIncome": 0.36,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.11,
+      "equityCharge": 1.11,
+      "pv": 0.3,
+      "residualIncome": 0.38,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 13.69,
+      "equityCharge": 1.16,
+      "pv": 0.29,
+      "residualIncome": 0.4,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.28,
+      "equityCharge": 1.21,
+      "pv": 0.27,
+      "residualIncome": 0.41,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 14.88,
+      "equityCharge": 1.26,
+      "pv": 0.26,
+      "residualIncome": 0.43,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 15.5,
+      "equityCharge": 1.32,
+      "pv": 0.25,
+      "residualIncome": 0.45,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 16.13,
+      "equityCharge": 1.37,
+      "pv": 0.24,
+      "residualIncome": 0.47,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": 10.8
+   },
+   "mature_b1": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": 19.72,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 20.18,
+    "justifiedPB": 1.64,
+    "marginOfSafety": -0.5964,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.085,
+     "justifiedPB": 1.64,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 5.87,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.02,
+      "pv": 0.32,
+      "residualIncome": 0.35,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 1.08,
+      "pv": 0.31,
+      "residualIncome": 0.37,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.38,
+      "equityCharge": 1.14,
+      "pv": 0.3,
+      "residualIncome": 0.39,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.07,
+      "equityCharge": 1.2,
+      "pv": 0.29,
+      "residualIncome": 0.41,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.77,
+      "equityCharge": 1.26,
+      "pv": 0.28,
+      "residualIncome": 0.43,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.47,
+      "equityCharge": 1.32,
+      "pv": 0.27,
+      "residualIncome": 0.45,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.16,
+      "equityCharge": 1.37,
+      "pv": 0.26,
+      "residualIncome": 0.47,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 16.85,
+      "equityCharge": 1.43,
+      "pv": 0.25,
+      "residualIncome": 0.49,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": 11.28
+   },
+   "mature_b13_h5": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 30.0,
+    "fairValueSingleStage": 14.58,
+    "growthTerminal": 0.035,
+    "horizonYears": 5,
+    "intrinsicPerShare": 14.7,
+    "justifiedPB": 1.21,
+    "marginOfSafety": -0.51,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.1,
+     "justifiedPB": 1.21,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 2.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.2,
+      "pv": 0.15,
+      "residualIncome": 0.17,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 1.27,
+      "pv": 0.15,
+      "residualIncome": 0.18,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.34,
+      "equityCharge": 1.33,
+      "pv": 0.14,
+      "residualIncome": 0.19,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 13.95,
+      "equityCharge": 1.4,
+      "pv": 0.13,
+      "residualIncome": 0.19,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.51,
+      "equityCharge": 1.45,
+      "pv": 0.13,
+      "residualIncome": 0.2,
+      "roe": 0.114,
+      "year": 5
+     }
+    ],
+    "terminalValue": 3.23
+   },
+   "mature_h1": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.0805,
+    "currentPrice": 25.0,
+    "fairValueSingleStage": 21.91,
+    "growthTerminal": 0.04,
+    "horizonYears": 1,
+    "intrinsicPerShare": 21.91,
+    "justifiedPB": 1.83,
+    "marginOfSafety": -0.1235,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.0805,
+     "justifiedPB": 1.83,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 9.54,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.97,
+      "pv": 0.37,
+      "residualIncome": 0.4,
+      "roe": 0.114,
+      "year": 1
+     }
+    ],
+    "terminalValue": 10.31
+   },
+   "mature_ke_eq_g": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.04,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": null,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 19.11,
+    "justifiedPB": null,
+    "marginOfSafety": -0.6178,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.04,
+     "justifiedPB": null,
+     "roe": 0.114,
+     "verdict": null
+    },
+    "pvTerminal": 0.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.48,
+      "pv": 0.85,
+      "residualIncome": 0.89,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 0.51,
+      "pv": 0.87,
+      "residualIncome": 0.94,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.38,
+      "equityCharge": 0.54,
+      "pv": 0.88,
+      "residualIncome": 0.99,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.07,
+      "equityCharge": 0.56,
+      "pv": 0.89,
+      "residualIncome": 1.04,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.77,
+      "equityCharge": 0.59,
+      "pv": 0.9,
+      "residualIncome": 1.09,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.47,
+      "equityCharge": 0.62,
+      "pv": 0.9,
+      "residualIncome": 1.14,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.16,
+      "equityCharge": 0.65,
+      "pv": 0.91,
+      "residualIncome": 1.2,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 16.85,
+      "equityCharge": 0.67,
+      "pv": 0.91,
+      "residualIncome": 1.25,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": null
+   },
+   "mature_ke_far_below": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.004,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": null,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 24.45,
+    "justifiedPB": null,
+    "marginOfSafety": -0.511,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.004,
+     "justifiedPB": null,
+     "roe": 0.114,
+     "verdict": null
+    },
+    "pvTerminal": 0.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.05,
+      "pv": 1.31,
+      "residualIncome": 1.32,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 0.05,
+      "pv": 1.38,
+      "residualIncome": 1.39,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.38,
+      "equityCharge": 0.05,
+      "pv": 1.45,
+      "residualIncome": 1.47,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.07,
+      "equityCharge": 0.06,
+      "pv": 1.52,
+      "residualIncome": 1.55,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.77,
+      "equityCharge": 0.06,
+      "pv": 1.59,
+      "residualIncome": 1.62,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.47,
+      "equityCharge": 0.06,
+      "pv": 1.66,
+      "residualIncome": 1.7,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.16,
+      "equityCharge": 0.06,
+      "pv": 1.73,
+      "residualIncome": 1.78,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 16.85,
+      "equityCharge": 0.07,
+      "pv": 1.79,
+      "residualIncome": 1.85,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": null
+   },
+   "mature_ke_lt_g": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.031,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": null,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 20.3,
+    "justifiedPB": null,
+    "marginOfSafety": -0.594,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.031,
+     "justifiedPB": null,
+     "roe": 0.114,
+     "verdict": null
+    },
+    "pvTerminal": 0.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.37,
+      "pv": 0.97,
+      "residualIncome": 1.0,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 0.39,
+      "pv": 0.99,
+      "residualIncome": 1.05,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.38,
+      "equityCharge": 0.41,
+      "pv": 1.01,
+      "residualIncome": 1.11,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.07,
+      "equityCharge": 0.44,
+      "pv": 1.03,
+      "residualIncome": 1.17,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.77,
+      "equityCharge": 0.46,
+      "pv": 1.05,
+      "residualIncome": 1.23,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.47,
+      "equityCharge": 0.48,
+      "pv": 1.07,
+      "residualIncome": 1.28,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.16,
+      "equityCharge": 0.5,
+      "pv": 1.08,
+      "residualIncome": 1.34,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 16.85,
+      "equityCharge": 0.52,
+      "pv": 1.09,
+      "residualIncome": 1.4,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": null
+   },
+   "mature_nobeta": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 40.0,
+    "fairValueSingleStage": 15.04,
+    "growthTerminal": 0.045,
+    "horizonYears": 8,
+    "intrinsicPerShare": 15.17,
+    "justifiedPB": 1.25,
+    "marginOfSafety": -0.6208,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.1,
+     "justifiedPB": 1.25,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 2.11,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.2,
+      "pv": 0.15,
+      "residualIncome": 0.17,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 1.27,
+      "pv": 0.15,
+      "residualIncome": 0.18,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.38,
+      "equityCharge": 1.34,
+      "pv": 0.14,
+      "residualIncome": 0.19,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.1,
+      "equityCharge": 1.41,
+      "pv": 0.13,
+      "residualIncome": 0.2,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.83,
+      "equityCharge": 1.48,
+      "pv": 0.13,
+      "residualIncome": 0.21,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.58,
+      "equityCharge": 1.56,
+      "pv": 0.12,
+      "residualIncome": 0.22,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.33,
+      "equityCharge": 1.63,
+      "pv": 0.12,
+      "residualIncome": 0.23,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.09,
+      "equityCharge": 1.71,
+      "pv": 0.11,
+      "residualIncome": 0.24,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": 4.53
+   },
+   "no_book": {
+    "actualPB": -100000000.0,
+    "applicable": false,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "reason": "Residual income needs positive book value per share, a cost of equity, and an ROE history."
+   }
+  }
+ },
+ "legacy": {
+  "fcfe_regulatory": {
+   "bank_b11": {
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": 24.0,
+    "equityAssetRatio": 0.0833,
+    "equityReinvestmentRate": 0.65,
+    "growthInitial": 0.07,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 46.79,
+    "marginOfSafety": 0.9497,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.35,
+    "pvFcfe": 11.96,
+    "pvTerminal": 34.84,
+    "recommended": true,
+    "retention": 0.65,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "eps": 3.8,
+      "equityReinvested": 2.47,
+      "fcfe": 1.33,
+      "growth": 0.07,
+      "pv": 1.22,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "eps": 4.06,
+      "equityReinvested": 2.49,
+      "fcfe": 1.57,
+      "growth": 0.066,
+      "pv": 1.32,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.21,
+      "eps": 4.33,
+      "equityReinvested": 2.49,
+      "fcfe": 1.84,
+      "growth": 0.062,
+      "pv": 1.41,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 42.7,
+      "eps": 4.6,
+      "equityReinvested": 2.48,
+      "fcfe": 2.12,
+      "growth": 0.058,
+      "pv": 1.49,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 45.18,
+      "eps": 4.87,
+      "equityReinvested": 2.44,
+      "fcfe": 2.43,
+      "growth": 0.054,
+      "pv": 1.56,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 47.62,
+      "eps": 5.13,
+      "equityReinvested": 2.38,
+      "fcfe": 2.75,
+      "growth": 0.05,
+      "pv": 1.61,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 50.0,
+      "eps": 5.38,
+      "equityReinvested": 2.3,
+      "fcfe": 3.08,
+      "growth": 0.046,
+      "pv": 1.66,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 52.3,
+      "eps": 5.63,
+      "equityReinvested": 2.2,
+      "fcfe": 3.44,
+      "growth": 0.042,
+      "pv": 1.69,
+      "year": 8
+     }
+    ],
+    "terminalValue": 70.75
+   },
+   "bank_below_ke": {
+    "applicable": true,
+    "bvps0": 12.3,
+    "costOfEquity": 0.1,
+    "currentPrice": 8.0,
+    "equityAssetRatio": 0.0714,
+    "equityReinvestmentRate": 0.4,
+    "growthInitial": 0.024,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.024,
+    "horizonYears": 8,
+    "intrinsicPerShare": 5.83,
+    "marginOfSafety": -0.2718,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.6,
+    "pvFcfe": 2.54,
+    "pvTerminal": 3.29,
+    "recommended": true,
+    "retention": 0.4,
+    "roeUsed": 0.06,
+    "rows": [
+     {
+      "bvpsBegin": 12.3,
+      "eps": 0.74,
+      "equityReinvested": 0.3,
+      "fcfe": 0.44,
+      "growth": 0.024,
+      "pv": 0.4,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.59,
+      "eps": 0.76,
+      "equityReinvested": 0.3,
+      "fcfe": 0.45,
+      "growth": 0.024,
+      "pv": 0.37,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.9,
+      "eps": 0.77,
+      "equityReinvested": 0.31,
+      "fcfe": 0.46,
+      "growth": 0.024,
+      "pv": 0.35,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 13.21,
+      "eps": 0.79,
+      "equityReinvested": 0.32,
+      "fcfe": 0.48,
+      "growth": 0.024,
+      "pv": 0.32,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 13.52,
+      "eps": 0.81,
+      "equityReinvested": 0.32,
+      "fcfe": 0.49,
+      "growth": 0.024,
+      "pv": 0.3,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 13.85,
+      "eps": 0.83,
+      "equityReinvested": 0.33,
+      "fcfe": 0.5,
+      "growth": 0.024,
+      "pv": 0.28,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 14.18,
+      "eps": 0.85,
+      "equityReinvested": 0.34,
+      "fcfe": 0.51,
+      "growth": 0.024,
+      "pv": 0.26,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 14.52,
+      "eps": 0.87,
+      "equityReinvested": 0.35,
+      "fcfe": 0.52,
+      "growth": 0.024,
+      "pv": 0.24,
+      "year": 8
+     }
+    ],
+    "terminalValue": 7.04
+   },
+   "bank_unusable_price": {
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": null,
+    "equityAssetRatio": 0.0833,
+    "equityReinvestmentRate": 0.65,
+    "growthInitial": 0.07,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 46.79,
+    "marginOfSafety": null,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.35,
+    "pvFcfe": 11.96,
+    "pvTerminal": 34.84,
+    "recommended": true,
+    "retention": 0.65,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "eps": 3.8,
+      "equityReinvested": 2.47,
+      "fcfe": 1.33,
+      "growth": 0.07,
+      "pv": 1.22,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "eps": 4.06,
+      "equityReinvested": 2.49,
+      "fcfe": 1.57,
+      "growth": 0.066,
+      "pv": 1.32,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.21,
+      "eps": 4.33,
+      "equityReinvested": 2.49,
+      "fcfe": 1.84,
+      "growth": 0.062,
+      "pv": 1.41,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 42.7,
+      "eps": 4.6,
+      "equityReinvested": 2.48,
+      "fcfe": 2.12,
+      "growth": 0.058,
+      "pv": 1.49,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 45.18,
+      "eps": 4.87,
+      "equityReinvested": 2.44,
+      "fcfe": 2.43,
+      "growth": 0.054,
+      "pv": 1.56,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 47.62,
+      "eps": 5.13,
+      "equityReinvested": 2.38,
+      "fcfe": 2.75,
+      "growth": 0.05,
+      "pv": 1.61,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 50.0,
+      "eps": 5.38,
+      "equityReinvested": 2.3,
+      "fcfe": 3.08,
+      "growth": 0.046,
+      "pv": 1.66,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 52.3,
+      "eps": 5.63,
+      "equityReinvested": 2.2,
+      "fcfe": 3.44,
+      "growth": 0.042,
+      "pv": 1.69,
+      "year": 8
+     }
+    ],
+    "terminalValue": 70.75
+   },
+   "buybacks_b1": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.6,
+    "growthInitial": 0.0684,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 20.5,
+    "marginOfSafety": -0.5901,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.4,
+    "pvFcfe": 4.84,
+    "pvTerminal": 15.66,
+    "recommended": false,
+    "retention": 0.6,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.82,
+      "fcfe": 0.55,
+      "growth": 0.0684,
+      "pv": 0.5,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.82,
+      "eps": 1.46,
+      "equityReinvested": 0.82,
+      "fcfe": 0.64,
+      "growth": 0.0643,
+      "pv": 0.54,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.65,
+      "eps": 1.55,
+      "equityReinvested": 0.82,
+      "fcfe": 0.73,
+      "growth": 0.0603,
+      "pv": 0.57,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.47,
+      "eps": 1.65,
+      "equityReinvested": 0.81,
+      "fcfe": 0.84,
+      "growth": 0.0562,
+      "pv": 0.6,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 15.28,
+      "eps": 1.74,
+      "equityReinvested": 0.8,
+      "fcfe": 0.94,
+      "growth": 0.0522,
+      "pv": 0.63,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 16.08,
+      "eps": 1.83,
+      "equityReinvested": 0.77,
+      "fcfe": 1.06,
+      "growth": 0.0481,
+      "pv": 0.65,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.85,
+      "eps": 1.92,
+      "equityReinvested": 0.74,
+      "fcfe": 1.18,
+      "growth": 0.0441,
+      "pv": 0.67,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.59,
+      "eps": 2.0,
+      "equityReinvested": 0.7,
+      "fcfe": 1.3,
+      "growth": 0.04,
+      "pv": 0.68,
+      "year": 8
+     }
+    ],
+    "terminalValue": 30.07
+   },
+   "mature_b1": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.5,
+    "growthInitial": 0.057,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 20.18,
+    "marginOfSafety": -0.5964,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 5.18,
+    "pvTerminal": 15.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.68,
+      "fcfe": 0.68,
+      "growth": 0.057,
+      "pv": 0.63,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "eps": 1.45,
+      "equityReinvested": 0.69,
+      "fcfe": 0.75,
+      "growth": 0.0546,
+      "pv": 0.64,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.38,
+      "eps": 1.52,
+      "equityReinvested": 0.7,
+      "fcfe": 0.83,
+      "growth": 0.0521,
+      "pv": 0.65,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.07,
+      "eps": 1.6,
+      "equityReinvested": 0.7,
+      "fcfe": 0.9,
+      "growth": 0.0497,
+      "pv": 0.65,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.77,
+      "eps": 1.68,
+      "equityReinvested": 0.7,
+      "fcfe": 0.98,
+      "growth": 0.0473,
+      "pv": 0.66,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.47,
+      "eps": 1.76,
+      "equityReinvested": 0.69,
+      "fcfe": 1.07,
+      "growth": 0.0449,
+      "pv": 0.66,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.16,
+      "eps": 1.84,
+      "equityReinvested": 0.69,
+      "fcfe": 1.16,
+      "growth": 0.0424,
+      "pv": 0.65,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 16.85,
+      "eps": 1.92,
+      "equityReinvested": 0.67,
+      "fcfe": 1.25,
+      "growth": 0.04,
+      "pv": 0.65,
+      "year": 8
+     }
+    ],
+    "terminalValue": 28.8
+   },
+   "mature_b13_h5": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 30.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.5,
+    "growthInitial": 0.057,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.035,
+    "horizonYears": 5,
+    "intrinsicPerShare": 14.7,
+    "marginOfSafety": -0.51,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 3.37,
+    "pvTerminal": 11.33,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.68,
+      "fcfe": 0.68,
+      "growth": 0.057,
+      "pv": 0.62,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "eps": 1.45,
+      "equityReinvested": 0.65,
+      "fcfe": 0.79,
+      "growth": 0.0515,
+      "pv": 0.65,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.34,
+      "eps": 1.52,
+      "equityReinvested": 0.61,
+      "fcfe": 0.91,
+      "growth": 0.046,
+      "pv": 0.68,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 13.95,
+      "eps": 1.59,
+      "equityReinvested": 0.56,
+      "fcfe": 1.02,
+      "growth": 0.0405,
+      "pv": 0.7,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.51,
+      "eps": 1.65,
+      "equityReinvested": 0.51,
+      "fcfe": 1.15,
+      "growth": 0.035,
+      "pv": 0.71,
+      "year": 5
+     }
+    ],
+    "terminalValue": 18.25
+   },
+   "mature_h1": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.0805,
+    "currentPrice": 25.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.5,
+    "growthInitial": 0.057,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.04,
+    "horizonYears": 1,
+    "intrinsicPerShare": 21.91,
+    "marginOfSafety": -0.1235,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 0.82,
+    "pvTerminal": 21.09,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.48,
+      "fcfe": 0.89,
+      "growth": 0.04,
+      "pv": 0.82,
+      "year": 1
+     }
+    ],
+    "terminalValue": 22.79
+   },
+   "mature_ke_eq_g": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.04,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.3071,
+    "growthInitial": 0.035,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.035,
+    "horizonYears": 8,
+    "intrinsicPerShare": 189.49,
+    "marginOfSafety": 2.7898,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 7.17,
+    "pvTerminal": 182.32,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.42,
+      "fcfe": 0.95,
+      "growth": 0.035,
+      "pv": 0.91,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.42,
+      "eps": 1.42,
+      "equityReinvested": 0.43,
+      "fcfe": 0.98,
+      "growth": 0.035,
+      "pv": 0.91,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.85,
+      "eps": 1.46,
+      "equityReinvested": 0.45,
+      "fcfe": 1.01,
+      "growth": 0.035,
+      "pv": 0.9,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 13.3,
+      "eps": 1.52,
+      "equityReinvested": 0.47,
+      "fcfe": 1.05,
+      "growth": 0.035,
+      "pv": 0.9,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 13.77,
+      "eps": 1.57,
+      "equityReinvested": 0.48,
+      "fcfe": 1.09,
+      "growth": 0.035,
+      "pv": 0.89,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 14.25,
+      "eps": 1.62,
+      "equityReinvested": 0.5,
+      "fcfe": 1.13,
+      "growth": 0.035,
+      "pv": 0.89,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 14.75,
+      "eps": 1.68,
+      "equityReinvested": 0.52,
+      "fcfe": 1.16,
+      "growth": 0.035,
+      "pv": 0.89,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 15.27,
+      "eps": 1.74,
+      "equityReinvested": 0.53,
+      "fcfe": 1.21,
+      "growth": 0.035,
+      "pv": 0.88,
+      "year": 8
+     }
+    ],
+    "terminalValue": 249.52
+   },
+   "mature_ke_far_below": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.004,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.0,
+    "growthInitial": 0.0,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.0,
+    "horizonYears": 8,
+    "intrinsicPerShare": 341.86,
+    "marginOfSafety": 5.8372,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 10.75,
+    "pvTerminal": 331.12,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.36,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.36,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.35,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.35,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.34,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.34,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.33,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.0,
+      "fcfe": 1.37,
+      "growth": 0.0,
+      "pv": 1.32,
+      "year": 8
+     }
+    ],
+    "terminalValue": 341.86
+   },
+   "mature_ke_lt_g": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.031,
+    "currentPrice": 50.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.2282,
+    "growthInitial": 0.026,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.026,
+    "horizonYears": 8,
+    "intrinsicPerShare": 211.09,
+    "marginOfSafety": 3.2218,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 8.05,
+    "pvTerminal": 203.04,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.31,
+      "fcfe": 1.06,
+      "growth": 0.026,
+      "pv": 1.02,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.31,
+      "eps": 1.4,
+      "equityReinvested": 0.32,
+      "fcfe": 1.08,
+      "growth": 0.026,
+      "pv": 1.02,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.63,
+      "eps": 1.44,
+      "equityReinvested": 0.33,
+      "fcfe": 1.11,
+      "growth": 0.026,
+      "pv": 1.01,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 12.96,
+      "eps": 1.48,
+      "equityReinvested": 0.34,
+      "fcfe": 1.14,
+      "growth": 0.026,
+      "pv": 1.01,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 13.3,
+      "eps": 1.52,
+      "equityReinvested": 0.35,
+      "fcfe": 1.17,
+      "growth": 0.026,
+      "pv": 1.0,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 13.64,
+      "eps": 1.55,
+      "equityReinvested": 0.35,
+      "fcfe": 1.2,
+      "growth": 0.026,
+      "pv": 1.0,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 14.0,
+      "eps": 1.6,
+      "equityReinvested": 0.36,
+      "fcfe": 1.23,
+      "growth": 0.026,
+      "pv": 0.99,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 14.36,
+      "eps": 1.64,
+      "equityReinvested": 0.37,
+      "fcfe": 1.26,
+      "growth": 0.026,
+      "pv": 0.99,
+      "year": 8
+     }
+    ],
+    "terminalValue": 259.21
+   },
+   "mature_nobeta": {
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 40.0,
+    "equityAssetRatio": 0.5,
+    "equityReinvestmentRate": 0.5,
+    "growthInitial": 0.057,
+    "growthSource": "retention x ROE",
+    "growthTerminal": 0.045,
+    "horizonYears": 8,
+    "intrinsicPerShare": 15.17,
+    "marginOfSafety": -0.6208,
+    "note": "FCFE with reinvestment redefined as equity retained to grow regulatory capital (Damodaran, Ch.21). FCFE = (ROE − g) × BVPS: a bank cannot grow its book and pay out all earnings, because growth consumes capital. Equity reinvestment rate = g / ROE. The equity/asset ratio sets lending capacity.",
+    "payout": 0.5,
+    "pvFcfe": 4.72,
+    "pvTerminal": 10.45,
+    "recommended": false,
+    "retention": 0.5,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "eps": 1.37,
+      "equityReinvested": 0.68,
+      "fcfe": 0.68,
+      "growth": 0.057,
+      "pv": 0.62,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "eps": 1.45,
+      "equityReinvested": 0.7,
+      "fcfe": 0.74,
+      "growth": 0.0553,
+      "pv": 0.62,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.38,
+      "eps": 1.53,
+      "equityReinvested": 0.72,
+      "fcfe": 0.81,
+      "growth": 0.0536,
+      "pv": 0.61,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.1,
+      "eps": 1.61,
+      "equityReinvested": 0.73,
+      "fcfe": 0.88,
+      "growth": 0.0518,
+      "pv": 0.6,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.83,
+      "eps": 1.69,
+      "equityReinvested": 0.74,
+      "fcfe": 0.95,
+      "growth": 0.0501,
+      "pv": 0.59,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.58,
+      "eps": 1.77,
+      "equityReinvested": 0.75,
+      "fcfe": 1.02,
+      "growth": 0.0484,
+      "pv": 0.58,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.33,
+      "eps": 1.86,
+      "equityReinvested": 0.76,
+      "fcfe": 1.1,
+      "growth": 0.0467,
+      "pv": 0.56,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.09,
+      "eps": 1.95,
+      "equityReinvested": 0.77,
+      "fcfe": 1.18,
+      "growth": 0.045,
+      "pv": 0.55,
+      "year": 8
+     }
+    ],
+    "terminalValue": 22.39
+   },
+   "no_book": {
+    "applicable": false,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "equityAssetRatio": -0.0208,
+    "reason": "The FCFE model needs positive book value per share, a cost of equity and a positive ROE history.",
+    "recommended": false
+   }
+  },
+  "residual_income": {
+   "bank_b11": {
+    "actualPB": 1.1,
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": 24.0,
+    "fairValueSingleStage": 45.77,
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 47.54,
+    "justifiedPB": 1.3,
+    "marginOfSafety": 0.9809,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.35,
+    "pbVsRoe": {
+     "actualPB": 1.1,
+     "costOfEquity": 0.0926,
+     "justifiedPB": 1.3,
+     "roe": 0.1077,
+     "verdict": "cheap vs ROE"
+    },
+    "pvTerminal": 8.66,
+    "recommended": true,
+    "retention": 0.65,
+    "roeCurrent": 0.1054,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "equityCharge": 3.26,
+      "pv": 0.49,
+      "residualIncome": 0.53,
+      "roe": 0.1077,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "equityCharge": 3.49,
+      "pv": 0.48,
+      "residualIncome": 0.57,
+      "roe": 0.1077,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.36,
+      "equityCharge": 3.74,
+      "pv": 0.47,
+      "residualIncome": 0.61,
+      "roe": 0.1077,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 43.18,
+      "equityCharge": 4.0,
+      "pv": 0.46,
+      "residualIncome": 0.65,
+      "roe": 0.1077,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 46.21,
+      "equityCharge": 4.28,
+      "pv": 0.45,
+      "residualIncome": 0.7,
+      "roe": 0.1077,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 49.44,
+      "equityCharge": 4.58,
+      "pv": 0.44,
+      "residualIncome": 0.75,
+      "roe": 0.1077,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 52.9,
+      "equityCharge": 4.9,
+      "pv": 0.43,
+      "residualIncome": 0.8,
+      "roe": 0.1077,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 56.61,
+      "equityCharge": 5.24,
+      "pv": 0.42,
+      "residualIncome": 0.85,
+      "roe": 0.1077,
+      "year": 8
+     }
+    ],
+    "terminalValue": 17.6
+   },
+   "bank_below_ke": {
+    "actualPB": 2032728.78,
+    "applicable": true,
+    "bvps0": 12.3,
+    "costOfEquity": 0.1,
+    "currentPrice": 8.0,
+    "fairValueSingleStage": 5.83,
+    "growthTerminal": 0.024,
+    "horizonYears": 8,
+    "intrinsicPerShare": 5.83,
+    "justifiedPB": 0.47,
+    "marginOfSafety": -0.2718,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.6,
+    "pbVsRoe": {
+     "actualPB": 2032728.78,
+     "costOfEquity": 0.1,
+     "justifiedPB": 0.47,
+     "roe": 0.06,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": -3.65,
+    "recommended": true,
+    "retention": 0.4,
+    "roeCurrent": 0.06,
+    "roeUsed": 0.06,
+    "rows": [
+     {
+      "bvpsBegin": 12.3,
+      "equityCharge": 1.23,
+      "pv": -0.45,
+      "residualIncome": -0.49,
+      "roe": 0.06,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.59,
+      "equityCharge": 1.26,
+      "pv": -0.42,
+      "residualIncome": -0.5,
+      "roe": 0.06,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 12.9,
+      "equityCharge": 1.29,
+      "pv": -0.39,
+      "residualIncome": -0.52,
+      "roe": 0.06,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 13.21,
+      "equityCharge": 1.32,
+      "pv": -0.36,
+      "residualIncome": -0.53,
+      "roe": 0.06,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 13.52,
+      "equityCharge": 1.35,
+      "pv": -0.34,
+      "residualIncome": -0.54,
+      "roe": 0.06,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 13.85,
+      "equityCharge": 1.38,
+      "pv": -0.31,
+      "residualIncome": -0.55,
+      "roe": 0.06,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 14.18,
+      "equityCharge": 1.42,
+      "pv": -0.29,
+      "residualIncome": -0.57,
+      "roe": 0.06,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 14.52,
+      "equityCharge": 1.45,
+      "pv": -0.27,
+      "residualIncome": -0.58,
+      "roe": 0.06,
+      "year": 8
+     }
+    ],
+    "terminalValue": -7.83
+   },
+   "bank_unusable_price": {
+    "actualPB": 1.1,
+    "applicable": true,
+    "bvps0": 35.25,
+    "costOfEquity": 0.0926,
+    "currentPrice": null,
+    "fairValueSingleStage": 45.77,
+    "growthTerminal": 0.042,
+    "horizonYears": 8,
+    "intrinsicPerShare": 47.54,
+    "justifiedPB": 1.3,
+    "marginOfSafety": null,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.35,
+    "pbVsRoe": {
+     "actualPB": 1.1,
+     "costOfEquity": 0.0926,
+     "justifiedPB": 1.3,
+     "roe": 0.1077,
+     "verdict": "cheap vs ROE"
+    },
+    "pvTerminal": 8.66,
+    "recommended": true,
+    "retention": 0.65,
+    "roeCurrent": 0.1054,
+    "roeUsed": 0.1077,
+    "rows": [
+     {
+      "bvpsBegin": 35.25,
+      "equityCharge": 3.26,
+      "pv": 0.49,
+      "residualIncome": 0.53,
+      "roe": 0.1077,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 37.72,
+      "equityCharge": 3.49,
+      "pv": 0.48,
+      "residualIncome": 0.57,
+      "roe": 0.1077,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 40.36,
+      "equityCharge": 3.74,
+      "pv": 0.47,
+      "residualIncome": 0.61,
+      "roe": 0.1077,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 43.18,
+      "equityCharge": 4.0,
+      "pv": 0.46,
+      "residualIncome": 0.65,
+      "roe": 0.1077,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 46.21,
+      "equityCharge": 4.28,
+      "pv": 0.45,
+      "residualIncome": 0.7,
+      "roe": 0.1077,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 49.44,
+      "equityCharge": 4.58,
+      "pv": 0.44,
+      "residualIncome": 0.75,
+      "roe": 0.1077,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 52.9,
+      "equityCharge": 4.9,
+      "pv": 0.43,
+      "residualIncome": 0.8,
+      "roe": 0.1077,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 56.61,
+      "equityCharge": 5.24,
+      "pv": 0.42,
+      "residualIncome": 0.85,
+      "roe": 0.1077,
+      "year": 8
+     }
+    ],
+    "terminalValue": 17.6
+   },
+   "buybacks_b1": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": 19.72,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 21.07,
+    "justifiedPB": 1.64,
+    "marginOfSafety": -0.5786,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.4,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.085,
+     "justifiedPB": 1.64,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 6.64,
+    "recommended": false,
+    "retention": 0.6,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.02,
+      "pv": 0.32,
+      "residualIncome": 0.35,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.82,
+      "equityCharge": 1.09,
+      "pv": 0.32,
+      "residualIncome": 0.37,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.7,
+      "equityCharge": 1.16,
+      "pv": 0.31,
+      "residualIncome": 0.4,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.63,
+      "equityCharge": 1.24,
+      "pv": 0.31,
+      "residualIncome": 0.42,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 15.63,
+      "equityCharge": 1.33,
+      "pv": 0.3,
+      "residualIncome": 0.45,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 16.7,
+      "equityCharge": 1.42,
+      "pv": 0.3,
+      "residualIncome": 0.48,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 17.85,
+      "equityCharge": 1.52,
+      "pv": 0.29,
+      "residualIncome": 0.52,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 19.07,
+      "equityCharge": 1.62,
+      "pv": 0.29,
+      "residualIncome": 0.55,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": 12.76
+   },
+   "mature_b1": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": 19.72,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 20.5,
+    "justifiedPB": 1.64,
+    "marginOfSafety": -0.5899,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.085,
+     "justifiedPB": 1.64,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 6.16,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.02,
+      "pv": 0.32,
+      "residualIncome": 0.35,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 1.08,
+      "pv": 0.31,
+      "residualIncome": 0.37,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.41,
+      "equityCharge": 1.14,
+      "pv": 0.3,
+      "residualIncome": 0.39,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.17,
+      "equityCharge": 1.2,
+      "pv": 0.3,
+      "residualIncome": 0.41,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.98,
+      "equityCharge": 1.27,
+      "pv": 0.29,
+      "residualIncome": 0.43,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.83,
+      "equityCharge": 1.35,
+      "pv": 0.28,
+      "residualIncome": 0.46,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.73,
+      "equityCharge": 1.42,
+      "pv": 0.27,
+      "residualIncome": 0.48,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.69,
+      "equityCharge": 1.5,
+      "pv": 0.27,
+      "residualIncome": 0.51,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": 11.83
+   },
+   "mature_b13_h5": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 30.0,
+    "fairValueSingleStage": 14.58,
+    "growthTerminal": 0.035,
+    "horizonYears": 5,
+    "intrinsicPerShare": 14.77,
+    "justifiedPB": 1.21,
+    "marginOfSafety": -0.5077,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.1,
+     "justifiedPB": 1.21,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 2.07,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.2,
+      "pv": 0.15,
+      "residualIncome": 0.17,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 1.27,
+      "pv": 0.15,
+      "residualIncome": 0.18,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.41,
+      "equityCharge": 1.34,
+      "pv": 0.14,
+      "residualIncome": 0.19,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.17,
+      "equityCharge": 1.42,
+      "pv": 0.14,
+      "residualIncome": 0.2,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.98,
+      "equityCharge": 1.5,
+      "pv": 0.13,
+      "residualIncome": 0.21,
+      "roe": 0.114,
+      "year": 5
+     }
+    ],
+    "terminalValue": 3.33
+   },
+   "mature_h1": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.0805,
+    "currentPrice": 25.0,
+    "fairValueSingleStage": 21.91,
+    "growthTerminal": 0.04,
+    "horizonYears": 1,
+    "intrinsicPerShare": 21.91,
+    "justifiedPB": 1.83,
+    "marginOfSafety": -0.1235,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.0805,
+     "justifiedPB": 1.83,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 9.54,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.97,
+      "pv": 0.37,
+      "residualIncome": 0.4,
+      "roe": 0.114,
+      "year": 1
+     }
+    ],
+    "terminalValue": 10.31
+   },
+   "mature_ke_eq_g": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.04,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": null,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 19.23,
+    "justifiedPB": null,
+    "marginOfSafety": -0.6154,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.04,
+     "justifiedPB": null,
+     "roe": 0.114,
+     "verdict": null
+    },
+    "pvTerminal": 0.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.48,
+      "pv": 0.85,
+      "residualIncome": 0.89,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 0.51,
+      "pv": 0.87,
+      "residualIncome": 0.94,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.41,
+      "equityCharge": 0.54,
+      "pv": 0.88,
+      "residualIncome": 0.99,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.17,
+      "equityCharge": 0.57,
+      "pv": 0.9,
+      "residualIncome": 1.05,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.98,
+      "equityCharge": 0.6,
+      "pv": 0.91,
+      "residualIncome": 1.11,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.83,
+      "equityCharge": 0.63,
+      "pv": 0.93,
+      "residualIncome": 1.17,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.73,
+      "equityCharge": 0.67,
+      "pv": 0.94,
+      "residualIncome": 1.24,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.69,
+      "equityCharge": 0.71,
+      "pv": 0.96,
+      "residualIncome": 1.31,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": null
+   },
+   "mature_ke_far_below": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.004,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": null,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 24.67,
+    "justifiedPB": null,
+    "marginOfSafety": -0.5065,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.004,
+     "justifiedPB": null,
+     "roe": 0.114,
+     "verdict": null
+    },
+    "pvTerminal": 0.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.05,
+      "pv": 1.31,
+      "residualIncome": 1.32,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 0.05,
+      "pv": 1.38,
+      "residualIncome": 1.39,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.41,
+      "equityCharge": 0.05,
+      "pv": 1.46,
+      "residualIncome": 1.47,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.17,
+      "equityCharge": 0.06,
+      "pv": 1.53,
+      "residualIncome": 1.56,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.98,
+      "equityCharge": 0.06,
+      "pv": 1.61,
+      "residualIncome": 1.65,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.83,
+      "equityCharge": 0.06,
+      "pv": 1.7,
+      "residualIncome": 1.74,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.73,
+      "equityCharge": 0.07,
+      "pv": 1.79,
+      "residualIncome": 1.84,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.69,
+      "equityCharge": 0.07,
+      "pv": 1.88,
+      "residualIncome": 1.94,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": null
+   },
+   "mature_ke_lt_g": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.031,
+    "currentPrice": 50.0,
+    "fairValueSingleStage": null,
+    "growthTerminal": 0.04,
+    "horizonYears": 8,
+    "intrinsicPerShare": 20.44,
+    "justifiedPB": null,
+    "marginOfSafety": -0.5912,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.031,
+     "justifiedPB": null,
+     "roe": 0.114,
+     "verdict": null
+    },
+    "pvTerminal": 0.0,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 0.37,
+      "pv": 0.97,
+      "residualIncome": 1.0,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 0.39,
+      "pv": 0.99,
+      "residualIncome": 1.05,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.41,
+      "equityCharge": 0.42,
+      "pv": 1.01,
+      "residualIncome": 1.11,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.17,
+      "equityCharge": 0.44,
+      "pv": 1.04,
+      "residualIncome": 1.18,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.98,
+      "equityCharge": 0.46,
+      "pv": 1.07,
+      "residualIncome": 1.24,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.83,
+      "equityCharge": 0.49,
+      "pv": 1.09,
+      "residualIncome": 1.31,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.73,
+      "equityCharge": 0.52,
+      "pv": 1.12,
+      "residualIncome": 1.39,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.69,
+      "equityCharge": 0.55,
+      "pv": 1.15,
+      "residualIncome": 1.47,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": null
+   },
+   "mature_nobeta": {
+    "actualPB": 4166666.67,
+    "applicable": true,
+    "bvps0": 12.0,
+    "costOfEquity": 0.1,
+    "currentPrice": 40.0,
+    "fairValueSingleStage": 15.04,
+    "growthTerminal": 0.045,
+    "horizonYears": 8,
+    "intrinsicPerShare": 15.25,
+    "justifiedPB": 1.25,
+    "marginOfSafety": -0.6187,
+    "note": "Excess-return model: value = book equity + PV of (ROE − cost of equity) on book. Justified P/B = (ROE − g)/(Ke − g). For REITs, GAAP book/NI understate economics (heavy depreciation) — cross-check against an FFO/AFFO or P/FFO view.",
+    "payout": 0.5,
+    "pbVsRoe": {
+     "actualPB": 4166666.67,
+     "costOfEquity": 0.1,
+     "justifiedPB": 1.25,
+     "roe": 0.114,
+     "verdict": "rich vs ROE"
+    },
+    "pvTerminal": 2.19,
+    "recommended": false,
+    "retention": 0.5,
+    "roeCurrent": 0.1385,
+    "roeUsed": 0.114,
+    "rows": [
+     {
+      "bvpsBegin": 12.0,
+      "equityCharge": 1.2,
+      "pv": 0.15,
+      "residualIncome": 0.17,
+      "roe": 0.114,
+      "year": 1
+     },
+     {
+      "bvpsBegin": 12.68,
+      "equityCharge": 1.27,
+      "pv": 0.15,
+      "residualIncome": 0.18,
+      "roe": 0.114,
+      "year": 2
+     },
+     {
+      "bvpsBegin": 13.41,
+      "equityCharge": 1.34,
+      "pv": 0.14,
+      "residualIncome": 0.19,
+      "roe": 0.114,
+      "year": 3
+     },
+     {
+      "bvpsBegin": 14.17,
+      "equityCharge": 1.42,
+      "pv": 0.14,
+      "residualIncome": 0.2,
+      "roe": 0.114,
+      "year": 4
+     },
+     {
+      "bvpsBegin": 14.98,
+      "equityCharge": 1.5,
+      "pv": 0.13,
+      "residualIncome": 0.21,
+      "roe": 0.114,
+      "year": 5
+     },
+     {
+      "bvpsBegin": 15.83,
+      "equityCharge": 1.58,
+      "pv": 0.12,
+      "residualIncome": 0.22,
+      "roe": 0.114,
+      "year": 6
+     },
+     {
+      "bvpsBegin": 16.73,
+      "equityCharge": 1.67,
+      "pv": 0.12,
+      "residualIncome": 0.23,
+      "roe": 0.114,
+      "year": 7
+     },
+     {
+      "bvpsBegin": 17.69,
+      "equityCharge": 1.77,
+      "pv": 0.12,
+      "residualIncome": 0.25,
+      "roe": 0.114,
+      "year": 8
+     }
+    ],
+    "terminalValue": 4.69
+   },
+   "no_book": {
+    "actualPB": -100000000.0,
+    "applicable": false,
+    "costOfEquity": 0.085,
+    "currentPrice": 50.0,
+    "reason": "Residual income needs positive book value per share, a cost of equity, and an ROE history."
+   }
+  }
+ }
+}

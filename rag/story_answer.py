@@ -13,16 +13,21 @@ import json
 
 from story_inputs import MAX_ANSWER, MAX_COMPANY, MAX_DATA, MAX_TICKER, STORY_QUESTIONS
 
-# The nine story questions (eight inputs + synthesis), then the two checks.
+# The nine story questions (eight inputs + synthesis), then the three checks.
 CHECK_QUESTIONS = [
     ("indiv.story_test", "whether the story is possible, plausible and probable"),
     ("indiv.big_market", "whether the story relies on a big market many rivals chase"),
+    ("indiv.story.path_to_returns", "how revenue leads to a return above the cost of capital"),
 ]
 STORY_IDS = tuple(qid for qid, _n, _l in STORY_QUESTIONS)
 QUESTION_IDS = STORY_IDS + tuple(qid for qid, _l in CHECK_QUESTIONS)
 
 NO_ANSWER = "(No answer given.)"
 MAX_QUESTION = 6_000
+# The page's own notes from other decks (competition, structure, management),
+# already capped there; a longer body is refused, not cut.
+MAX_READER_NOTES = 6_000
+READER_NOTES_TITLE = "The reader's notes from other parts of the site"
 
 ERR_ID = "questionId is not a story question"
 ERR_QUESTION = "question is required"
@@ -32,6 +37,8 @@ ERR_OTHERS = "otherAnswers must be an object"
 ERR_DATA = "data is required"
 ERR_DATA_LONG = "data is too long"
 ERR_TICKER = "ticker is required"
+ERR_NOTES = "readerNotes must be a string"
+ERR_NOTES_LONG = "readerNotes is too long"
 
 # Output caps.
 MAX_OUT_ANSWER, MAX_SOURCE, MAX_SOURCES = 6_000, 300, 12
@@ -80,9 +87,16 @@ def validate_request(data) -> tuple[str | None, dict | None]:
     if not ticker or len(ticker) > MAX_TICKER:
         return ERR_TICKER, None
     company = _clean(data.get("company"))[:MAX_COMPANY] or ticker
+
+    raw_notes = data.get("readerNotes")                 # optional
+    if raw_notes is not None and not isinstance(raw_notes, str):
+        return ERR_NOTES, None
+    notes = _clean(raw_notes)
+    if len(notes) > MAX_READER_NOTES:
+        return ERR_NOTES_LONG, None
     return None, {"ticker": ticker, "company": company, "questionId": qid,
                   "question": question, "userAnswer": user_answer,
-                  "otherAnswers": others, "data": block}
+                  "otherAnswers": others, "data": block, "readerNotes": notes}
 
 
 def build_prompt(payload: dict, guidance: str = "") -> str:
@@ -99,6 +113,8 @@ def build_prompt(payload: dict, guidance: str = "") -> str:
         parts.append("The story being tested:\n" + "\n\n".join(
             f"Question {n}, {label}:\n{others[qid]}"
             for qid, n, label in STORY_QUESTIONS if qid in others))
+    if payload.get("readerNotes"):
+        parts.append(f"{READER_NOTES_TITLE}:\n{payload['readerNotes']}")
     return "\n\n".join(parts) + guidance + "\n\nReturn the JSON object now."
 
 

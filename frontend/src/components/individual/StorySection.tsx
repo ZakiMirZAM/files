@@ -125,9 +125,9 @@ export function StorySection({ ticker, companyName, dataContext }: StorySectionP
     : [];
 
   return (
-    <article className="panel p-6 md:p-8 animate-fade-up">
+    <div>
       <header className="mb-6">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Your Story of {name}</h2>
+        <h3 className="font-display text-xl md:text-2xl font-semibold text-white">Your Story of {name}</h3>
         <DefinitionLink number={890} prominent className="mt-3">How a story becomes a value</DefinitionLink>
       </header>
 
@@ -203,7 +203,7 @@ export function StorySection({ ticker, companyName, dataContext }: StorySectionP
                   <tr>
                     {COLUMNS.map((c) => (
                       <th key={c} scope="col" className="text-left px-3 py-2 border-b border-gold/15 align-bottom">
-                        <span className="label">{c}</span>
+                        <span className="text-sm font-medium text-white">{c}</span>
                       </th>
                     ))}
                   </tr>
@@ -281,14 +281,14 @@ export function StorySection({ ticker, companyName, dataContext }: StorySectionP
           {notApplicable && <p className="text-sm text-white/70">{notApplicable}</p>}
         </div>
       )}
-    </article>
+    </div>
   );
 }
 
 function StoryLine({ label, def, children }: { label: string; def: number; children: ReactNode }) {
   return (
     <div className="panel-soft px-4 py-3 sm:flex sm:items-baseline sm:gap-4">
-      <p className="text-xs text-white/55 sm:w-64 shrink-0">
+      <p className="text-sm text-white sm:w-64 shrink-0">
         <MetricTerm metric={label} resolve={() => def} asSpan />
       </p>
       <div className="text-sm text-white/85 leading-relaxed mt-1 sm:mt-0">{children}</div>

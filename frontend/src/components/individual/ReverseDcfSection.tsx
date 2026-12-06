@@ -48,17 +48,16 @@ export function ReverseDcfSection({ ticker }: ReverseDcfSectionProps) {
   }
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Reverse DCF</h2>
-        <DefinitionLink number={193} prominent className="mt-3">How market-implied growth works</DefinitionLink>
-      </header>
+    <div>
+      <div className="mb-5">
+        <DefinitionLink number={193} prominent>How market-implied growth works</DefinitionLink>
+      </div>
       {body}
-    </section>
+    </div>
   );
 }
 
-const TH = "px-3 py-2 border-b border-gold/15 text-[0.65rem] uppercase tracking-wider text-white/40 font-normal";
+const TH = "px-3 py-2 border-b border-gold/15 text-sm font-medium text-white";
 const TD = "px-3 py-2 border-b border-white/[0.05] font-mono text-[0.76rem] tabular-nums text-white/85";
 
 function Term({ driver }: { driver: keyof typeof BREAKEVEN_DRIVERS }) {
@@ -76,7 +75,7 @@ function BreakevenPanel({ data }: { data: ReverseBreakevenApplicable }) {
       </p>
 
       <div>
-        <p className="eyebrow mb-3">What the price implies</p>
+        <h4 className="font-display text-lg font-semibold text-white mb-3">What the price implies</h4>
         <div className="overflow-x-auto">
           <table className="border-collapse text-sm w-full" style={{ minWidth: 720 }}>
             <thead>
@@ -131,19 +130,19 @@ function GridTable({ grid }: { grid: BreakevenGrid }) {
   const note = gridNote(grid);
   return (
     <div>
-      <p className="eyebrow mb-3">
+      <h4 className="font-display text-lg font-semibold text-white mb-3">
         Value per share · {BREAKEVEN_DRIVERS[grid.rowDriver].label.toLowerCase()} by {BREAKEVEN_DRIVERS[grid.colDriver].label.toLowerCase()}
-      </p>
+      </h4>
       <div className="overflow-x-auto">
         <table className="border-collapse text-sm" style={{ minWidth: 640 }}>
           <thead>
             <tr>
-              <th className="px-3 py-2 text-left border-b border-r border-gold/15 text-[0.65rem] uppercase tracking-wider text-white/40 font-normal">
+              <th className="px-3 py-2 text-left border-b border-r border-gold/15 text-sm font-medium text-white">
                 <Term driver={grid.rowDriver} /> ＼ <Term driver={grid.colDriver} />
               </th>
               {grid.colAxis.map((c, ci) => (
                 <th key={ci} className={cn("px-3 py-2 text-right border-b border-gold/10 min-w-[78px]", ci === mc && "bg-gold/5")}>
-                  <span className="text-[0.7rem] font-mono text-white/60">{formatDriver(grid.colDriver, c)}</span>
+                  <span className="text-[0.76rem] font-mono text-white">{formatDriver(grid.colDriver, c)}</span>
                 </th>
               ))}
             </tr>
@@ -152,7 +151,7 @@ function GridTable({ grid }: { grid: BreakevenGrid }) {
             {grid.cells.map((row, ri) => (
               <tr key={ri}>
                 <th scope="row" className={cn("px-3 py-2 text-left border-b border-r border-gold/10", ri === mr && "bg-gold/5")}>
-                  <span className="text-[0.7rem] font-mono text-white/60">{formatDriver(grid.rowDriver, grid.rowAxis[ri])}</span>
+                  <span className="text-[0.76rem] font-mono text-white">{formatDriver(grid.rowDriver, grid.rowAxis[ri])}</span>
                 </th>
                 {row.map((cell, ci) => (
                   <td

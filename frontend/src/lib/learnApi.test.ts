@@ -9,6 +9,7 @@ import {
   gradeShortAnswer,
   nextQuestionBatch,
   parseStoredQuestions,
+  parseStoredResponses,
   questionPoints,
   scoreTest,
   splitTestQuestions,
@@ -100,6 +101,19 @@ describe("buildTestQuestions", () => {
     expect(bodyOf(f, 0)).toMatchObject({ mcCount: 2, shortCount: 1 });
     expect(bodyOf(f, 1)).toMatchObject({ mcCount: 0, shortCount: 1, avoid: ["Q1", "Q3"] });
   });
+  it("replaces the repeats the final review finds, and never brings them back", async () => {
+    const f = stubReplies([
+      { questions: [MC, { ...MC, prompt: "Q3" }, SHORT] }, // the test
+      { drop: [1] }, // review 1: Q3 repeats Q1
+      { questions: [{ ...MC, prompt: "Q4" }] }, // the top-up
+      { drop: [] }, // review 2: none left
+    ]);
+    const out = await buildTestQuestions({ request: "bonds" }, 2, 1);
+    expect(out.map((q) => q.prompt)).toEqual(["Q1", "Q4", "Q2"]);
+    expect(String(f.mock.calls[1][0])).toContain("/learn/unique");
+    expect(bodyOf(f, 1)).toMatchObject({ questions: ["Q1 (choices: a; b; c; d)", "Q3 (choices: a; b; c; d)", "Q2"] });
+    expect(bodyOf(f, 2)).toMatchObject({ mcCount: 1, shortCount: 0, avoid: ["Q3", "Q1", "Q2"] });
+  });
 });
 
 describe("gradeShortAnswer", () => {
@@ -157,6 +171,24 @@ describe("request size", () => {
     const f = stubReplies([{ cards: [card("a")] }]);
     await generateCards("x", 1, Array.from({ length: 5000 }, (_, i) => `c${i}`));
     expect((bodyOf(f, 0).avoid as string[]).length).toBe(600);
+  });
+});
+
+describe("parseStoredResponses", () => {
+  it("restores a saved draft as it was written", () => {
+    const answers = { 0: { choice: 2, revealed: true }, 3: { text: "Margins fell", selfScore: 0.5, aiScore: 1, aiFeedback: "Good" } };
+    expect(parseStoredResponses(JSON.stringify(answers), 5)).toEqual(answers);
+  });
+
+  it("drops indexes outside the test and fields of the wrong type", () => {
+    const json = JSON.stringify({ "-1": { choice: 1 }, 2: { choice: 1 }, 9: { choice: 0 }, x: { choice: 0 }, 1: { choice: "a", selfScore: 0.3, text: "ok" } });
+    expect(parseStoredResponses(json, 3)).toEqual({ 1: { text: "ok" }, 2: { choice: 1 } });
+  });
+
+  it("returns no answers for damaged or non-object JSON", () => {
+    expect(parseStoredResponses("{not json", 3)).toEqual({});
+    expect(parseStoredResponses("[1,2]", 3)).toEqual({});
+    expect(parseStoredResponses("null", 3)).toEqual({});
   });
 });
 

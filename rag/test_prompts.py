@@ -101,6 +101,11 @@ calc_tools = pytest.importorskip("calc_tools", reason="claude_agent_sdk not inst
 # (Who, What, Where, When, Why, How, Significance, Assumptions). ASK, EXPLAIN and
 # DEFINE unchanged; every route's model moved to Opus 5.5 the same day.
 #
+# LEARN_QUIZ_SYSTEM re-recorded 2026-11-15: owner rule that every test question is unique (no reused
+# scenario, input numbers, choice set or reworded idea); learn.is_repeat enforces it in code.
+# ASK_SYSTEM and LOCAL_ASK_SYSTEM re-recorded 2026-11-14: owner-approved edit. Bullets used
+# generously, the formula block with a variable table (as in EXPLAIN_SYSTEM), LaTeX output, and source
+# tags ([S:...], local site only, rag/sources.py) as the one allowed pointer to a source.
 # ASK_SYSTEM, EXPLAIN_SYSTEM and DEFINE_SYSTEM re-recorded 2026-11-08: owner
 # request to stop spending tokens on citations ("The rag is just a database of
 # info. no need for citation"; a name is not evidence). Every "cite" instruction
@@ -116,12 +121,37 @@ calc_tools = pytest.importorskip("calc_tools", reason="claude_agent_sdk not inst
 # "sources" field and any instruction to name a book, chapter or URL; the story
 # proof still quotes the page's data-block figures, which the checker needs.
 # The parsers return "sources": [] so the reply shape stays the same.
+#
+# EXPLAIN_SYSTEM re-recorded 2026-11-13: owner request that "Explain using AI"
+# mimic the ASK style at a much shorter length ("a little too dumbfounded").
+# It gains a compressed ASK reasoning block (answer first, the cause behind a
+# figure, subject-specific, the other side, skepticism, calculator), the figure
+# rules the checker needs, and the house STYLE block. Same day, second owner
+# request: length up to 600 words, and the STYLE block becomes STYLE AND LANGUAGE
+# with the humanizer patterns (significance inflation, -ing tack-ons, promotional
+# words, AI vocabulary, filler, stacked hedging, triples, synonym cycling, bold
+# labels, sycophancy, uniform sentence shape). Third owner request (a geometric-mean
+# answer that jumped straight to numbers): a FORMULAS AND CALCULATIONS block (the
+# question, the general formula, a variable table, why it works, one-operation
+# labelled steps, meaning plus a check, comparisons last), used only when a
+# formula is needed and allowed past 600 words; formulas in LaTeX ($$ ... $$ and
+# \( ... \), rendered by KaTeX in Markdown.tsx); bullet lists allowed.
+#
+# ASK, EXPLAIN, DEFINE, STORY and the three Learn prompts re-recorded 2026-11-13:
+# owner request "do not restrict word count for any of the AI's" and "allow for
+# bullet point usage". Every length cap is removed (EXPLAIN's 600 words, DEFINE's
+# 2-4 sentences, the flashcard 3-7 bullets, the 1-4 sentence short answers, the
+# 2-5 sentence grading feedback, the story weakestLink/counterStory sentence
+# counts, ASK's 2-3 sentence sector links) and bullets are allowed. storyQuote's
+# 25-word limit stays: it is a quotation of the reader's own words, not prose.
+# The clarity rewrite (rewrite.py, RAG_REWRITE=on) runs AFTER these prompts and
+# never edits them.
 EXPECTED = {
-    "ASK_SYSTEM": "4a8596d1a8afca40a7add6e36cd7ebaee2424b11c0fef96cb22c2c9d1d7d90f2",
-    "EXPLAIN_SYSTEM": "c8529f2900c12ca70e11339f52f4a1e4c411fd319010878ae8f58942e2249dd1",
-    "DEFINE_SYSTEM": "166795c5e2cb00f72e4b358d04a68d56652baf0289a033032ce9e388dfd16a90",
-    "STORY_SYSTEM": "c74dfe3a982e210740435aa4930112e841311f0b18d13cd9894af21039513faf",
-    "STORY_ANSWER_SYSTEM": "81dec628a4b62717d7d0fbeb8c42039a6b57ac9dba8636f1da1fdd0d911d1324",
+    "ASK_SYSTEM": "11dbc898ac3c6256022652a94dacfed66e6b2790b8802a4a1b72d0ea134ff750",
+    "EXPLAIN_SYSTEM": "9a845c48d289594e0528696e935c7b0a08a350ffba22aeb93b3d952c4f28bb67",
+    "DEFINE_SYSTEM": "1ceaf7f957f972406f3574f59aa00fc954daf90f21018bca6ee3d2543f8d29af",
+    "STORY_SYSTEM": "f0a9782860d06b8a3c7f212804f94d47c7a02f2914ae438a35d07e185376f57c",
+    "STORY_ANSWER_SYSTEM": "dcd22c8067d6b7a837eab6c31f4a141bb0a4ba92015f00cb1b45bdb07c02b1d0",
 }
 
 PROMPTS = ("ASK_SYSTEM", "EXPLAIN_SYSTEM", "DEFINE_SYSTEM", "STORY_SYSTEM", "STORY_ANSWER_SYSTEM")
@@ -460,9 +490,11 @@ def test_story_answer_prompt_names_the_eight_labels_in_order():
 # pinned here under the same rule as every other prompt. Pending owner approval of
 # the text; the other five prompts are unchanged.
 LEARN_EXPECTED = {
-    "LEARN_CARDS_SYSTEM": "5805b9e7f845aed26c9d7ad9ef33c7aa54cd3cd246bf5614368a8c4fbe5d2eda",
-    "LEARN_QUIZ_SYSTEM": "93fefc5b8ec7ba0f68d1f95ee3dc340c54f5f3ab6699d0e6ac7ebf0884224ef0",
-    "LEARN_GRADE_SYSTEM": "b0c088315e6fafb088b43fb1719b9c844e01d639be6717598a1494bf281868ae",
+    "LEARN_CARDS_SYSTEM": "6da293f32d5c3f763da2ee7f7101bd32c43534a95a772ae0b591e47d834f99dc",
+    "LEARN_QUIZ_SYSTEM": "0950fc64d3af1dadf8c0fa421ea28f171b1929fd273849f398cb901e09cbba97",
+    "LEARN_GRADE_SYSTEM": "1e97c906d8c315fdbc3a88e1fe708c331503d04b6f9bea6166c2318f6b15d75c",
+    # 2026-11-15 owner rule: no two test questions test the same idea (the final repeat review).
+    "LEARN_UNIQUE_SYSTEM": "2f2ebaafdb51402fabb092c1be36654e32311ccc90724a709e3f9c44933b40f3",
 }
 
 
@@ -495,6 +527,11 @@ def test_learn_prompts_keep_house_rules(name):
     import learn
     text = learn.PROMPTS[name]
     flat = " ".join(text.split())
+    if name == "LEARN_UNIQUE_SYSTEM":
+        # The repeat review writes only question numbers, never text a reader sees.
+        assert "Do not call any tool" in flat and "Return one JSON object and nothing else" in flat
+        assert "—" not in text and "–" not in text
+        return
     assert "em dash" in text.lower()
     assert "—" not in text and "–" not in text
     for ch in ("“", "”", "‘", "’"):
@@ -515,7 +552,7 @@ def test_learn_routes_run_medium_effort():
 
 # Local bookshelf AI (rag/book_tools.py). Owner approval required to change.
 BOOKS_EXPECTED = {
-    "LOCAL_ASK_SYSTEM": "0ab4322ffc08c77b1f7755050a8731b15c48b415d62aea6e138bcfbaf08efe2f",
+    "LOCAL_ASK_SYSTEM": "b53d88563a823f6dda96e903bd1e655c38fae2d502d81f364f89c66ff31e4f57",
     # Learn page Socratic tutor (owner approved 2026-11-10: "use the exact skill").
     "LOCAL_TUTOR_SYSTEM": "68a7644815d3db272dac778c1ab644721e438e8904754b13e8b7a56d0037e938",
     "SOCRATIC_QUIZ_GUIDANCE": "22d0c361d5a1136543be370abbb0fb4695a20c5905f10805c709bcea26132969",

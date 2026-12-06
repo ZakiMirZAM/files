@@ -23,6 +23,7 @@ nothing, and the resolver falls through to the single-industry level (L3).
 from __future__ import annotations
 
 import datetime as _dt
+import html as _html
 import json
 import re
 import sqlite3
@@ -195,6 +196,39 @@ def _primary_doc_url(cik: str, accession: str) -> str | None:
     return _FILING_FILE_URL.format(cik_int=cik_int, accession_nodash=nodash, name=htmls[0])
 
 
+_ARCHIVE_DOC_RE = re.compile(
+    r"\Ahttps://www\.sec\.gov/Archives/edgar/data/(\d+)/(\d+)/([A-Za-z0-9._-]+\.(?:html?|txt))\Z"
+)
+_RELATIVE_SRC_RE = re.compile(r"""(\ssrc\s*=\s*["'])(?!https?:|data:|//)([^"']+)""", re.IGNORECASE)
+
+
+def fetch_filing_document(url: str) -> str | None:
+    """The HTML of one filing document in the EDGAR archive, for the in-app
+    reader. Only www.sec.gov/Archives document URLs pass (no open proxy).
+    Relative image paths become absolute so they load outside sec.gov."""
+    m = _ARCHIVE_DOC_RE.match(url)
+    if not m:
+        return None
+    cik_int, nodash, name = m.groups()
+    data = _fetch(url, f"sec_doc_{cik_int}_{nodash}_{name}", max_age_days=36500.0)
+    if not data:
+        return None
+    base = url.rsplit("/", 1)[0] + "/"
+    try:
+        html = data.decode("utf-8")
+    except UnicodeDecodeError:
+        html = data.decode("cp1252", errors="replace")  # older filings
+    if name.endswith(".txt"):  # pre-HTML filings (about 2001 and older)
+        return ('<pre style="white-space:pre-wrap;font:13px/1.5 monospace;margin:16px">'
+                + _html.escape(html) + "</pre>")
+
+    def _absolute(s: re.Match) -> str:
+        path = s.group(2)
+        return s.group(1) + ("https://www.sec.gov" if path.startswith("/") else base) + path
+
+    return _RELATIVE_SRC_RE.sub(_absolute, html)
+
+
 def get_def14a(conn: sqlite3.Connection, ticker: str, *, force: bool = False) -> dict | None:
     """Locate the latest DEF 14A proxy for a ticker: {url, filedDate, accession}.
     Best-effort; None for foreign filers / missing proxies."""
@@ -300,6 +334,57 @@ def _event_dict(cik: str, accession: str, form: str, filing_date: str,
     }
 
 
+def _report_rows(cik: str, cols: dict, *, cap: int | None = None) -> list[dict]:
+    """Annual and quarterly report rows from one submissions column block
+    (``filings.recent`` or an older ``CIK…-submissions-NNN.json`` page)."""
+    forms = cols["form"]
+    out: list[dict] = []
+    for i, form in enumerate(forms):
+        if form not in _EVENT_FORMS:
+            continue
+        out.append(_event_dict(
+            cik, cols["accessionNumber"][i], form,
+            cols["filingDate"][i] or "", cols["reportDate"][i] or "",
+            cols.get("items", [""] * len(forms))[i] or "",
+            cols.get("primaryDocument", [""] * len(forms))[i] or "",
+        ))
+        if cap is not None and len(out) >= cap:
+            break
+    return out
+
+
+def report_history(conn: sqlite3.Connection, ticker: str) -> list[dict]:
+    """Every 10-Q and 10-K (20-F/40-F for foreign filers) on EDGAR for one
+    ticker, newest first. ``filings.recent`` holds only the last ~1,000 filings
+    of any type, so the older submissions pages are read too. Empty list for
+    non-EDGAR tickers."""
+    cik = cik_for_ticker(conn, ticker)
+    if cik is None:
+        return []
+    data = _fetch(_SUBMISSIONS_URL.format(cik=cik), f"sec_submissions_{cik}.json",
+                  max_age_days=7.0)
+    if not data:
+        return []
+    try:
+        filings = json.loads(data)["filings"]
+        rows = _report_rows(cik, filings["recent"])
+        for page in filings.get("files", []):
+            name = str(page.get("name", ""))
+            if not re.fullmatch(r"CIK\d{10}-submissions-\d{3}\.json", name):
+                continue
+            # Older pages do not change: their filings are final.
+            older = _fetch(f"https://data.sec.gov/submissions/{name}", f"sec_{name}",
+                           max_age_days=365.0)
+            if older:
+                rows.extend(_report_rows(cik, json.loads(older)))
+    except (json.JSONDecodeError, KeyError, TypeError, IndexError):
+        return []
+    # Only filings the reader can open (old ones may have no file or a paper one).
+    rows = [r for r in rows if r["url"] and _ARCHIVE_DOC_RE.match(r["url"])]
+    rows.sort(key=lambda r: r["filingDate"], reverse=True)
+    return rows
+
+
 def recent_events(conn: sqlite3.Connection, ticker: str, *, limit: int = 8,
                   force: bool = False) -> list[dict]:
     """The most recent annual (10-K) and quarterly (10-Q) filing for one ticker,
@@ -317,23 +402,10 @@ def recent_events(conn: sqlite3.Connection, ticker: str, *, limit: int = 8,
     events: list[dict] = []
     if data:
         try:
+            # Filings are newest-first, so a modest scan already contains the
+            # latest annual and quarterly report.
             recent = json.loads(data)["filings"]["recent"]
-            forms = recent["form"]
-            collected: list[dict] = []
-            for i, form in enumerate(forms):
-                if form not in _EVENT_FORMS:
-                    continue
-                collected.append(_event_dict(
-                    cik, recent["accessionNumber"][i], form,
-                    recent["filingDate"][i] or "", recent["reportDate"][i] or "",
-                    recent.get("items", [""] * len(forms))[i] or "",
-                    recent.get("primaryDocument", [""] * len(forms))[i] or "",
-                ))
-                # Filings are newest-first, so a modest scan already contains the
-                # latest annual and quarterly report.
-                if len(collected) >= 40:
-                    break
-            events = _latest_per_bucket(collected)
+            events = _latest_per_bucket(_report_rows(cik, recent, cap=40))
         except (json.JSONDecodeError, KeyError, TypeError, IndexError):
             events = []
 

@@ -29,13 +29,14 @@ import urllib.request
 from contextlib import contextmanager
 from functools import wraps
 from pathlib import Path
-from typing import Any, Callable, Iterator, NamedTuple, Optional
+from typing import Annotated, Any, Callable, Iterator, NamedTuple, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi import Path as PathParam
 from fastapi import Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi.responses import HTMLResponse, Response
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 # ── Path wiring ──────────────────────────────────────────────────────────────
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,6 +141,25 @@ try:
         story_inputs_from_body,
     )
     from reverse_breakeven import build_reverse_breakeven  # type: ignore
+    from dcf_lab import (  # type: ignore
+        BOUNDS as LAB_BOUNDS,
+        build_lab_forecast,
+        lab_defaults,
+        lab_inputs_from_body,
+    )
+    from dcf_lab_types import value_of_control as lab_value_of_control  # type: ignore
+    from dcf_lab_equity import (  # type: ignore
+        BOUNDS as EQUITY_LAB_BOUNDS,
+        build_equity_lab,
+        equity_lab_defaults,
+    )
+    from dcf_worksheet import (  # type: ignore
+        MAX_CELLS as WORKSHEET_MAX_CELLS,
+        TEMPLATE_IDS as WORKSHEET_TEMPLATE_IDS,
+        check_cells as worksheet_check_cells,
+        reveal_cell as worksheet_reveal_cell,
+        worksheet_payload,
+    )
     from comparitivestockanalysis import (  # type: ignore
         build_snapshot as build_comparative_snapshot,
         score_industry,
@@ -1061,6 +1081,64 @@ def _today_iso() -> str:
 
 
 # ── Health & metadata ────────────────────────────────────────────────────────
+
+@app.get("/api/filing-document", response_class=HTMLResponse)
+@limiter.limit("30/minute")
+def filing_document_endpoint(request: Request, url: str = Query(..., max_length=300)) -> HTMLResponse:
+    """One SEC filing document (10-Q, 10-K) for the in-app reader. The SEC
+    refuses framing and needs a contact User-Agent, so the backend fetches it."""
+    from betas import edgar_client
+
+    html = edgar_client.fetch_filing_document(url)
+    if html is None:
+        raise HTTPException(404, "Filing document not available")
+    return HTMLResponse(html, headers={
+        # The document is outside content: no scripts, images from the SEC only.
+        "Content-Security-Policy": "default-src 'none'; img-src https://www.sec.gov data:; style-src 'unsafe-inline'",
+    })
+
+
+@app.get("/api/filing-pdf")
+@limiter.limit("10/minute")
+def filing_pdf_endpoint(request: Request, url: str = Query(..., max_length=300)) -> Response:
+    """LOCAL ONLY: one SEC filing document as a PDF download. Same three guards
+    as the local book routes (_local_books_root): off in production, off unless
+    the local launcher set LOCAL_BOOKS=1, and only direct loopback requests."""
+    if IS_PRODUCTION or os.environ.get("LOCAL_BOOKS", "").strip() != "1":
+        raise HTTPException(status_code=404, detail="Not found")
+    if any(h in request.headers for h in _FORWARD_HEADERS) or not _LOCAL_HOST_RE.match(
+        request.headers.get("host", "")
+    ):
+        raise HTTPException(status_code=404, detail="Not found")
+    from betas import edgar_client
+    import filing_pdf  # noqa: PLC0415
+
+    html = edgar_client.fetch_filing_document(url)
+    if html is None:
+        raise HTTPException(404, "Filing document not available")
+    # The URL passed the archive allowlist, so its last parts are safe file names.
+    cik, accession, doc = url.rsplit("/", 3)[1:]
+    stem = f"{cik}_{accession}_{doc.rsplit('.', 1)[0]}"
+    try:
+        pdf = filing_pdf.filing_pdf(stem, html)
+    except Exception as exc:  # noqa: BLE001 — Playwright/Chromium missing or timed out
+        log.warning("filing pdf failed for %s: %s", url, exc)
+        raise HTTPException(500, "Could not make the PDF.") from exc
+    return Response(pdf, media_type="application/pdf", headers={
+        "Content-Disposition": f'attachment; filename="{doc.rsplit(".", 1)[0]}.pdf"',
+    })
+
+
+@app.get("/api/filing-history/{ticker}")
+@limiter.limit("30/minute")
+def filing_history_endpoint(request: Request, ticker: str = PathParam(pattern=TICKER_PATTERN)) -> list[dict]:
+    """Every past 10-Q and 10-K for one company, newest first, for the reader's
+    Past reports list. Loaded on click, not with the page."""
+    from betas import edgar_client
+
+    with sqlite3.connect(DB_PATH) as conn:
+        return edgar_client.report_history(conn, ticker)
+
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
@@ -6614,6 +6692,11 @@ class StoryDcfBody(BaseModel):
     stableRoic: Optional[float] = Field(None, gt=0, le=2)
     # The story's stage count; null runs the 3-stage default.
     stages: Optional[int] = Field(None, ge=1, le=3)
+    # The story's years of growth above the stable rate, and the years the
+    # growth then fades over; null keeps the stage count's own shape. The same
+    # limits as the DCF lab.
+    growthYears: Optional[int] = Field(None, ge=0, le=30)
+    fadeYears: Optional[int] = Field(None, ge=0, le=20)
 
 
 @app.post("/api/individual/{ticker}/story-dcf")
@@ -6680,6 +6763,269 @@ def reverse_dcf_endpoint(request: Request,
     ctx = build_story_context(ticker=tk, analysis=analysis, rows=rows, ranges=ranges,
                               market=market_position(panel, tk))
     return build_reverse_breakeven(analysis["forecast"], rows[-1], ctx)
+
+
+# ── DCF lab: the reader's own inputs on the page's forecast ──────────────────
+
+def _lab_num(name: str):
+    """A lab input bounded exactly as dcf_lab.BOUNDS states (the page shows the
+    same numbers). The fallback keeps the module importable when the analysis
+    modules are not."""
+    lo, hi = LAB_BOUNDS[name] if ANALYSIS_MODULES_OK else (0.0, 0.0)
+    return Field(None, ge=lo, le=hi)
+
+
+class DcfLabBody(BaseModel):
+    """Lab inputs; null keeps the model's number. These bounds are the only range
+    guard on the raw numbers (valuation/lab.py applies the valuation rules, such
+    as stable growth at or below the risk-free rate). strict: a JSON true or
+    "0.5" is not a number here; extra keys are refused."""
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
+
+    baseRevenue: Optional[float] = _lab_num("baseRevenue")
+    revenueGrowth: Optional[float] = _lab_num("revenueGrowth")
+    highGrowthYears: Optional[int] = _lab_num("highGrowthYears")
+    fadeYears: Optional[int] = _lab_num("fadeYears")
+    stableGrowth: Optional[float] = _lab_num("stableGrowth")
+    marginToday: Optional[float] = _lab_num("marginToday")
+    targetMargin: Optional[float] = _lab_num("targetMargin")
+    marginYears: Optional[int] = _lab_num("marginYears")
+    taxRate: Optional[float] = _lab_num("taxRate")
+    reinvestment: Optional[str] = Field(None, pattern="^(earnings|salesToCapital)$")
+    returnOnCapital: Optional[float] = _lab_num("returnOnCapital")
+    salesToCapital: Optional[float] = _lab_num("salesToCapital")
+    stableReturn: Optional[float] = _lab_num("stableReturn")
+    wacc: Optional[float] = _lab_num("wacc")
+    riskFree: Optional[float] = _lab_num("riskFree")
+    equityPremium: Optional[float] = _lab_num("equityPremium")
+    beta: Optional[float] = _lab_num("beta")
+    costOfDebt: Optional[float] = _lab_num("costOfDebt")
+    debtWeight: Optional[float] = _lab_num("debtWeight")
+    marginalTax: Optional[float] = _lab_num("marginalTax")
+    cash: Optional[float] = _lab_num("cash")
+    debt: Optional[float] = _lab_num("debt")
+    minorityInterest: Optional[float] = _lab_num("minorityInterest")
+    shares: Optional[float] = _lab_num("shares")
+    endValue: Optional[str] = Field(None, pattern="^(perpetuity|liquidation)$")
+    liquidationProceeds: Optional[float] = _lab_num("liquidationProceeds")
+    failureProbability: Optional[float] = _lab_num("failureProbability")
+    distressProceeds: Optional[float] = _lab_num("distressProceeds")
+
+
+@app.get("/api/individual/{ticker}/dcf-lab")
+@limiter.limit("60/minute")
+# Cached with the page payload it is built from: the model types and the
+# advantage and management tables are a few dozen engine runs.
+@cached(ttl_seconds=30 * 60, key_prefix="db")
+def dcf_lab_defaults_endpoint(request: Request,
+                              ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    """Every lab input with the model's own number and the range each accepts,
+    the model types with the inputs that select each one, the suggested type
+    with its reasons, and the advantage and management tables."""
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    analysis, rows = _story_base(_resolve_symbol(ticker))
+    if not analysis or not analysis.get("forecast") or not rows:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return lab_defaults(analysis["forecast"], rows[-1], analysis=analysis, rows=rows)
+
+
+@app.post("/api/individual/{ticker}/dcf-lab")
+@limiter.limit("120/minute")
+# Never cached: every body is a different set of numbers. The page payload it
+# re-prices is cached, so one call is one engine run.
+def dcf_lab_endpoint(request: Request, body: DcfLabBody,
+                     ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    analysis, rows = _story_base(_resolve_symbol(ticker))
+    if not analysis or not analysis.get("forecast") or not rows:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return build_lab_forecast(analysis["forecast"], rows[-1],
+                              lab_inputs_from_body(body.model_dump()))
+
+
+class DcfLabControlBody(BaseModel):
+    """The inputs a better-run company would have, and the chance management
+    changes. strict; extra keys refused; the nested body keeps its own bounds."""
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
+
+    improved: DcfLabBody
+    probability: float = Field(..., ge=0.0, le=1.0)
+
+
+@app.post("/api/individual/{ticker}/dcf-lab/control")
+@limiter.limit("60/minute")
+# Never cached: every body is a different set of numbers.
+def dcf_lab_control_endpoint(request: Request, body: DcfLabControlBody,
+                             ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    """Value of control: (value on the improved inputs - value today) x probability."""
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    analysis, rows = _story_base(_resolve_symbol(ticker))
+    if not analysis or not analysis.get("forecast") or not rows:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return lab_value_of_control(analysis["forecast"], rows[-1],
+                                lab_inputs_from_body(body.improved.model_dump()),
+                                body.probability)
+
+
+# ── DCF lab, equity track: dividend, bank FCFE and excess-return models ──────
+
+def _eq_num(model: str, name: str):
+    """An equity lab input bounded exactly as dcf_lab_equity.BOUNDS states."""
+    lo, hi = EQUITY_LAB_BOUNDS[model][name] if ANALYSIS_MODULES_OK else (0.0, 0.0)
+    return Field(None, ge=lo, le=hi)
+
+
+class _EquityLabBase(BaseModel):
+    """null keeps the model's number. strict: a JSON true or "0.5" is not a
+    number; extra keys are refused. valuation/lab_equity.py applies the rules."""
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
+
+
+class DcfLabEquityDividendBody(_EquityLabBase):
+    eps0: Optional[float] = _eq_num("dividend", "eps0")
+    payout: Optional[float] = _eq_num("dividend", "payout")
+    growth: Optional[float] = _eq_num("dividend", "growth")
+    highYears: Optional[int] = _eq_num("dividend", "highYears")
+    fadeYears: Optional[int] = _eq_num("dividend", "fadeYears")
+    stableGrowth: Optional[float] = _eq_num("dividend", "stableGrowth")
+    stableReturnOnEquity: Optional[float] = _eq_num("dividend", "stableReturnOnEquity")
+    stablePayout: Optional[float] = _eq_num("dividend", "stablePayout")
+    costOfEquity: Optional[float] = _eq_num("dividend", "costOfEquity")
+    riskFree: Optional[float] = _eq_num("dividend", "riskFree")
+    equityPremium: Optional[float] = _eq_num("dividend", "equityPremium")
+    beta: Optional[float] = _eq_num("dividend", "beta")
+
+
+class DcfLabEquityFcfeBody(_EquityLabBase):
+    bookValue: Optional[float] = _eq_num("fcfe", "bookValue")
+    returnOnEquity: Optional[float] = _eq_num("fcfe", "returnOnEquity")
+    growthStart: Optional[float] = _eq_num("fcfe", "growthStart")
+    stableGrowth: Optional[float] = _eq_num("fcfe", "stableGrowth")
+    years: Optional[int] = _eq_num("fcfe", "years")
+    costOfEquity: Optional[float] = _eq_num("fcfe", "costOfEquity")
+    riskFree: Optional[float] = _eq_num("fcfe", "riskFree")
+    equityPremium: Optional[float] = _eq_num("fcfe", "equityPremium")
+    beta: Optional[float] = _eq_num("fcfe", "beta")
+
+
+class DcfLabEquityExcessBody(_EquityLabBase):
+    bookValue: Optional[float] = _eq_num("excessReturn", "bookValue")
+    returnOnEquity: Optional[float] = _eq_num("excessReturn", "returnOnEquity")
+    retention: Optional[float] = _eq_num("excessReturn", "retention")
+    stableGrowth: Optional[float] = _eq_num("excessReturn", "stableGrowth")
+    years: Optional[int] = _eq_num("excessReturn", "years")
+    costOfEquity: Optional[float] = _eq_num("excessReturn", "costOfEquity")
+    riskFree: Optional[float] = _eq_num("excessReturn", "riskFree")
+    equityPremium: Optional[float] = _eq_num("excessReturn", "equityPremium")
+    beta: Optional[float] = _eq_num("excessReturn", "beta")
+
+
+@app.get("/api/individual/{ticker}/dcf-lab-equity")
+@limiter.limit("60/minute")
+def dcf_lab_equity_defaults_endpoint(request: Request,
+                                     ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    """Every equity-model input with the model's own number, and its range."""
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    analysis, _rows = _story_base(_resolve_symbol(ticker))
+    if not analysis:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return equity_lab_defaults(analysis)
+
+
+def _equity_lab(ticker: str, model: str, body: BaseModel) -> dict[str, Any]:
+    """One equity model re-priced on the reader's inputs. Never cached: every
+    body is a different set of numbers; the page payload it re-prices is cached."""
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    analysis, _rows = _story_base(_resolve_symbol(ticker))
+    if not analysis:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return build_equity_lab(analysis, model, body.model_dump())
+
+
+@app.post("/api/individual/{ticker}/dcf-lab-equity/dividend")
+@limiter.limit("120/minute")
+def dcf_lab_equity_dividend_endpoint(request: Request, body: DcfLabEquityDividendBody,
+                                     ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    return _equity_lab(ticker, "dividend", body)
+
+
+@app.post("/api/individual/{ticker}/dcf-lab-equity/fcfe")
+@limiter.limit("120/minute")
+def dcf_lab_equity_fcfe_endpoint(request: Request, body: DcfLabEquityFcfeBody,
+                                 ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    return _equity_lab(ticker, "fcfe", body)
+
+
+@app.post("/api/individual/{ticker}/dcf-lab-equity/excessReturn")
+@limiter.limit("120/minute")
+def dcf_lab_equity_excess_endpoint(request: Request, body: DcfLabEquityExcessBody,
+                                   ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    return _equity_lab(ticker, "excessReturn", body)
+
+
+# ── Practice worksheet: the learner's cells marked against the same engines ──
+
+_WsKey = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9]{1,40}$")]
+_WsCell = Annotated[str, StringConstraints(pattern=r"^[A-Za-z]{1,40}(:[1-9][0-9]?)?$")]
+_WS_TEMPLATES = ("^(" + "|".join(WORKSHEET_TEMPLATE_IDS) + ")$") if ANALYSIS_MODULES_OK else "^$"
+_WS_MAX_CELLS = WORKSHEET_MAX_CELLS if ANALYSIS_MODULES_OK else 0
+
+
+class WorksheetBody(BaseModel):
+    """One template and the learner's own assumptions. strict: a JSON true or
+    "0.5" is not a number; extra keys are refused. dcf_worksheet validates the
+    ranges, whole-number years (1 to 15) and the exact key set."""
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
+
+    template: str = Field(pattern=_WS_TEMPLATES)
+    assumptions: dict[_WsKey, float] = Field(max_length=20)
+
+
+class WorksheetCheckBody(WorksheetBody):
+    cells: dict[_WsCell, Optional[float]] = Field(max_length=_WS_MAX_CELLS)
+
+
+class WorksheetRevealBody(WorksheetBody):
+    cell: _WsCell
+
+
+@app.get("/api/individual/{ticker}/dcf-worksheet")
+@limiter.limit("30/minute")
+@cached(ttl_seconds=30 * 60, key_prefix="db")
+def dcf_worksheet_endpoint(request: Request,
+                           ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    """Raw statement lines and the four worksheet templates with the model's defaults."""
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    analysis, rows = _story_base(_resolve_symbol(ticker))
+    if not analysis or not rows:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return worksheet_payload(analysis.get("forecast"), analysis, rows)
+
+
+@app.post("/api/individual/{ticker}/dcf-worksheet/check")
+@limiter.limit("60/minute")
+# Never cached: every body is a different sheet. No database read: the check
+# runs on the learner's own assumptions.
+def dcf_worksheet_check_endpoint(request: Request, body: WorksheetCheckBody,
+                                 ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return worksheet_check_cells(body.template, body.assumptions, body.cells)
+
+
+@app.post("/api/individual/{ticker}/dcf-worksheet/reveal")
+@limiter.limit("60/minute")
+def dcf_worksheet_reveal_endpoint(request: Request, body: WorksheetRevealBody,
+                                  ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
+    if not ANALYSIS_MODULES_OK:
+        return {"applicable": False, "reason": _STORY_NO_VALUATION}
+    return worksheet_reveal_cell(body.template, body.assumptions, body.cell)
 
 
 # ── Live quote (yfinance) ────────────────────────────────────────────────────

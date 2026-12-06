@@ -156,6 +156,40 @@ const applicationTables = {
     completedAt: v.number(),
   }).index("by_user_test", ["userId", "testId"]),
 
+  // An unfinished attempt: the answers so far, as JSON, so a reload keeps them.
+  // One per user and test; Finish, Retake and deleting the test remove it.
+  learnDrafts: defineTable({
+    userId: v.id("users"),
+    testId: v.id("learnTests"),
+    answers: v.string(),
+    updatedAt: v.number(),
+  }).index("by_user_test", ["userId", "testId"]),
+
+  // Learn page Ask AI: saved chats, newest first, title searchable.
+  learnChats: defineTable({
+    userId: v.id("users"),
+    title: v.string(),
+    /** "tutor" when the chat runs the Socratic tutor; absent for a normal chat. */
+    mode: v.optional(v.literal("tutor")),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user_updated", ["userId", "updatedAt"])
+    .searchIndex("search_title", { searchField: "title", filterFields: ["userId"] }),
+
+  // One question and its answer in a saved chat. "loading" until the answer arrives;
+  // a reload during that time leaves it "loading", and the page shows it as interrupted.
+  learnChatMessages: defineTable({
+    userId: v.id("users"),
+    chatId: v.id("learnChats"),
+    question: v.string(),
+    label: v.optional(v.string()),
+    bookName: v.optional(v.string()),
+    status: v.union(v.literal("loading"), v.literal("done"), v.literal("error")),
+    answer: v.optional(v.string()),
+    error: v.optional(v.string()),
+  }).index("by_chat", ["chatId"]),
+
   // Saved tickers / industries the user is analyzing (recents)
   watchlist: defineTable({
     userId: v.id("users"),

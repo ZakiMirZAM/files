@@ -299,6 +299,63 @@ class TestGenericStrategy:
         assert result["costOfGoodsPlusSgaToRevenue"]["value"] is None
         assert result["costOfGoodsPlusSgaToRevenue"]["count"] == 0
 
+    @staticmethod
+    def _fake_set(peers):
+        ps = MagicMock()
+        ps.peers = peers
+        ps.fiscal_year = 2025
+        total = sum(p.ratios["Revenue"] or 0 for p in peers if (p.ratios["Revenue"] or 0) > 0)
+        ps.revenue_shares.return_value = {
+            p.ticker: (p.ratios["Revenue"] / total) for p in peers if (p.ratios["Revenue"] or 0) > 0
+        }
+        return ps
+
+    def test_zero_rd_is_not_reported_and_not_ranked(self):
+        """A company with no R&D line gets no value and no rank, and its zero
+        does not push the real spenders up the ranking."""
+        from company_profile.generic_strategy import build_generic_strategy
+        ps = self._fake_set([
+            _peer("KO", **{"Research And Development Expenses": 0}),
+            _peer("A", **{"Research And Development Expenses": 5}),
+            _peer("B", **{"Research And Development Expenses": 2}),
+            _peer("C", **{"Research And Development Expenses": None}),
+        ])
+        ko = build_generic_strategy("KO", ps)
+        assert ko["rdToRevenue"] == {"value": None, "rank": None, "count": 2}
+        b = build_generic_strategy("B", ps)
+        assert b["rdToRevenue"]["rank"] == 2 and b["rdToRevenue"]["count"] == 2
+
+    def test_zero_sga_is_not_reported(self):
+        from company_profile.generic_strategy import build_generic_strategy
+        ps = self._fake_set([
+            _peer("A", **{"Selling General And Administrative Expenses": 0}),
+            _peer("B"),
+        ])
+        assert build_generic_strategy("A", ps)["sgaToRevenue"]["value"] is None
+        assert build_generic_strategy("B", ps)["sgaToRevenue"]["count"] == 1
+
+    def test_peer_without_revenue_is_left_out_of_every_rank(self):
+        """A company missing revenue is not counted anywhere: no rank, no
+        median, no peer count."""
+        from company_profile.generic_strategy import build_generic_strategy
+        ps = self._fake_set([
+            _peer("A", **{"Research And Development Expenses": 5, "Gross Profit Ratio": 0.4}),
+            _peer("B", **{"Research And Development Expenses": 2, "Gross Profit Ratio": 0.3}),
+            _peer("NOREV", Revenue=None, **{"Gross Profit Ratio": 0.99}),
+            _peer("ZEROREV", Revenue=0, **{"Gross Profit Ratio": 0.98}),
+        ])
+        a = build_generic_strategy("A", ps)
+        assert a["peerCount"] == 2
+        assert a["grossMarginGap"]["count"] == 2
+        assert a["costOfGoodsPlusSgaToRevenue"]["count"] == 2
+
+    def test_company_without_revenue_is_not_applicable(self):
+        from company_profile.generic_strategy import build_generic_strategy
+        ps = self._fake_set([_peer("A"), _peer("NOREV", Revenue=None)])
+        out = build_generic_strategy("NOREV", ps)
+        assert out["applicable"] is False
+        assert "revenue" in out["reason"].lower()
+
 
 # ==============================================================================
 # 4. Rival capabilities (plan 3.4)

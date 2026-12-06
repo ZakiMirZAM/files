@@ -26,6 +26,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { LogoMark } from "./Logo";
 import { loadNotebookOpen, saveNotebookOpen } from "./notebook/notebookStorage";
 import { AiPanel } from "./AiPanel";
+import { SourcePanel } from "./SourcePanel";
 import { SelectionExplainButton } from "./SelectionExplainButton";
 import { TourOverlay } from "./tour/TourOverlay";
 import { HelpMenu } from "./onboarding/HelpMenu";
@@ -230,6 +231,9 @@ export function AppShell() {
         <NotebookPanel open={notebookOpen} onClose={() => setNotebookOpen(false)} />
       </ErrorBoundary>
       <AiPanel />
+      <ErrorBoundary compact>
+        <SourcePanel />
+      </ErrorBoundary>
       <SelectionExplainButton />
       <TourOverlay />
       <PageTOC />

@@ -64,11 +64,10 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
     mos == null ? "text-white/50" : mos >= 0.25 ? "text-gain-strong" : mos >= 0 ? "text-gain" : mos >= -0.25 ? "text-gold" : "text-loss-strong";
 
   return (
-    <article className="panel p-6 md:p-8 animate-fade-up">
-      <header className="mb-6">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Economic Profit (EVA / MVA)</h2>
-        <DefinitionLink number={72} prominent className="mt-3">How the EVA valuation works</DefinitionLink>
-      </header>
+    <div>
+      <div className="mb-6">
+        <DefinitionLink number={72} prominent>How the EVA valuation works</DefinitionLink>
+      </div>
 
       {/* Assumptions */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6">
@@ -80,7 +79,7 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
           { k: "EVA₁", v: money(eva.eva1) },
         ].map(({ k, v }) => (
           <div key={k} className="panel-soft px-3 py-2.5">
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/40"><MetricTerm metric={k} asSpan /></p>
+            <p className="text-sm text-white leading-snug"><MetricTerm metric={k} asSpan /></p>
             <p className="font-mono text-[0.8rem] text-white/85 mt-0.5">{v}</p>
           </div>
         ))}
@@ -88,7 +87,7 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
 
       {spreadSeries && (
         <div className="panel-soft p-5 mb-6">
-          <p className="eyebrow mb-3">ROIC − WACC spread · history</p>
+          <h4 className="font-display text-lg font-semibold text-white mb-3">ROIC − WACC spread · history</h4>
           <DefinitionChart series={spreadSeries} />
         </div>
       )}
@@ -97,7 +96,7 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
         {/* Bridge + three forms */}
         <div className="lg:col-span-2 space-y-4">
           <div className="panel-soft p-5">
-            <p className="eyebrow mb-4">Valuation Bridge</p>
+            <h4 className="font-display text-lg font-semibold text-white mb-4">Valuation Bridge</h4>
             <dl className="space-y-2 text-sm">
               <BridgeRow label="Invested Capital₀" value={money(eva.investedCapital0)} />
               <BridgeRow label="+ MVA (PV of future EVA)" value={money(eva.mva)} />
@@ -121,7 +120,7 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
           </div>
 
           <div className="panel-soft p-5">
-            <p className="eyebrow mb-3">Three economic-profit forms</p>
+            <h4 className="font-display text-lg font-semibold text-white mb-3">Three economic-profit forms</h4>
             <div className="space-y-2 text-sm">
               {forms.map((form) => (
                 <div key={form.label} className="flex items-baseline justify-between gap-3">
@@ -142,17 +141,17 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
 
         {/* Projected EVA table */}
         <div className="lg:col-span-3 panel-soft p-5">
-          <p className="eyebrow mb-4">Projected Economic Profit</p>
+          <h4 className="font-display text-lg font-semibold text-white mb-4">Projected Economic Profit</h4>
           <div className="overflow-x-auto">
             <table className="border-collapse text-sm w-full" style={{ minWidth: 480 }}>
               <thead>
                 <tr>
                   <th scope="col" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[140px]">
-                    <span className="label">Line</span>
+                    <span className="text-sm font-medium text-white">Line</span>
                   </th>
                   {f.years.map((y) => (
                     <th key={y} scope="col" className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[72px]">
-                      <span className="text-[0.7rem] font-mono text-white/55">{y}</span>
+                      <span className="text-[0.76rem] font-mono text-white">{y}</span>
                     </th>
                   ))}
                 </tr>
@@ -186,7 +185,7 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
         </div>
       </div>
 
-    </article>
+    </div>
   );
 }
 
@@ -195,7 +194,7 @@ function EvNopatCard({ ev }: { ev: EvNopat }) {
   const x = (v: number | null) => formatMetricValue(v, "x");
   return (
     <div className="panel-soft p-5">
-      <p className="eyebrow mb-3">EV / NOPAT · actual vs justified</p>
+      <h4 className="font-display text-lg font-semibold text-white mb-3">EV / NOPAT · actual vs justified</h4>
       <dl className="space-y-2 text-sm">
         <BridgeRow label="Actual EV / NOPAT" value={x(ev.actual)} />
         <BridgeRow label="Justified EV / NOPAT" value={x(ev.justified)} />

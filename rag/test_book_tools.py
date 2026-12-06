@@ -207,3 +207,34 @@ def test_validate_ask_tutor_mode_takes_full_test_results():
     long_q = "r" * (book_tools.MAX_QUESTION + 1)
     assert book_tools.validate_ask({"question": long_q})[0] == book_tools.ERR_QUESTION_LONG
     assert book_tools.validate_ask({"question": long_q, "mode": "tutor"})[0] is None
+
+
+# --- every page of the book is read (owner, 2026-11-15) ----------------------------
+def test_book_span_is_the_whole_book_without_pages(shelf):
+    p = shelf / "Investment Valuation.pdf"
+    n = len(book_tools.page_texts(p))
+    assert book_tools.book_span(p, "") == (1, n)
+    assert book_tools.book_span(p, "pages 2 to 5") == (2, 5)
+
+
+def test_slice_by_text_covers_every_page_once(shelf, monkeypatch):
+    p = shelf / "Investment Valuation.pdf"
+    n = len(book_tools.page_texts(p))
+    for of in range(1, n + 2):
+        parts = [book_tools.slice_by_text(p, 1, n, i, of) for i in range(min(of, n))]
+        pages = [x for a, b in parts for x in range(a, b + 1)]
+        assert pages == list(range(1, n + 1)), (of, parts)
+
+
+def test_slices_needed_keeps_each_part_whole(shelf, monkeypatch):
+    p = shelf / "Investment Valuation.pdf"
+    n = len(book_tools.page_texts(p))
+    # Shrink both limits to the fixture's scale: a request holds about three pages.
+    biggest = max(book_tools._page_sizes(p, 1, n))
+    monkeypatch.setattr(book_tools, "SOURCE_MAX_CHARS", 3 * biggest)
+    monkeypatch.setattr(book_tools, "SLICE_CHARS", 3 * biggest)
+    k = book_tools.slices_needed(p, 1, n)
+    assert 1 < k <= n
+    for i in range(k):
+        a, b = book_tools.slice_by_text(p, 1, n, i, k)
+        assert "the text stops here" not in book_tools.source_text(p, a, b)

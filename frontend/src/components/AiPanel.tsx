@@ -10,6 +10,7 @@ import {
   Maximize2,
   Minimize2,
   MessageSquare,
+  History,
 } from "lucide-react";
 import { api } from "../../convex/_generated/api";
 import { cn } from "../lib/cn";
@@ -31,12 +32,22 @@ import {
 import { closeAi, getOpenAi, subscribeAi, toggleChat } from "../lib/aiPanelStore";
 import { CONNECT_AI } from "../lib/connectQuestions";
 import { AiChat } from "./AiChat";
+import { ChatList } from "./learn/ChatList";
+import { stripSourceTags } from "../lib/sourceLinks";
+import type { Id } from "../../convex/_generated/dataModel";
 import { getAiModel, modelIdFor, setAiModel, subscribeAiModel } from "../lib/aiModelStore";
 
 type Status = "loading" | "done" | "error";
 
 /** Thrown to stop a run that must not reach the model: a newer request took
  *  over, or the reader navigated away while the figures were being gathered. */
+/**
+ * Local site only (vite dev, not tests): every "Explain using AI" click runs to
+ * the end and saves its answer, so ten clicks give ten answers at once. The
+ * public build keeps one request at a time.
+ */
+const PARALLEL_ASKS = import.meta.env.DEV && import.meta.env.MODE !== "test";
+
 class AbandonedError extends Error {
   constructor(message = "") {
     super(message);
@@ -53,11 +64,43 @@ function parseSources(raw: string): string[] {
   }
 }
 
+/** The sidebar chat open last, kept so a reload reopens it. Same saved chats as the Learn page. */
+const PANEL_CHAT_KEY = "ifed.panel.chat";
+
+function loadPanelChat(): Id<"learnChats"> | null {
+  try {
+    const id = localStorage.getItem(PANEL_CHAT_KEY);
+    // Only something shaped like a Convex id; anything else starts a new chat.
+    return id && /^[a-z0-9]{20,40}$/.test(id) ? (id as Id<"learnChats">) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function AiPanel() {
   const req = useSyncExternalStore(subscribeAi, getOpenAi);
   const open = req != null;
   const isChat = req?.mode === "chat";
   const aiModel = useSyncExternalStore(subscribeAiModel, getAiModel);
+
+  // Saved chats in the sidebar chat: the open chat, and the list of earlier chats.
+  const [chatId, setChatId] = useState<Id<"learnChats"> | null>(loadPanelChat);
+  const [showChats, setShowChats] = useState(false);
+  const [newChatSignal, setNewChatSignal] = useState(0);
+  const openChat = (id: Id<"learnChats"> | null) => {
+    setChatId(id);
+    setShowChats(false);
+    try {
+      if (id) localStorage.setItem(PANEL_CHAT_KEY, id);
+      else localStorage.removeItem(PANEL_CHAT_KEY);
+    } catch {
+      // storage unavailable: the chat still opens for this visit
+    }
+  };
+  const startNewChat = () => {
+    openChat(null);
+    setNewChatSignal((n) => n + 1);
+  };
 
   // Cache lookup for answer-mode questions (skipped for explain mode).
   const cacheArgs =
@@ -158,7 +201,8 @@ export function AiPanel() {
     const withData = async (): Promise<string | null | undefined> => {
       if (!request.gatherData) return request.dataContext;
       const controller = new AbortController();
-      gatherAbort.current?.abort();
+      // Local site: an earlier click keeps gathering, so many questions run at once.
+      if (!PARALLEL_ASKS) gatherAbort.current?.abort();
       gatherAbort.current = controller;
       setGathering(true);
       try {
@@ -173,7 +217,7 @@ export function AiPanel() {
     };
 
     const pending = withData().then((dataContext) => {
-      if (getOpenAi()?.id !== reqId) throw new AbandonedError();
+      if (!PARALLEL_ASKS && getOpenAi()?.id !== reqId) throw new AbandonedError();
       if (dataContext === null) throw new AbandonedError(CONNECT_AI.abandoned);
       return request.mode === "answer"
         ? askQuestion({
@@ -192,17 +236,24 @@ export function AiPanel() {
           });
     });
 
+    // Captured now: by the time the answer arrives, the panel may show another question.
+    const cacheThis = saveOnDone && request.mode === "answer" && canCache;
     pending.then(
       (r) => {
-        if (getOpenAi()?.id !== reqId) return; // a newer request opened; ignore
-        setResult(r);
-        setStatus("done");
-        setSavedAt(Date.now());
-        if (saveOnDone && req.mode === "answer" && canCache) {
+        const current = getOpenAi()?.id === reqId;
+        if (current) {
+          setResult(r);
+          setStatus("done");
+          setSavedAt(Date.now());
+        }
+        // A newer click took the panel: on the local site this answer is still
+        // saved, so it opens at once when its question is clicked again.
+        if (!current && !PARALLEL_ASKS) return;
+        if (cacheThis) {
           saveAiAnswer({
-            section: req.section!,
-            scopeKey: req.context!,
-            questionId: req.questionId!,
+            section: request.section!,
+            scopeKey: request.context!,
+            questionId: request.questionId!,
             answer: r.text,
             sources: JSON.stringify(r.sources),
             model: modelIdFor(model),
@@ -214,7 +265,7 @@ export function AiPanel() {
           }).catch((err: unknown) => {
             // Non-blocking: the answer still rendered; only the Convex cache write failed.
             console.error(
-              `[AiPanel] failed to cache AI answer (section=${req.section}, question=${req.questionId}):`,
+              `[AiPanel] failed to cache AI answer (section=${request.section}, question=${request.questionId}):`,
               err,
             );
           });
@@ -314,7 +365,7 @@ export function AiPanel() {
 
   const onCopy = () => {
     if (result && req?.onCopy) {
-      req.onCopy(result.text);
+      req.onCopy(stripSourceTags(result.text));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     }
@@ -388,6 +439,18 @@ export function AiPanel() {
                 </button>
               ))}
             </div>
+            {isChat && (
+              <button
+                type="button"
+                onClick={() => setShowChats((v) => !v)}
+                aria-label={showChats ? "Back to the chat" : "Previous chats"}
+                aria-pressed={showChats}
+                title={showChats ? "Back to the chat" : "Previous chats"}
+                className={cn("btn-ghost p-1.5 shrink-0", showChats && "text-gold")}
+              >
+                <History className="w-4 h-4" />
+              </button>
+            )}
             {open && !isChat && (
               // The open panel covers the header's own chat button on wide
               // screens, so the panel carries a way back to the chat.
@@ -416,7 +479,15 @@ export function AiPanel() {
             </button>
           </header>
 
-          <AiChat active={isChat} />
+          {isChat && showChats && (
+            <div className="flex-1 min-h-0">
+              <ChatList selected={chatId} onSelect={openChat} onNew={startNewChat} />
+            </div>
+          )}
+          <AiChat
+            active={isChat && !showChats}
+            persist={{ chatId, onChatCreated: (id) => openChat(id), onNewChat: () => openChat(null), newChatSignal }}
+          />
 
           <div ref={scrollRef} className={cn("flex-1 overflow-y-auto px-4 py-4", isChat && "hidden")}>
             {status === "loading" && (
