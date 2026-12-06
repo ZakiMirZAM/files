@@ -849,13 +849,6 @@ export const QUALITATIVE_QUESTIONS: Record<SectionKey, QualitativeGroup[]> = {
       ],
     },
     {
-      title: "Earnings Quality",
-      questions: [
-        { id: "ind.earning_power", text: "Can this company maintain above average levels of earning power and profitability within its respective industry. How?" },
-        { id: "ind.earnings_source", text: "Who, what, where, when, why, how, and what significance, how did earnings actually increase?" },
-      ],
-    },
-    {
       title: "Workforce Quality",
       questions: [
         { id: "ind.workers", text: "Are the workers talented, honest, nice, and trustworthy?" },
@@ -1181,6 +1174,8 @@ export const QUALITATIVE_QUESTIONS: Record<SectionKey, QualitativeGroup[]> = {
     {
       title: "Earnings Quality",
       questions: [
+        { id: "ind.earning_power", text: "Can this company maintain above average levels of earning power and profitability within its respective industry. How?" },
+        { id: "ind.earnings_source", text: "Who, what, where, when, why, how, and what significance, how did earnings actually increase?" },
         { id: "ind.eq.recurring", text: "A valuation should rest on earnings the company can repeat, not on a single unusual year. After you remove one-time gains and one-time charges, what is this company's sustainable operating earnings across a full business cycle?" },
         { id: "ind.eq.leases", text: "Operating leases are a form of borrowing that older accounting kept off the balance sheet. Does treating this company's operating leases as debt change the company's leverage and returns enough to matter, as the change does for most retailers?" },
         { id: "ind.eq.non_operating", text: "Interest and investment income can flatter a company that is weaker in its core operations. How much of this company's reported profit comes from investments rather than the operating business, and should that income come out before you value the operations?" },
