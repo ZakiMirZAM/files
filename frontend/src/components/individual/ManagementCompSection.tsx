@@ -47,15 +47,15 @@ export function ManagementCompSection({ data, ticker, companyName }: ManagementC
         </p>
         <div className="grid grid-cols-3 gap-3 text-sm mb-3">
           <div>
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/40"><MetricTerm metric="SBC" asSpan /></p>
+            <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC" asSpan /></p>
             <p className="font-mono text-white/85 mt-0.5">{money(data.sbc)}</p>
           </div>
           <div>
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/40"><MetricTerm metric="SBC / revenue" asSpan /></p>
+            <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC / revenue" asSpan /></p>
             <p className="font-mono text-white/85 mt-0.5">{pct(data.sbcToRevenue)}</p>
           </div>
           <div>
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/40"><MetricTerm metric="SBC / net income" asSpan /></p>
+            <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC / net income" asSpan /></p>
             <p className="font-mono text-white/85 mt-0.5">{pct(data.sbcToNetIncome)}</p>
           </div>
         </div>
@@ -70,7 +70,7 @@ export function ManagementCompSection({ data, ticker, companyName }: ManagementC
             {data.proxy.filedDate ? ` (filed ${data.proxy.filedDate})` : ""}
           </a>
         ) : (
-          <p className="text-xs text-white/45">No DEF 14A proxy located (foreign filer or unavailable).</p>
+          <p className="text-xs text-white/55">No DEF 14A proxy located (foreign filer or unavailable).</p>
         )}
       </div>
 

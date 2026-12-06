@@ -180,7 +180,7 @@ export function PortfolioDashboard() {
           Refresh prices
         </button>
         {valuation.hasUnpriced && (
-          <span className="text-xs text-white/40">Some holdings could not be priced and show at cost.</span>
+          <span className="text-xs text-white/55">Some holdings could not be priced and show at cost.</span>
         )}
         <div className="ml-auto">
           {confirmReset ? (
@@ -203,7 +203,7 @@ export function PortfolioDashboard() {
       </div>
 
       {loading ? (
-        <div className="panel p-10 text-center text-white/40">Loading your portfolio…</div>
+        <div className="panel p-10 text-center text-white/55">Loading your portfolio…</div>
       ) : isEmpty ? (
         <EmptyState onTrade={() => openTrade({ side: "buy" })} disabled={backendOffline} />
       ) : (
@@ -255,9 +255,9 @@ function Kpi({
 }) {
   return (
     <div className={cn("panel p-4", accent && "border-gold/30")}>
-      <p className="text-[0.65rem] uppercase tracking-[0.16em] text-white/40">{label}</p>
+      <p className="text-[0.65rem] uppercase tracking-[0.16em] text-white/55">{label}</p>
       <p className={cn("font-display text-2xl font-semibold mt-1", valueClass ?? "text-white")}>{value}</p>
-      <p className={cn("text-xs mt-1", subClass ?? "text-white/40")}>{sub}</p>
+      <p className={cn("text-xs mt-1", subClass ?? "text-white/55")}>{sub}</p>
     </div>
   );
 }
@@ -279,7 +279,7 @@ function EmptyState({ onTrade, disabled }: { onTrade: () => void; disabled: bool
         <Plus className="w-4 h-4" />
         Place your first trade
       </button>
-      <p className="text-xs text-white/35 mt-4">
+      <p className="text-xs text-white/55 mt-4">
         Open a trade and choose <span className="text-white/55">Browse funds</span> for a catalog of 150+ verified
         index funds: the 11 sectors and their leveraged versions, stock indices, emerging markets, commodities,
         currencies, and bonds. Or search any stock, US or international.
@@ -304,7 +304,7 @@ function HoldingsTable({
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[0.65rem] uppercase tracking-[0.12em] text-white/35 border-b border-white/[0.06]">
+            <tr className="text-left text-[0.65rem] uppercase tracking-[0.12em] text-white/55 border-b border-white/[0.06]">
               <th className="px-4 py-2.5 font-medium">Ticker</th>
               <th className="px-3 py-2.5 font-medium text-right">Shares</th>
               <th className="px-3 py-2.5 font-medium text-right">Last</th>
@@ -322,7 +322,7 @@ function HoldingsTable({
                   <td className="px-4 py-3 font-mono text-gold">
                     {p.ticker}
                     {p.currency !== "USD" && (
-                      <span className="ml-1.5 text-[0.6rem] text-white/30">{p.currency}</span>
+                      <span className="ml-1.5 text-[0.6rem] text-white/55">{p.currency}</span>
                     )}
                   </td>
                   <td className="px-3 py-3 text-right font-mono text-white/80">{formatShares(p.shares)}</td>
@@ -362,7 +362,7 @@ function AllocationCard({ valuation }: { valuation: ReturnType<typeof valuePortf
     <div className="panel p-5">
       <h3 className="font-display text-base text-white mb-3">Allocation</h3>
       {data.length === 0 ? (
-        <p className="text-sm text-white/40 py-10 text-center">No holdings yet.</p>
+        <p className="text-sm text-white/55 py-10 text-center">No holdings yet.</p>
       ) : (
         <>
           <div className="h-52">
@@ -428,7 +428,7 @@ function EquityCurve({ navHistory }: { navHistory: Array<{ navUsd: number; taken
     <div className="panel p-5">
       <h3 className="font-display text-base text-white mb-3">Portfolio value over time</h3>
       {data.length < 2 ? (
-        <p className="text-sm text-white/40 py-10 text-center">
+        <p className="text-sm text-white/55 py-10 text-center">
           The equity curve builds as you trade and revisit. Come back after a few sessions to see it grow.
         </p>
       ) : (
@@ -486,7 +486,7 @@ function RecentTrades({
               <span className="font-mono text-gold">{t.ticker}</span>
               <span className="text-white/50">{formatShares(t.shares)} @ {formatUsd(t.priceUsd)}</span>
             </span>
-            <span className="font-mono text-white/35 text-xs">
+            <span className="font-mono text-white/55 text-xs">
               {new Date(t.executedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
             </span>
           </li>

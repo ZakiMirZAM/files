@@ -54,7 +54,7 @@ export function FundBrowser({ onPick }: FundBrowserProps) {
   return (
     <div>
       <div className="relative mb-3">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/55" />
         <input
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
@@ -74,15 +74,15 @@ export function FundBrowser({ onPick }: FundBrowserProps) {
               >
                 <span className="flex items-center gap-2">
                   <span className="font-display text-sm text-white">{g.label}</span>
-                  <span className="font-mono text-[0.65rem] text-white/35">{g.funds.length}</span>
+                  <span className="font-mono text-[0.65rem] text-white/55">{g.funds.length}</span>
                 </span>
                 {!filtering && (
-                  <ChevronDown className={cn("w-4 h-4 text-white/40 transition-transform", isOpen && "rotate-180")} />
+                  <ChevronDown className={cn("w-4 h-4 text-white/55 transition-transform", isOpen && "rotate-180")} />
                 )}
               </button>
               {isOpen && (
                 <>
-                  <p className="px-3.5 pb-2 text-[0.72rem] text-white/40 leading-snug">{g.blurb}</p>
+                  <p className="px-3.5 pb-2 text-[0.72rem] text-white/55 leading-snug">{g.blurb}</p>
                   <ul className="pb-2">
                     {g.funds.map((f: Fund) => (
                       <li key={f.ticker}>
@@ -103,7 +103,7 @@ export function FundBrowser({ onPick }: FundBrowserProps) {
           );
         })}
         {groups.length === 0 && (
-          <p className="text-sm text-white/40 py-6 text-center">No funds match "{filter}".</p>
+          <p className="text-sm text-white/55 py-6 text-center">No funds match "{filter}".</p>
         )}
       </div>
     </div>

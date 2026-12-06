@@ -82,7 +82,7 @@ function EconomicLinks({ sectorOrder }: { sectorOrder?: { sector: string; total:
         ))}
       </ul>
       {!hasOrder && (
-        <p className="text-white/40 text-xs">{NO_ROTATION_NOTE}</p>
+        <p className="text-white/55 text-xs">{NO_ROTATION_NOTE}</p>
       )}
     </div>
   );
@@ -100,7 +100,7 @@ function SectorLinks({
     : industries ?? [];
 
   if (list.length === 0) {
-    return <p className="text-white/40 text-sm">{NEXT_STAGE_NOTE.noIndustries}</p>;
+    return <p className="text-white/55 text-sm">{NEXT_STAGE_NOTE.noIndustries}</p>;
   }
 
   return (
@@ -138,7 +138,7 @@ function IndustryLinks({
           ))}
         </ul>
       ) : (
-        <p className="text-white/40 text-sm">{NEXT_STAGE_NOTE.noCompanies}</p>
+        <p className="text-white/55 text-sm">{NEXT_STAGE_NOTE.noCompanies}</p>
       )}
       {industryName && (
         <p className="text-sm">
@@ -160,7 +160,7 @@ function ComparativeLinks({
   companies?: CompanyLinkItem[];
 }) {
   if (!companies || companies.length === 0) {
-    return <p className="text-white/40 text-sm">{NEXT_STAGE_NOTE.noCompanies}</p>;
+    return <p className="text-white/55 text-sm">{NEXT_STAGE_NOTE.noCompanies}</p>;
   }
 
   return (

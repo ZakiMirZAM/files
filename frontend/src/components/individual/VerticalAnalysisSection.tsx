@@ -24,7 +24,7 @@ function CommonSizeTable({ caption, base, table, years, defScope }: { caption: s
     <div className="rounded-md border border-gold/15 bg-ink-800 overflow-hidden">
       <div className="px-4 py-2.5 border-b border-gold/10 flex items-baseline justify-between gap-3">
         <span className="text-[0.8rem] font-semibold text-white/85">{caption}</span>
-        <span className="text-[0.65rem] font-mono text-white/35">base · {base}</span>
+        <span className="text-[0.65rem] font-mono text-white/55">base · {base}</span>
       </div>
       <div className="overflow-x-auto">
         <table className="border-collapse text-sm w-full" style={{ minWidth: 520 }}>
@@ -86,14 +86,14 @@ export function VerticalAnalysisSection({ vertical, years, defaultOpen = false }
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center gap-4 px-5 md:px-6 py-4 text-left group"
       >
-        <Layers className="w-5 h-5 text-gold/50 shrink-0" />
+        <Layers className="w-5 h-5 text-gold/70 shrink-0" />
         <div className="flex-1 min-w-0">
           <h3 className="font-display text-lg md:text-xl font-semibold text-white leading-tight">Vertical (Common-Size) Analysis</h3>
-          <p className="text-[0.7rem] uppercase tracking-wider font-mono mt-0.5 text-white/40">
+          <p className="text-[0.7rem] uppercase tracking-wider font-mono mt-0.5 text-white/55">
             income &amp; cash flow as % of revenue · balance as % of total assets
           </p>
         </div>
-        <ChevronDown className={cn("w-5 h-5 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold", open && "rotate-180")} />
+        <ChevronDown className={cn("w-5 h-5 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold", open && "rotate-180")} />
       </button>
 
       {open && (

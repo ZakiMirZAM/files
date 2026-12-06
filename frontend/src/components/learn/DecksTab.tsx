@@ -118,7 +118,7 @@ export function DecksTab({ onStudy }: DecksTabProps) {
           <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
             <Sparkles className="w-4 h-4 text-gold" /> Make a deck with AI
           </span>
-          <ChevronDown className={cn("w-4 h-4 text-white/45 transition-transform", aiOpen && "rotate-180")} />
+          <ChevronDown className={cn("w-4 h-4 text-white/55 transition-transform", aiOpen && "rotate-180")} />
         </button>
         {aiOpen && (
           <div className="px-4 pb-4">
@@ -141,7 +141,7 @@ export function DecksTab({ onStudy }: DecksTabProps) {
         {decks !== undefined && decks.length === 0 && (
           <div className="panel-soft py-10 text-center">
             <Layers className="w-8 h-8 mx-auto text-white/15 mb-3" strokeWidth={1.5} />
-            <p className="text-sm text-white/45">No decks yet. Create one, import a file, or make one with AI.</p>
+            <p className="text-sm text-white/55">No decks yet. Create one, import a file, or make one with AI.</p>
           </div>
         )}
 
@@ -221,7 +221,7 @@ function DeckRow({ deck, onOpen, onStudy }: { deck: Doc<"learnDecks">; onOpen: (
         ) : (
           <button type="button" onClick={onOpen} className="text-left w-full min-h-[44px]">
             <span className="block text-white font-medium break-words hover:text-gold transition-colors">{deck.name}</span>
-            <span className="block text-xs text-white/45 mt-0.5">
+            <span className="block text-xs text-white/55 mt-0.5">
               {stats ? `${countText(stats.cards, stats.cardsCapped)} ${stats.cards === 1 && !stats.cardsCapped ? "card" : "cards"} · ` : ""}
               {stats && stats.due > 0 ? (
                 <span className="text-gold">{countText(stats.due, stats.dueCapped)} due</span>

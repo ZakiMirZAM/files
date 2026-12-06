@@ -186,7 +186,7 @@ export function StrategicGroupMap({ data, industry, highlightTicker, onAxisChang
           reducedMotion={reducedMotion}
         />
 
-        <p className="text-[0.72rem] text-white/40 mt-2">
+        <p className="text-[0.72rem] text-white/55 mt-2">
           {GROUP_MAP_COPY.bubbleNote} {plottedSentence(data.plotted ?? data.firms.length, data.available)}{" "}
           {GROUP_MAP_COPY.preTaxNote}
         </p>

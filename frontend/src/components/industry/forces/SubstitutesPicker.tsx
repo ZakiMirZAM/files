@@ -102,7 +102,7 @@ export function SubstitutesPicker({
 
       {/* Comparison tiles */}
       {loading && (
-        <p className="text-xs text-white/40 italic">{SECTION_STATUS.substitutesLoading}</p>
+        <p className="text-xs text-white/55 italic">{SECTION_STATUS.substitutesLoading}</p>
       )}
 
       {pick && subStructure && !loading && (
@@ -145,7 +145,7 @@ export function SubstitutesPicker({
             </div>
           )}
           {!hasGrossMarginHistory && (
-            <p className="text-[0.65rem] text-white/30 italic">
+            <p className="text-[0.65rem] text-white/55 italic">
               Fewer than five years of gross margin spread data available for {industry}.
             </p>
           )}

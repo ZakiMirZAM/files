@@ -55,7 +55,7 @@ export function NoteList({ onOpenNote }: NoteListProps) {
       {notes !== undefined && notes.length === 0 && (
         <div className="px-1 py-10 text-center">
           <NotebookPen className="w-8 h-8 mx-auto text-white/15 mb-3" strokeWidth={1.5} />
-          <p className="text-sm text-white/45 mb-4">No notes yet</p>
+          <p className="text-sm text-white/55 mb-4">No notes yet</p>
           <button
             type="button"
             onClick={() => void handleCreate()}
@@ -164,7 +164,7 @@ function NoteRow({ note, onOpen }: NoteRowProps) {
         <span className="block text-sm text-white/80 font-medium truncate pr-14 group-hover:text-white">
           {note.title}
         </span>
-        <span className="block font-mono text-[0.65rem] text-white/35 mt-0.5">
+        <span className="block font-mono text-[0.65rem] text-white/55 mt-0.5">
           {relativeTime(note.updatedAt)}
         </span>
       </button>
@@ -177,7 +177,7 @@ function NoteRow({ note, onOpen }: NoteRowProps) {
           }}
           title="Rename note"
           aria-label="Rename note"
-          className="p-1.5 rounded-sm text-white/40 hover:text-gold transition-colors"
+          className="p-1.5 rounded-sm text-white/55 hover:text-gold transition-colors"
         >
           <Pencil className="w-3.5 h-3.5" />
         </button>
@@ -188,7 +188,7 @@ function NoteRow({ note, onOpen }: NoteRowProps) {
           aria-label={armedDelete ? "Confirm delete" : "Delete note"}
           className={cn(
             "p-1.5 rounded-sm transition-colors",
-            armedDelete ? "text-loss bg-loss/10" : "text-white/40 hover:text-loss",
+            armedDelete ? "text-loss bg-loss/10" : "text-white/55 hover:text-loss",
           )}
         >
           {armedDelete ? <span className="text-[0.65rem] font-mono px-0.5">Sure?</span> : <Trash2 className="w-3.5 h-3.5" />}

@@ -18,7 +18,7 @@ const SEVERITY_ORDER: Record<ShenaniganSeverity, number> = { high: 0, medium: 1,
 const SEVERITY_STYLE: Record<ShenaniganSeverity, string> = {
   high: "text-loss-strong border-loss/40 bg-loss-ghost",
   medium: "text-gold border-gold/40 bg-gold/10",
-  na: "text-white/45 border-white/10 bg-white/[0.03]",
+  na: "text-white/55 border-white/10 bg-white/[0.03]",
   ok: "text-gain border-gain/25 bg-gain-ghost",
 };
 
@@ -118,7 +118,7 @@ export function ShenanigansSection({ shenanigans }: ShenanigansSectionProps) {
               <ul className="space-y-1.5">
                 {g.items.map((q, i) => (
                   <li key={i} className="text-[0.82rem] text-white/70 leading-snug flex gap-2">
-                    <span className="text-gold/50 flex-shrink-0">?</span>
+                    <span className="text-gold/70 flex-shrink-0">?</span>
                     <span>{q}</span>
                   </li>
                 ))}
@@ -136,7 +136,7 @@ const SCORE_STYLE: Record<ShenaniganSeverity, { card: string; pill: string; bar:
   high: { card: "border-loss/40 bg-loss-ghost", pill: "text-loss-strong border-loss/40", bar: "bg-loss/60" },
   medium: { card: "border-gold/40 bg-gold/10", pill: "text-gold border-gold/40", bar: "bg-gold/60" },
   ok: { card: "border-gain/30 bg-gain-ghost", pill: "text-gain border-gain/30", bar: "bg-gain/60" },
-  na: { card: "border-white/10 bg-white/[0.03]", pill: "text-white/45 border-white/15", bar: "bg-white/25" },
+  na: { card: "border-white/10 bg-white/[0.03]", pill: "text-white/55 border-white/15", bar: "bg-white/25" },
 };
 
 function ScoreCard({ score }: { score: ForensicScore }) {
@@ -176,7 +176,7 @@ function ScoreCard({ score }: { score: ForensicScore }) {
       </p>
 
       {score.applicable && score.threshold_note && (
-        <p className="text-[0.68rem] font-mono text-white/35 mt-1.5">{score.threshold_note}</p>
+        <p className="text-[0.68rem] font-mono text-white/55 mt-1.5">{score.threshold_note}</p>
       )}
 
       {score.applicable && score.low_confidence && score.confidence && (
@@ -201,13 +201,13 @@ function ScoreCard({ score }: { score: ForensicScore }) {
               {components.map((c) => (
                 <li key={c.key} className="text-[0.72rem]">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className={cn("text-white/70", c.imputed && "text-white/35 italic")}>
+                    <span className={cn("text-white/70", c.imputed && "text-white/55 italic")}>
                       {c.label}
                       {c.imputed && " (imputed)"}
                     </span>
                     <span className="font-mono text-white/50 tabular-nums flex-shrink-0">
                       {c.value === null ? "n/a" : c.value.toFixed(3)}
-                      <span className="text-white/30"> · {c.contribution >= 0 ? "+" : ""}{c.contribution.toFixed(3)}</span>
+                      <span className="text-white/55"> · {c.contribution >= 0 ? "+" : ""}{c.contribution.toFixed(3)}</span>
                     </span>
                   </div>
                   <div className="h-1 mt-1 rounded-full bg-white/[0.06] overflow-hidden">
@@ -216,7 +216,7 @@ function ScoreCard({ score }: { score: ForensicScore }) {
                       style={{ width: `${(Math.abs(c.contribution ?? 0) / maxContribution) * 100}%` }}
                     />
                   </div>
-                  {c.note && <p className="text-[0.66rem] text-white/35 mt-0.5 leading-tight">{c.note}</p>}
+                  {c.note && <p className="text-[0.66rem] text-white/55 mt-0.5 leading-tight">{c.note}</p>}
                 </li>
               ))}
             </ul>
@@ -237,7 +237,7 @@ function FlagCard({ flag }: { flag: ShenaniganFlag }) {
         </span>
       </div>
       <p className="text-[0.8rem] text-white/65 leading-snug">{flag.detail}</p>
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/35 font-mono mt-1.5">{flag.category}</p>
+      <p className="text-[0.65rem] uppercase tracking-wider text-white/55 font-mono mt-1.5">{flag.category}</p>
     </div>
   );
 }

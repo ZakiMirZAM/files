@@ -89,7 +89,7 @@ export function SourcePanel() {
         {error ? (
           <p className="text-sm leading-relaxed text-loss">{error}</p>
         ) : !detail ? (
-          <div className="flex items-center gap-2.5 py-6 font-mono text-sm text-white/45">
+          <div className="flex items-center gap-2.5 py-6 font-mono text-sm text-white/55">
             <RefreshCw className="h-3.5 w-3.5 animate-spin" /> Finding the page…
           </div>
         ) : (

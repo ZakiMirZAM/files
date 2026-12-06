@@ -137,7 +137,7 @@ export function AppShell() {
                   <item.icon className="w-4 h-4" strokeWidth={1.75} />
                 </span>
                 <span className="flex-1 truncate">{item.label}</span>
-                <span className="font-mono text-[0.65rem] text-white/30 group-hover:text-white/50">
+                <span className="font-mono text-[0.65rem] text-white/55 group-hover:text-white/50">
                   0{i + 1}
                 </span>
               </NavLink>
@@ -145,7 +145,7 @@ export function AppShell() {
           </nav>
 
           <div className="p-4 border-t border-gold/10 space-y-3 shrink-0">
-            <div className="panel-soft p-3 text-[0.7rem] text-white/40 leading-relaxed">
+            <div className="panel-soft p-3 text-[0.7rem] text-white/55 leading-relaxed">
               Educational tool. Not financial advice. Always verify primary sources.
             </div>
             <SignOutButton />
@@ -221,7 +221,7 @@ export function AppShell() {
           <Outlet />
         </main>
 
-        <footer className="border-t border-gold/10 px-4 lg:px-8 py-5 text-[0.7rem] text-white/30">
+        <footer className="border-t border-gold/10 px-4 lg:px-8 py-5 text-[0.7rem] text-white/55">
           <span>© 2026 IntrinsicFinEd</span>
         </footer>
       </div>

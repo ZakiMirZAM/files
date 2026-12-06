@@ -41,7 +41,7 @@ export function LegalLayout({
         <h1 className="font-display text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.05] mb-4 text-balance">
           {title}
         </h1>
-        <p className="text-sm text-white/40 mb-8">Last updated {updated}</p>
+        <p className="text-sm text-white/55 mb-8">Last updated {updated}</p>
 
         <p className="text-lg text-white/70 leading-relaxed border-l-2 border-gold/40 pl-5 mb-12">{lede}</p>
 
@@ -67,21 +67,21 @@ export function LegalLayout({
         `}</style>
 
         <div className="mt-16 pt-8 border-t border-gold/10 flex items-center justify-between gap-4 flex-wrap">
-          <p className="text-sm text-white/45">Questions about this page?</p>
+          <p className="text-sm text-white/55">Questions about this page?</p>
           <a href="mailto:contact@intrinsicfined.org" className="btn-outline">Email us</a>
         </div>
       </main>
 
       <footer className="border-t border-white/[0.06] px-6 py-10">
         <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/55">
             © 2026 IntrinsicFinEd. Free and open. Not financial advice.
           </p>
           <div className="flex gap-5 text-xs">
-            <Link to="/" className="text-white/40 hover:text-white/70 transition-colors">Home</Link>
-            <Link to="/guide" className="text-white/40 hover:text-white/70 transition-colors">Guide</Link>
-            <Link to="/terms" className="text-white/40 hover:text-white/70 transition-colors">Terms</Link>
-            <Link to="/privacy" className="text-white/40 hover:text-white/70 transition-colors">Privacy</Link>
+            <Link to="/" className="text-white/55 hover:text-white/70 transition-colors">Home</Link>
+            <Link to="/guide" className="text-white/55 hover:text-white/70 transition-colors">Guide</Link>
+            <Link to="/terms" className="text-white/55 hover:text-white/70 transition-colors">Terms</Link>
+            <Link to="/privacy" className="text-white/55 hover:text-white/70 transition-colors">Privacy</Link>
           </div>
         </div>
       </footer>

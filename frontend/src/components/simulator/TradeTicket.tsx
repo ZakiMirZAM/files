@@ -205,7 +205,7 @@ export function TradeTicket({
             <p className="eyebrow mb-1">Paper trade</p>
             <h2 className="font-display text-2xl font-semibold text-white">Trade ticket</h2>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-white/40 hover:text-white">
+          <button onClick={onClose} aria-label="Close" className="text-white/55 hover:text-white">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -253,7 +253,7 @@ export function TradeTicket({
 
             {pickerMode === "search" ? (
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/55" />
                 <input
                   autoFocus
                   value={query}
@@ -276,7 +276,7 @@ export function TradeTicket({
                     ))}
                   </ul>
                 )}
-                <p className="text-[0.72rem] text-white/35 mt-2">
+                <p className="text-[0.72rem] text-white/55 mt-2">
                   International local-exchange tickers use a suffix, e.g. 2330.TW (Taiwan), 7203.T (Tokyo),
                   005930.KS (Korea).
                 </p>
@@ -292,9 +292,9 @@ export function TradeTicket({
                 <div className="flex items-center gap-2.5">
                   <span className="font-display text-xl text-white">{selected}</span>
                   {fund && <LeverageBadge leverage={fund.leverage} />}
-                  {quote.kind === "loading" && <Loader2 className="w-4 h-4 animate-spin text-white/40" />}
+                  {quote.kind === "loading" && <Loader2 className="w-4 h-4 animate-spin text-white/55" />}
                 </div>
-                {fund && <p className="text-xs text-white/45 mt-0.5 truncate">{fund.name}</p>}
+                {fund && <p className="text-xs text-white/55 mt-0.5 truncate">{fund.name}</p>}
               </div>
               <button onClick={clearSelection} className="btn-ghost text-xs shrink-0">
                 Change
@@ -340,7 +340,7 @@ export function TradeTicket({
         {/* Shares + submit */}
         {selected && quote.kind === "ok" && (
           <>
-            <label className="block mb-1.5 text-[0.7rem] uppercase tracking-[0.16em] text-white/40">
+            <label className="block mb-1.5 text-[0.7rem] uppercase tracking-[0.16em] text-white/55">
               Shares
             </label>
             <div className="flex gap-2 mb-2">
@@ -359,7 +359,7 @@ export function TradeTicket({
             </div>
 
             <div className="flex items-center justify-between text-sm mb-4">
-              <span className="text-white/45">Estimated {side === "buy" ? "cost" : "proceeds"}</span>
+              <span className="text-white/55">Estimated {side === "buy" ? "cost" : "proceeds"}</span>
               <span className="font-mono text-white/90">{orderUsd != null ? formatUsd(orderUsd) : "n/a"}</span>
             </div>
 
@@ -388,7 +388,7 @@ export function TradeTicket({
                 `${side === "buy" ? "Buy" : "Sell"} ${selected}`
               )}
             </button>
-            <p className="text-[0.7rem] text-white/30 mt-3 text-center">
+            <p className="text-[0.7rem] text-white/55 mt-3 text-center">
               Fills use the latest cached price (up to 15 min old). Practice money only.
             </p>
           </>
@@ -401,7 +401,7 @@ export function TradeTicket({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="panel-soft px-3 py-2">
-      <p className="text-[0.65rem] uppercase tracking-[0.14em] text-white/35">{label}</p>
+      <p className="text-[0.65rem] uppercase tracking-[0.14em] text-white/55">{label}</p>
       <p className="font-mono text-white/90 mt-0.5">{value}</p>
     </div>
   );

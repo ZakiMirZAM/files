@@ -77,7 +77,7 @@ export function SynthesisReview({ sector, industry, ticker }: SynthesisReviewPro
   return (
     <div className="panel-soft p-4 mb-6 space-y-4">
       <p className="eyebrow">{SYNTHESIS_REVIEW.eyebrow}</p>
-      <p className="text-xs text-white/45 leading-relaxed max-w-3xl">
+      <p className="text-xs text-white/55 leading-relaxed max-w-3xl">
         {SYNTHESIS_REVIEW.intro}
       </p>
       {stages.map((s) => (
@@ -103,13 +103,13 @@ function SynthesisRow({ stage }: { stage: StageSynthesis }) {
     <div className="border-t border-gold/10 pt-3">
       <p className="text-sm font-mono text-gold/80 mb-1">{stage.label}</p>
       {loading ? (
-        <p className="text-sm text-white/35">{SYNTHESIS_REVIEW.loading}</p>
+        <p className="text-sm text-white/55">{SYNTHESIS_REVIEW.loading}</p>
       ) : saved?.answer ? (
         <p className="text-sm text-white/70 leading-relaxed whitespace-pre-wrap">
           {saved.answer}
         </p>
       ) : (
-        <p className="text-sm text-white/35 italic">{stage.unanswered}</p>
+        <p className="text-sm text-white/55 italic">{stage.unanswered}</p>
       )}
     </div>
   );

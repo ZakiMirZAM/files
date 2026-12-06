@@ -137,7 +137,7 @@ export function PositionSection({ genericStrategy: gs, ticker, companyName, indu
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/55">
               No force ratings saved yet. They come from the Five Forces cards on the Industry page for {industry}.
             </p>
           )}
@@ -195,12 +195,12 @@ function Figure({
       </dt>
       <dd className="font-mono tabular-nums text-right whitespace-nowrap text-white/85">
         {text}
-        {rank && <span className="text-white/45 text-xs ml-2">{rank}</span>}
+        {rank && <span className="text-white/55 text-xs ml-2">{rank}</span>}
       </dd>
     </dl>
   );
 }
 
 function Source({ children }: { children: React.ReactNode }) {
-  return <p className="text-[0.72rem] font-mono text-white/40 pt-2">{children}</p>;
+  return <p className="text-[0.72rem] font-mono text-white/55 pt-2">{children}</p>;
 }

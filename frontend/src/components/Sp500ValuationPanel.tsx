@@ -53,7 +53,7 @@ export function Sp500ValuationPanel({ valuation }: Sp500ValuationPanelProps) {
           )}
           <ChevronDown
             className={cn(
-              "w-5 h-5 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+              "w-5 h-5 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
               open && "rotate-180",
             )}
           />
@@ -63,7 +63,7 @@ export function Sp500ValuationPanel({ valuation }: Sp500ValuationPanelProps) {
           onClick={() => openDefinition(ECON_PANEL_OFFSET + 65)}
           aria-label="Read the S&P 500 Fair Value and Implied Return definition"
           title="Definition"
-          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/45 hover:text-gold"
+          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
         >
           <BookOpen className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Define</span>
@@ -100,7 +100,7 @@ export function Sp500ValuationPanel({ valuation }: Sp500ValuationPanelProps) {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="text-left text-[0.65rem] uppercase tracking-wider text-white/40 border-b border-gold/15">
+                    <tr className="text-left text-[0.65rem] uppercase tracking-wider text-white/55 border-b border-gold/15">
                       <th className="py-2 pr-4 font-medium">Year</th>
                       <th className="py-2 pr-4 font-medium text-right">Projected EPS</th>
                       <th className="py-2 pr-4 font-medium text-right">Cash to shareholders</th>
@@ -132,7 +132,7 @@ export function Sp500ValuationPanel({ valuation }: Sp500ValuationPanelProps) {
             </div>
           )}
 
-          <p className="text-[0.72rem] text-white/40 leading-relaxed">
+          <p className="text-[0.72rem] text-white/55 leading-relaxed">
             {ou == null ? (
               "Fair value unavailable, the baseline required return falls below terminal growth for the current inputs."
             ) : ou >= 0 ? (
@@ -168,7 +168,7 @@ function Stat({
 }) {
   return (
     <div className="panel-soft px-3 py-2.5">
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/40 leading-tight">{label}</p>
+      <p className="text-[0.65rem] uppercase tracking-wider text-white/55 leading-tight">{label}</p>
       <p className={cn("font-mono text-[0.95rem] mt-1", accent ? "text-gold" : "text-white/85", className)}>
         {value}
       </p>

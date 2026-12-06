@@ -234,7 +234,7 @@ export function SectorRotation() {
         >
           <ChevronDown
             className={cn(
-              "w-4 h-4 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+              "w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
               howTo && "rotate-180 text-gold",
             )}
           />
@@ -244,7 +244,7 @@ export function SectorRotation() {
               How to use this matrix, and why it works
             </h2>
           </div>
-          <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/35 shrink-0">
+          <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/55 shrink-0">
             {howTo ? "Hide" : "Read"}
           </span>
         </button>
@@ -286,16 +286,16 @@ export function SectorRotation() {
             <div>
               <p className="label mb-2">
                 Each topic's share of the total score
-                <span className="text-white/35 font-normal"> (updates with your weights)</span>
+                <span className="text-white/55 font-normal"> (updates with your weights)</span>
               </p>
               <div className="overflow-hidden rounded-sm border border-gold/15">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-ink-900/60 text-left">
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/40">Topic</th>
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/40 text-center">Metrics</th>
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/40 text-center">Weight</th>
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/40 text-right">% of score</th>
+                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55">Topic</th>
+                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55 text-center">Metrics</th>
+                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55 text-center">Weight</th>
+                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55 text-right">% of score</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -382,12 +382,12 @@ export function SectorRotation() {
                     : "border-loss/30 bg-loss-ghost/40 text-white/80 hover:border-loss/50",
               )}
             >
-              <span className="font-mono text-white/35">{i + 1}</span>
+              <span className="font-mono text-white/55">{i + 1}</span>
               <span>{r.sector}</span>
               <span
                 className={cn(
                   "font-mono tabular-nums",
-                  r.total > 0 ? "text-gain-strong" : r.total < 0 ? "text-loss-strong" : "text-white/40",
+                  r.total > 0 ? "text-gain-strong" : r.total < 0 ? "text-loss-strong" : "text-white/55",
                 )}
               >
                 {normalized ? `${r.total >= 0 ? "+" : ""}${r.total}%` : fmt(r.total)}
@@ -545,7 +545,7 @@ export function SectorRotation() {
                     <span
                       className={cn(
                         "block font-mono text-[0.8rem] tabular-nums",
-                        total > 0 ? "text-gain-strong" : total < 0 ? "text-loss-strong" : "text-white/35",
+                        total > 0 ? "text-gain-strong" : total < 0 ? "text-loss-strong" : "text-white/55",
                       )}
                     >
                       {fmt(total)}
@@ -570,7 +570,7 @@ export function SectorRotation() {
                 const rank = rankBySector.get(c.sector);
                 return (
                   <td key={c.sector} className="px-1.5 py-1.5 text-center">
-                    <span className={cn("font-mono text-[0.72rem]", anySet && rank && rank <= 3 ? "text-gold" : "text-white/35")}>
+                    <span className={cn("font-mono text-[0.72rem]", anySet && rank && rank <= 3 ? "text-gold" : "text-white/55")}>
                       {anySet ? rank : "n/a"}
                     </span>
                   </td>
@@ -595,7 +595,7 @@ const WEIGHT_TINT: Record<number, string> = {
   5: "text-gold",
   4: "text-gold/80",
   3: "text-white/65",
-  2: "text-white/40",
+  2: "text-white/55",
   1: "text-white/25",
 };
 
@@ -623,7 +623,7 @@ function ReadingToggle({
       }
       className={cn(
         "w-6 h-6 inline-flex items-center justify-center text-[0.7rem] font-mono border transition-colors",
-        value === v ? activeClass : "border-white/10 text-white/35 hover:border-white/25 hover:text-white/60",
+        value === v ? activeClass : "border-white/10 text-white/55 hover:border-white/25 hover:text-white/60",
       )}
     >
       {label}

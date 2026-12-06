@@ -64,12 +64,12 @@ export function BankProfitabilitySection({ bankProfitability: bp }: BankProfitab
                     style={{ height: `${Math.max(2, (r.nim / maxNim) * 100)}%` }}
                     title={`${r.year}: NIM ${(r.nim * 100).toFixed(3)}% · yield ${(r.assetYield * 100).toFixed(3)}% · cost ${(r.fundingCost * 100).toFixed(3)}%`}
                   />
-                  <span className="text-[0.65rem] font-mono text-white/40 mt-1">{`'${String(r.year).slice(2)}`}</span>
+                  <span className="text-[0.65rem] font-mono text-white/55 mt-1">{`'${String(r.year).slice(2)}`}</span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-sm text-white/45">No NIM history available.</p>
+            <p className="text-sm text-white/55">No NIM history available.</p>
           )}
         </div>
       </div>

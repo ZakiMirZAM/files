@@ -75,10 +75,10 @@ export function InvestorQuestions() {
                 <span className="font-display text-lg text-white">{label}</span>
               </div>
               <div className="flex items-center gap-3 shrink-0">
-                <span className="font-mono text-xs text-white/40">
+                <span className="font-mono text-xs text-white/55">
                   {doneCount}/{allIds.length}
                 </span>
-                <ChevronDown className={cn("w-4 h-4 text-white/40 transition-transform", isOpen && "rotate-180")} />
+                <ChevronDown className={cn("w-4 h-4 text-white/55 transition-transform", isOpen && "rotate-180")} />
               </div>
             </button>
 
@@ -105,7 +105,7 @@ export function InvestorQuestions() {
                               <span
                                 className={cn(
                                   "text-sm leading-7 text-white/80",
-                                  isChecked && "text-white/40 line-through decoration-gold/40",
+                                  isChecked && "text-white/55 line-through decoration-gold/40",
                                 )}
                               >
                                 {/* The story deck names {company}; this checklist is about no

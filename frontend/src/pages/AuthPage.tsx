@@ -59,7 +59,7 @@ export function AuthPage() {
               </blockquote>
               <p className="text-white/55 mt-5 text-sm font-medium">,  {quote.author}</p>
               {quote.source && (
-                <p className="text-white/30 mt-1 text-xs italic">{quote.source}</p>
+                <p className="text-white/55 mt-1 text-xs italic">{quote.source}</p>
               )}
             </div>
 
@@ -84,7 +84,7 @@ export function AuthPage() {
               ].map((s) => (
                 <div key={s.label} className="border-l border-gold/20 pl-3">
                   <p className="font-display text-xl font-semibold text-gold">{s.value}</p>
-                  <p className="text-[0.65rem] uppercase tracking-[0.16em] text-white/35 mt-1">
+                  <p className="text-[0.65rem] uppercase tracking-[0.16em] text-white/55 mt-1">
                     {s.label}
                   </p>
                 </div>
@@ -92,7 +92,7 @@ export function AuthPage() {
             </div>
           </div>
 
-          <p className="text-[0.7rem] text-white/30 max-w-md">
+          <p className="text-[0.7rem] text-white/55 max-w-md">
             Educational tool, not financial advice. Always verify primary filings before making
             decisions with real money.
           </p>

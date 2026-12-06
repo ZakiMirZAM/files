@@ -106,7 +106,7 @@ function StudySetup({ onStart }: { onStart: (queue: Card[], source: Source) => v
     return (
       <div className="panel-soft py-10 text-center">
         <GraduationCap className="w-8 h-8 mx-auto text-white/15 mb-3" strokeWidth={1.5} />
-        <p className="text-sm text-white/45">Make or import a deck in the Decks tab first.</p>
+        <p className="text-sm text-white/55">Make or import a deck in the Decks tab first.</p>
       </div>
     );
   }
@@ -335,7 +335,7 @@ function StudySession({
           You rated {session.reviewed.toLocaleString()} {session.reviewed === 1 ? "card" : "cards"}: {c[1]} Again ·{" "}
           {c[2]} Hard · {c[3]} Good · {c[4]} Easy.
         </p>
-        {last && <p className="text-xs text-white/45">Last card: {last}</p>}
+        {last && <p className="text-xs text-white/55">Last card: {last}</p>}
         <button type="button" className="btn-gold min-h-[44px]" onClick={() => setSession(null)}>
           <RotateCcw className="w-4 h-4" /> Study more
         </button>
@@ -347,7 +347,7 @@ function StudySession({
 
   return (
     <div className="space-y-4 max-w-2xl">
-      <div className="flex items-center justify-between gap-3 text-xs text-white/45">
+      <div className="flex items-center justify-between gap-3 text-xs text-white/55">
         <span>
           {countText(session.queue.length, more)} left · {session.reviewed.toLocaleString()} done
         </span>
@@ -412,7 +412,7 @@ function StudySession({
         </div>
       )}
 
-      {last && <p className="text-xs text-white/45">Previous card: {last}</p>}
+      {last && <p className="text-xs text-white/55">Previous card: {last}</p>}
     </div>
   );
 }

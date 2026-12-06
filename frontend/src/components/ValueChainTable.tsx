@@ -89,9 +89,9 @@ export function ValueChainTable({ ticker, mapStamp }: Props) {
                     <tr key={`${side}-${r.ticker}`} className="border-t border-white/5">
                       <td className="px-3 py-2 text-white/80">
                         {r.name ?? r.ticker} <span className="font-mono text-white/50">({r.ticker})</span>
-                        {r.category && <span className="block text-[11px] text-white/45">{r.category}</span>}
+                        {r.category && <span className="block text-[11px] text-white/55">{r.category}</span>}
                         {r.years && now != null && r.years[0] !== now && (
-                          <span className="block text-[11px] text-white/45">
+                          <span className="block text-[11px] text-white/55">
                             FY {r.years[0]} · {r.years[1]}
                           </span>
                         )}

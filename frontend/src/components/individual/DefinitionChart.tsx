@@ -68,7 +68,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
   return (
     <div data-definition-chart>
       {title && (
-        <p className="text-[0.65rem] uppercase tracking-wider font-mono text-white/40 mb-1.5">{title}</p>
+        <p className="text-[0.65rem] uppercase tracking-wider font-mono text-white/55 mb-1.5">{title}</p>
       )}
       <div className="flex items-center justify-between gap-3 mb-2.5 flex-wrap">
         <div className="flex items-baseline gap-2">
@@ -99,7 +99,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
               aria-pressed={!showYoY}
               className={cn(
                 "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
-                !showYoY ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                !showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
               )}
             >
               Value
@@ -111,7 +111,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
               title="Percent change from a year ago"
               className={cn(
                 "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
-                showYoY ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
               )}
             >
               YoY %

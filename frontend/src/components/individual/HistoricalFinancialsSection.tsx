@@ -75,7 +75,7 @@ export function HistoricalFinancialsSection({ metrics, recessionBands = [] }: Hi
                 />
                 <ChevronDown
                   className={cn(
-                    "w-3.5 h-3.5 text-white/30 shrink-0 transition-transform group-hover:text-gold",
+                    "w-3.5 h-3.5 text-white/55 shrink-0 transition-transform group-hover:text-gold",
                     isOpen && "rotate-180 text-gold",
                   )}
                 />

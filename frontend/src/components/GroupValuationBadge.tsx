@@ -13,13 +13,13 @@ export function GroupValuationBadge({ valuation, groupLabel }: GroupValuationBad
   }
   const mosPct = valuation.marginOfSafety !== null ? valuation.marginOfSafety * 100 : null;
   const mosColor =
-    mosPct === null ? "text-white/40" :
+    mosPct === null ? "text-white/55" :
     mosPct >= 25 ? "text-gain-strong" :
     mosPct >= 0 ? "text-gain" :
     mosPct >= -25 ? "text-gold" :
     "text-loss";
   const scoreColor =
-    valuation.valueScore === null ? "text-white/40" :
+    valuation.valueScore === null ? "text-white/55" :
     valuation.valueScore >= 75 ? "text-gain-strong" :
     valuation.valueScore >= 50 ? "text-gold" :
     valuation.valueScore >= 25 ? "text-white/70" :
@@ -30,7 +30,7 @@ export function GroupValuationBadge({ valuation, groupLabel }: GroupValuationBad
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="eyebrow mb-1">Group Valuation · {groupLabel}</p>
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/55">
             From <span className="text-white/70 font-mono">industry_averages.py</span> · CAPE + DCF + composite Value Score
           </p>
         </div>
@@ -72,7 +72,7 @@ function Stat({
       "px-4 py-2.5 rounded-sm border",
       prominent ? "border-gold/40 bg-gold/5" : "border-gold/10 bg-white/[0.02]",
     )}>
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/40 mb-1">{label}</p>
+      <p className="text-[0.65rem] uppercase tracking-wider text-white/55 mb-1">{label}</p>
       <p className={cn("font-mono text-base", valueClass ?? "text-gold")}>{value}</p>
     </div>
   );

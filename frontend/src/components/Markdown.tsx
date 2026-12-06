@@ -301,7 +301,7 @@ function Block({ block }: { block: MdBlock }): ReactNode {
     }
     case "ul":
       return (
-        <ul className="list-disc pl-5 space-y-1.5 my-2.5 marker:text-gold/50">
+        <ul className="list-disc pl-5 space-y-1.5 my-2.5 marker:text-gold/70">
           {block.items.map((it, i) => (
             <li key={i} className="text-[1rem] leading-7 text-white/80">
               <Inline text={it} />
@@ -311,7 +311,7 @@ function Block({ block }: { block: MdBlock }): ReactNode {
       );
     case "ol":
       return (
-        <ol start={block.start} className="list-decimal pl-5 space-y-2 my-2.5 marker:text-gold/60 marker:font-mono">
+        <ol start={block.start} className="list-decimal pl-5 space-y-2 my-2.5 marker:text-gold/70 marker:font-mono">
           {block.items.map((it, i) => (
             <li key={i} className="text-[1rem] leading-7 text-white/80 pl-1">
               <Inline text={it} />

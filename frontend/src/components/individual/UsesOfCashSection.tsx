@@ -230,9 +230,9 @@ export function UsesOfCashSection({ analysis, ticker, companyName }: UsesOfCashS
           <h3 className="text-sm font-semibold text-white">
             <MetricTerm metric="Share of Operating Cash Flow" asSpan />
           </h3>
-          <span className="text-[0.7rem] text-white/30">each use as a percent of operating cash flow</span>
+          <span className="text-[0.7rem] text-white/55">each use as a percent of operating cash flow</span>
         </div>
-        <p className="text-xs text-white/40 mb-3 max-w-2xl">
+        <p className="text-xs text-white/55 mb-3 max-w-2xl">
           Read the drift across the years, not the level in any one of them. The shares do not
           sum to 100 percent: a company can spend more than it earned by drawing on cash or
           borrowing, and less by letting cash build up.
@@ -251,9 +251,9 @@ export function UsesOfCashSection({ analysis, ticker, companyName }: UsesOfCashS
       <div className="panel p-4 md:p-5 mt-4">
         <div className="flex items-baseline justify-between gap-3 flex-wrap mb-1">
           <h3 className="text-sm font-semibold text-white">Uses of cash in dollars</h3>
-          <span className="text-[0.7rem] text-white/30">reporting currency</span>
+          <span className="text-[0.7rem] text-white/55">reporting currency</span>
         </div>
-        <p className="text-xs text-white/40 mb-3 max-w-2xl">
+        <p className="text-xs text-white/55 mb-3 max-w-2xl">
           The same decisions in absolute terms. A rising figure here can simply mean the company
           got bigger, which is why the share chart above carries the diagnosis.
         </p>
@@ -273,7 +273,7 @@ export function UsesOfCashSection({ analysis, ticker, companyName }: UsesOfCashS
               {usd(data.totals?.[u.key] ?? null)}
             </span>
             {data.totalShareOfOcf ? (
-              <span className="font-mono text-white/30">
+              <span className="font-mono text-white/55">
                 ({pct(data.totalShareOfOcf[u.key])})
               </span>
             ) : null}

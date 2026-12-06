@@ -53,7 +53,7 @@ export function ChecklistBlock({ ticker }: ChecklistBlockProps) {
           </p>
           <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">Own the Best, Leave the Rest</h2>
         </div>
-        <p className="hidden md:block text-xs font-mono text-white/30">
+        <p className="hidden md:block text-xs font-mono text-white/55">
           {doneCount} / {CHECKLIST_ITEM_COUNT} done
         </p>
       </div>

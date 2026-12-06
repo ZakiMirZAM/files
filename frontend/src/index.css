@@ -59,9 +59,18 @@ body {
   summary:focus-visible,
   [role="button"]:focus-visible,
   [role="tab"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
   [tabindex]:not([tabindex="-1"]):focus-visible {
     outline: 2px solid rgba(201, 168, 76, 0.6);
     outline-offset: -2px;
+  }
+
+  /* Figures align in every table and every mono run: equal-width, lining digits. */
+  table,
+  .font-mono {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 }
 
@@ -76,10 +85,10 @@ body {
 
   /* Panels & cards */
   .panel {
-    @apply rounded-md bg-ink-700/60 border border-gold/20 shadow-panel backdrop-blur-sm;
+    @apply rounded-sm bg-ink-700/60 border border-gold/15;
   }
   .panel-soft {
-    @apply rounded-md bg-white/[0.02] border border-gold/10;
+    @apply rounded-sm bg-white/[0.02] border border-gold/10;
   }
 
   /* Skeleton loading shimmer, a gold band that sweeps across a faint base so a
@@ -107,30 +116,30 @@ body {
 
   /* Buttons */
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 bg-gold text-ink-800 font-semibold tracking-wide px-5 py-2.5 rounded-sm transition-all duration-200 hover:bg-gold-soft hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 bg-gold text-ink-800 font-semibold tracking-wide px-5 py-2.5 rounded-sm transition-colors duration-150 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 disabled:opacity-50 disabled:cursor-not-allowed;
     font-size: 0.875rem;
     letter-spacing: 0.04em;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 bg-transparent text-white/70 font-medium px-5 py-2.5 rounded-sm border border-white/15 transition-all duration-200 hover:border-gold/50 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40;
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-white/70 font-medium px-5 py-2.5 rounded-sm border border-white/15 transition-colors duration-150 hover:border-gold/50 hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60;
     font-size: 0.875rem;
     letter-spacing: 0.03em;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 text-white/55 hover:text-white px-3 py-2 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/40;
+    @apply inline-flex items-center justify-center gap-2 text-white/55 hover:text-white px-3 py-2 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60;
     font-size: 0.85rem;
   }
 
   /* Form fields */
   .field {
-    @apply w-full bg-white/[0.04] border border-gold/15 text-white placeholder-white/30 px-4 py-3 rounded-sm transition-all focus:outline-none focus:border-gold/60 focus:bg-white/[0.06] focus:ring-2 focus:ring-gold/15;
+    @apply w-full bg-white/[0.04] border border-gold/15 text-white placeholder-white/30 px-4 py-3 rounded-sm transition-all focus:outline-none focus:border-gold/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-gold/60;
     font-size: 0.95rem;
   }
   .field-mono {
     @apply font-mono tracking-wider;
   }
   .textarea {
-    @apply w-full bg-white/[0.03] border border-gold/10 text-white/90 placeholder-white/25 px-4 py-3 rounded-sm transition-all focus:outline-none focus:border-gold/50 focus:bg-white/[0.05] resize-y;
+    @apply w-full bg-white/[0.03] border border-gold/10 text-white/90 placeholder-white/25 px-4 py-3 rounded-sm transition-all focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/60 focus:bg-white/[0.05] resize-y;
     font-size: 0.92rem;
     line-height: 1.7;
     min-height: 5rem;
@@ -138,10 +147,10 @@ body {
 
   /* Labels */
   .eyebrow {
-    @apply text-[0.65rem] uppercase tracking-[0.16em] text-gold font-semibold;
+    @apply text-[0.6875rem] uppercase tracking-[0.12em] text-gold font-semibold;
   }
   .label {
-    @apply text-xs uppercase tracking-[0.12em] text-white/40 font-medium;
+    @apply text-xs uppercase tracking-[0.12em] text-white/55 font-medium;
   }
 
   /* Legacy auth styles (kept for compat) */
@@ -154,23 +163,18 @@ body {
 
   /* Section headings */
   .section-title {
-    @apply font-display text-3xl md:text-4xl font-semibold tracking-tight text-white;
+    @apply font-display text-2xl font-semibold tracking-tight text-white;
   }
 
   /* Dividers */
   .divider-gold {
-    background: linear-gradient(
-      to right,
-      transparent,
-      rgba(201, 168, 76, 0.35),
-      transparent
-    );
+    background: rgba(201, 168, 76, 0.2);
     height: 1px;
   }
 
   /* Number ticker style */
   .stat-num {
-    @apply font-display text-3xl md:text-4xl font-semibold text-gold tracking-tight;
+    @apply font-mono text-2xl font-medium text-gold tracking-tight;
     font-feature-settings: "tnum", "lnum";
   }
 
@@ -300,7 +304,7 @@ body {
 /* Recharts theme overrides */
 .recharts-cartesian-axis-tick text {
   fill: rgba(255, 255, 255, 0.55) !important;
-  font-size: 13px !important;
+  font-size: 11px !important;
   font-family: "JetBrains Mono", monospace !important;
   font-variant-numeric: tabular-nums;
 }

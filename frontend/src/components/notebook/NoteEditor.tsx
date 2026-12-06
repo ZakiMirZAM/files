@@ -125,7 +125,7 @@ export function NoteEditor({ noteId, onBack }: NoteEditorProps) {
   // undefined = loading; null = deleted/stale (the effect above fires onBack())
   if (note === undefined || note === null) {
     return (
-      <div className="flex-1 flex items-center justify-center text-white/30">
+      <div className="flex-1 flex items-center justify-center text-white/55">
         <CircleDashed className="w-5 h-5 animate-spin" />
       </div>
     );
@@ -173,7 +173,7 @@ export function NoteEditor({ noteId, onBack }: NoteEditorProps) {
       </div>
 
       <div className="px-4 py-2 border-t border-gold/10 shrink-0">
-        <span className="font-mono text-[0.65rem] text-white/30">
+        <span className="font-mono text-[0.65rem] text-white/55">
           Last saved {new Date(note.updatedAt).toLocaleString()}
         </span>
       </div>
@@ -184,7 +184,7 @@ export function NoteEditor({ noteId, onBack }: NoteEditorProps) {
 function SaveBadge({ status }: { status: SaveStatus }) {
   if (status === "idle") return null;
   return (
-    <span className="text-[0.65rem] font-mono inline-flex items-center gap-1 text-white/45 shrink-0">
+    <span className="text-[0.65rem] font-mono inline-flex items-center gap-1 text-white/55 shrink-0">
       {status === "saving" && (
         <>
           <CircleDashed className="w-3 h-3 animate-spin" />

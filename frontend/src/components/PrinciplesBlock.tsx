@@ -56,18 +56,18 @@ export function PrinciplesBlock({ topic }: PrinciplesBlockProps) {
       >
         <ChevronDown
           className={cn(
-            "w-4 h-4 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+            "w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
             open && "rotate-180 text-gold",
           )}
         />
-        <BookOpen className="w-4 h-4 text-gold/60 shrink-0" />
+        <BookOpen className="w-4 h-4 text-gold/70 shrink-0" />
         <div className="flex-1 min-w-0">
           <p className="eyebrow">Principles</p>
           <h2 className="font-display text-base md:text-lg font-semibold text-white leading-tight mt-0.5 truncate">
             {title}
           </h2>
         </div>
-        <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/35 shrink-0">
+        <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/55 shrink-0">
           {open ? "Hide" : "Read"}
         </span>
       </button>

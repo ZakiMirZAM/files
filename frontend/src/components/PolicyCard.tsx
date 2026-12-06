@@ -99,7 +99,7 @@ export function PolicyCard() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/45">Objectives</span>
+              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Objectives</span>
               <textarea
                 value={objectives}
                 onChange={(e) => setObjectives(e.target.value)}
@@ -109,7 +109,7 @@ export function PolicyCard() {
               />
             </label>
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/45">Constraints &amp; exclusions</span>
+              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Constraints &amp; exclusions</span>
               <textarea
                 value={constraints}
                 onChange={(e) => setConstraints(e.target.value)}
@@ -121,7 +121,7 @@ export function PolicyCard() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/45">Risk tolerance</span>
+              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Risk tolerance</span>
               <select
                 value={riskTolerance}
                 onChange={(e) => setRiskTolerance(e.target.value as RiskTolerance)}
@@ -135,7 +135,7 @@ export function PolicyCard() {
               </select>
             </label>
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/45">Time horizon (years)</span>
+              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Time horizon (years)</span>
               <input
                 type="number"
                 min={0}
@@ -146,7 +146,7 @@ export function PolicyCard() {
               />
             </label>
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/45">Liquidity needs</span>
+              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Liquidity needs</span>
               <input
                 type="text"
                 value={liquidityNeeds}
@@ -157,7 +157,7 @@ export function PolicyCard() {
             </label>
           </div>
           <label className="block">
-            <span className="text-[0.7rem] uppercase tracking-wider text-white/45">Tax situation</span>
+            <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Tax situation</span>
             <input
               type="text"
               value={taxNotes}
@@ -174,7 +174,7 @@ export function PolicyCard() {
               className={cn(
                 "text-sm font-medium px-4 py-2 rounded-md border transition-colors inline-flex items-center gap-2",
                 status === "saving"
-                  ? "border-white/10 text-white/40"
+                  ? "border-white/10 text-white/55"
                   : "border-gold/40 text-gold hover:bg-gold/10",
               )}
             >

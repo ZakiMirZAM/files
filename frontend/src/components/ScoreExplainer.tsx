@@ -53,7 +53,7 @@ export function ScoreExplainer({ variant, defaultOpen = false }: ScoreExplainerP
         <span className="flex-1 text-[0.8rem] font-semibold text-white/75">{title}</span>
         <ChevronDown
           className={cn(
-            "w-4 h-4 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+            "w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
             open && "rotate-180 text-gold",
           )}
         />

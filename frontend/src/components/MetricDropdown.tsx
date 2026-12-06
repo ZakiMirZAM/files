@@ -69,16 +69,16 @@ export function MetricDropdown({
             </h3>
             <p className="text-[0.7rem] uppercase tracking-wider font-mono mt-0.5">
               {hasChart ? (
-                <span className="text-white/40">
+                <span className="text-white/55">
                   {metric!.frequency} · as of {metric!.trend[metric!.trend.length - 1].period.slice(0, 7)}
                 </span>
               ) : isLoading ? (
-                <span className="text-gold/60 inline-flex items-center gap-1.5">
+                <span className="text-gold/70 inline-flex items-center gap-1.5">
                   <span className="inline-flex w-2.5 h-2.5 border border-gold/40 border-t-gold rounded-full animate-spin" />
                   loading market data…
                 </span>
               ) : (
-                <span className="text-white/30 inline-flex items-center gap-1.5">
+                <span className="text-white/55 inline-flex items-center gap-1.5">
                   <Database className="w-3 h-3" /> chart data source pending
                 </span>
               )}
@@ -93,7 +93,7 @@ export function MetricDropdown({
           )}
           <ChevronDown
             className={cn(
-              "w-5 h-5 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+              "w-5 h-5 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
               open && "rotate-180",
             )}
           />
@@ -105,7 +105,7 @@ export function MetricDropdown({
           onClick={() => openDefinition(panelOffset + def.number)}
           aria-label={`Read the ${def.title} definition`}
           title="Definition"
-          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/45 hover:text-gold"
+          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
         >
           <BookOpen className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Define</span>
@@ -122,7 +122,7 @@ export function MetricDropdown({
             </div>
           ) : (
             <div className="my-5 panel-soft p-5 flex items-start gap-3">
-              <Database className="w-4 h-4 text-white/30 mt-0.5 shrink-0" />
+              <Database className="w-4 h-4 text-white/55 mt-0.5 shrink-0" />
               <p className="text-sm text-white/50 leading-6">
                 Chart data source pending. This metric is not available as a free FRED series.
                 Open the definition for the full explanation.

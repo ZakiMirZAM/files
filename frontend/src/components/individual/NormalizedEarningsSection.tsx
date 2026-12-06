@@ -20,7 +20,7 @@ const money = (v: number | null | undefined): string =>
 const pct = (v: number | null | undefined, d = 3): string =>
   v == null ? "n/a" : `${(v * 100).toFixed(d)}%`;
 
-const LBL = "text-[0.65rem] uppercase tracking-wider text-white/40";
+const LBL = "text-[0.65rem] uppercase tracking-wider text-white/55";
 
 /** A clickable metric label rendered in the small uppercase tile style. */
 function Lbl({ children }: { children: string }) {
@@ -87,7 +87,7 @@ function Bridge({ label, rep, adj }: { label: string; rep: number | null | undef
         <MetricTerm metric={label} asSpan /> reported → adjusted
       </p>
       <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">
-        {money(rep)} <span className="text-white/35">→</span> <span className="text-gold">{money(adj)}</span>
+        {money(rep)} <span className="text-white/55">→</span> <span className="text-gold">{money(adj)}</span>
       </p>
     </div>
   );
@@ -186,7 +186,7 @@ function OneTimeCard({ o }: { o: NormalizedOneTime }) {
         <div>
           <Lbl>Margin (reported vs median)</Lbl>
           <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">
-            {pct(o.reportedMargin)} <span className="text-white/35">vs</span>{" "}
+            {pct(o.reportedMargin)} <span className="text-white/55">vs</span>{" "}
             <span className="text-gold">{pct(o.medianOperatingMargin)}</span>
             {dev != null && Math.abs(dev) > 0.001 && (
               <span className={cn("ml-1.5 text-[0.7rem]", dev >= 0 ? "text-gain-strong" : "text-loss-strong")}>

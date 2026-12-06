@@ -132,7 +132,7 @@ export function GrowthReconciliationSection({ data, lifecycle }: GrowthReconcili
           <p className="text-sm text-white/60 leading-snug">
             {data.methodUsed.charAt(0).toUpperCase() + data.methodUsed.slice(1)}.
             {data.mode === "damodaran" && (
-              <span className="text-white/40">
+              <span className="text-white/55">
                 {" "}Nothing here is clamped: the rate is measured from the
                 fundamentals, and the only structural ceiling anywhere is on
                 the stable phase (growth cannot outrun the lower of the

@@ -45,7 +45,7 @@ export function MiniChart({ data, kind = "line", formatValue }: MiniChartProps) 
   if (rows.length < 2) {
     return (
       <div
-        className="flex items-center justify-center text-[0.7rem] text-white/35 border border-dashed border-white/10 rounded-sm"
+        className="flex items-center justify-center text-[0.7rem] text-white/55 border border-dashed border-white/10 rounded-sm"
         style={{ height }}
       >
         Not available for this industry

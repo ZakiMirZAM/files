@@ -260,7 +260,7 @@ export function buildEvidence(metric: Metric | undefined): Evidence {
 function EvidenceLine({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-      <span className="font-mono text-[0.7rem] uppercase tracking-wider text-white/40 shrink-0">
+      <span className="font-mono text-[0.7rem] uppercase tracking-wider text-white/55 shrink-0">
         {label}
       </span>
       <span className="text-sm text-white/70 leading-6 min-w-0">{value}</span>
@@ -269,7 +269,7 @@ function EvidenceLine({ label, value }: { label: string; value: string }) {
 }
 
 const LINK_CLASS =
-  "font-mono text-[0.7rem] uppercase tracking-wider text-white/45 hover:text-gold " +
+  "font-mono text-[0.7rem] uppercase tracking-wider text-white/55 hover:text-gold " +
   "focus:outline-none focus-visible:ring-1 focus-visible:ring-gold/60 rounded";
 
 // ── The named readings, loaded on demand ───────────────────────────────────
@@ -530,7 +530,7 @@ export function ReadingPicker({
                     aria-expanded={isOpen}
                     {...(isOpen ? { "aria-controls": meaningId } : {})}
                     onClick={() => setOpenMeaning(isOpen ? null : row.readingKey)}
-                    className="ml-9 mb-1 inline-flex items-center gap-1 font-mono text-[0.7rem] uppercase tracking-wider text-white/40 hover:text-gold focus:outline-none focus-visible:ring-1 focus-visible:ring-gold/60 rounded"
+                    className="ml-9 mb-1 inline-flex items-center gap-1 font-mono text-[0.7rem] uppercase tracking-wider text-white/55 hover:text-gold focus:outline-none focus-visible:ring-1 focus-visible:ring-gold/60 rounded"
                   >
                     <ChevronDown className={cn("w-3 h-3 transition-transform", isOpen && "rotate-180")} />
                     {isOpen ? LENS_COPY["picker.meaningHide"] : LENS_COPY["picker.meaningToggle"]}
@@ -557,7 +557,7 @@ export function ReadingPicker({
                   })}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[0.7rem] uppercase tracking-wider text-white/40">
+                  <span className="font-mono text-[0.7rem] uppercase tracking-wider text-white/55">
                     {LENS_COPY["picker.rotationSet"]}
                   </span>
                   {(["up", "neutral", "down"] as const).map((reading) => (

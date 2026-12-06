@@ -108,11 +108,11 @@ export function PeGrowthSection({ data: d, ticker, companyName }: PeGrowthSectio
         <Card title="Fair P/E from growth and returns">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-sm pb-3 mb-1 border-b border-white/[0.06]">
             <Term>Fair P/E</Term>
-            <span className="text-white/40">=</span>
+            <span className="text-white/55">=</span>
             <span className="text-white/85">
               (1 − {pct(d.stableGrowth)} ÷ {pct(d.roe)}) ÷ ({pct(d.costOfEquity)} − {pct(d.stableGrowth)})
             </span>
-            <span className="text-white/40">=</span>
+            <span className="text-white/55">=</span>
             <span className="text-gold text-base">{times(d.fairPe)}</span>
           </div>
           <Figure label="Stable growth (g in the formula)" value={pct(d.stableGrowth)} />
@@ -135,7 +135,7 @@ export function PeGrowthSection({ data: d, ticker, companyName }: PeGrowthSectio
             tone={minus(d.impliedReturnAtConsensus, d.costOfEquity)}
           />
           <div className="pt-3 mt-1 border-t border-white/[0.06] space-y-2">
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/40">Implied growth vs deliverable growth</p>
+            <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Implied growth vs deliverable growth</p>
             <Figure label="Implied − sustainable growth" value={signed(d.impliedMinusSustainable)} tone={d.impliedMinusSustainable} />
             <Figure label="Implied − consensus growth" value={signed(d.impliedMinusConsensus)} tone={d.impliedMinusConsensus} />
           </div>
@@ -145,7 +145,7 @@ export function PeGrowthSection({ data: d, ticker, companyName }: PeGrowthSectio
       {/* The implied years beside the reader's own moat judgment. */}
       <div className="panel-soft p-5 mt-4 grid gap-4 md:grid-cols-[minmax(0,15rem)_1fr] md:items-start">
         <div>
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/40">
+          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
             <Term>Implied years of high growth</Term>
             {years ? ` at ${pct(years.growth)}` : ""}
           </p>
@@ -154,10 +154,10 @@ export function PeGrowthSection({ data: d, ticker, companyName }: PeGrowthSectio
           </p>
         </div>
         <div>
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/40">
+          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
             Your moat judgment · Does the company have a sustainable competitive advantage?
           </p>
-          <p className={cn("text-sm leading-relaxed mt-1.5 max-w-prose", moat ? "text-white/80" : "text-white/40")}>
+          <p className={cn("text-sm leading-relaxed mt-1.5 max-w-prose", moat ? "text-white/80" : "text-white/55")}>
             {moat || "Not answered yet. The question is in the Competitive Advantage Durability deck at the foot of this page."}
           </p>
         </div>
@@ -251,7 +251,7 @@ function Figure({
 function Tile({ label, value, metric }: { label: string; value: string; metric?: string }) {
   return (
     <dl className="rounded-sm border border-white/[0.06] bg-ink-800/60 px-3 py-2.5">
-      <dt className="text-[0.65rem] uppercase tracking-wider text-white/40">
+      <dt className="text-[0.65rem] uppercase tracking-wider text-white/55">
         <Term metric={metric}>{label}</Term>
       </dt>
       <dd className="font-mono tabular-nums text-[0.85rem] text-white/85 mt-1">{value}</dd>
@@ -260,7 +260,7 @@ function Tile({ label, value, metric }: { label: string; value: string; metric?:
 }
 
 function Source({ children }: { children: React.ReactNode }) {
-  return <p className="text-[0.72rem] font-mono text-white/40 pt-2">{children}</p>;
+  return <p className="text-[0.72rem] font-mono text-white/55 pt-2">{children}</p>;
 }
 
 function SpreadTrend({ rows }: { rows: PeGrowth["spreadHistory"] }) {
@@ -337,7 +337,7 @@ function SensitivityGrid({ grid }: { grid: NonNullable<PeGrowth["grid"]> }) {
         <thead>
           <tr>
             <th scope="col" className="px-3 py-2 text-left border-b border-r border-gold/15">
-              <span className="text-[0.65rem] uppercase tracking-wider text-white/40">Ke ＼ g</span>
+              <span className="text-[0.65rem] uppercase tracking-wider text-white/55">Ke ＼ g</span>
             </th>
             {grid.growthAxis.map((g, gi) => (
               <th key={gi} scope="col" className={cn("px-3 py-2 text-right border-b border-gold/10", gi === 2 && "bg-gold/5")}>
@@ -387,7 +387,7 @@ function Scenarios({ data: d }: { data: PeGrowth }) {
     <div className="overflow-x-auto">
       <table className="border-collapse text-sm w-full" style={{ minWidth: 340 }}>
         <thead>
-          <tr className="text-[0.65rem] uppercase tracking-wider text-white/40">
+          <tr className="text-[0.65rem] uppercase tracking-wider text-white/55">
             <th scope="col" className={cn(head, "text-left")}>Case</th>
             <th scope="col" className={cn(head, "text-right")}>Growth</th>
             <th scope="col" className={cn(head, "text-right")}>Fair P/E</th>
@@ -399,7 +399,7 @@ function Scenarios({ data: d }: { data: PeGrowth }) {
             <tr key={s.case}>
               <th scope="row" className="px-2 py-2 text-left border-b border-white/[0.05] font-normal">
                 <span className="text-white/85 capitalize">{s.case}</span>
-                <span className="block text-[0.7rem] text-white/40">{SOURCE_LABEL[s.source]}</span>
+                <span className="block text-[0.7rem] text-white/55">{SOURCE_LABEL[s.source]}</span>
               </th>
               <td className={cn(cell, "text-white/80")}>{pct(s.growth)}</td>
               <td className={cn(cell, "text-gold")}>{times(s.fairPe)}</td>
@@ -424,7 +424,7 @@ function Peers({ peers: p, ticker }: { peers: NonNullable<PeGrowth["peers"]>; ti
       <div className="overflow-x-auto">
         <table className="border-collapse text-sm w-full" style={{ minWidth: 560 }}>
           <thead>
-            <tr className="text-[0.65rem] uppercase tracking-wider text-white/40">
+            <tr className="text-[0.65rem] uppercase tracking-wider text-white/55">
               <th scope="col" className={cn(head, "text-left")}>Company</th>
               <th scope="col" className={cn(head, "text-right")}>P/E, FY-end</th>
               <th scope="col" className={cn(head, "text-right")}>Fair P/E, trailing</th>
@@ -437,7 +437,7 @@ function Peers({ peers: p, ticker }: { peers: NonNullable<PeGrowth["peers"]>; ti
               <tr key={r.ticker} className={cn(r.isSubject && "bg-gold/[0.07]")}>
                 <th scope="row" className="px-2 py-1.5 text-left border-b border-white/[0.05] font-normal">
                   <span className={cn("font-mono text-[0.78rem]", r.isSubject ? "text-gold" : "text-white/80")}>{r.ticker}</span>
-                  <span className="ml-2 text-[0.72rem] text-white/40">{r.name}</span>
+                  <span className="ml-2 text-[0.72rem] text-white/55">{r.name}</span>
                 </th>
                 <td className={cn(cell, "text-white/80")}>{times(r.pe)}</td>
                 <td className={cn(cell, "text-white/80")}>{times(r.fairPe)}</td>

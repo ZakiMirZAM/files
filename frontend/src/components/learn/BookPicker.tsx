@@ -57,7 +57,7 @@ export function BookPicker({ books, value, onChange, withPages, disabled, compac
   return (
     <div className={compact ? "flex flex-wrap items-center gap-2" : "space-y-2"}>
       <label className={compact ? "flex min-w-0 flex-1 items-center gap-2" : "block space-y-1"}>
-        <span className={compact ? "text-[0.7rem] text-white/45 shrink-0" : "label block"}>
+        <span className={compact ? "text-[0.7rem] text-white/55 shrink-0" : "label block"}>
           {compact ? "Book" : "Book on this computer (optional)"}
         </span>
         <input
@@ -78,7 +78,7 @@ export function BookPicker({ books, value, onChange, withPages, disabled, compac
       {value && (
         <button
           type="button"
-          className="text-[0.7rem] text-white/40 hover:text-white/70"
+          className="text-[0.7rem] text-white/55 hover:text-white/70"
           disabled={disabled}
           onClick={() => {
             setText("");

@@ -151,24 +151,24 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
             <MetricValue metric="Return On Equity" className="text-gold text-base">
               {pct(d.roeModel)}
             </MetricValue>
-            <span className="text-white/40">=</span>
+            <span className="text-white/55">=</span>
             <MetricValue metric="ROIC" className="text-white/85">{pct(t.roic)}</MetricValue>
-            <span className="text-white/40">+</span>
+            <span className="text-white/55">+</span>
             <MetricValue metric="Debt To Equity" className="text-white/85">{pct(t.debtEquity)}</MetricValue>
-            <span className="text-white/40">×</span>
-            <span className="text-white/40">[</span>
+            <span className="text-white/55">×</span>
+            <span className="text-white/55">[</span>
             <MetricValue metric="ROIC" className="text-white/85">{pct(t.roic)}</MetricValue>
-            <span className="text-white/40">−</span>
+            <span className="text-white/55">−</span>
             <MetricValue metric="After-Tax Cost of Debt" className="text-white/85">
               {pct(t.afterTaxDebtCost)}
             </MetricValue>
-            <span className="text-white/40">]</span>
+            <span className="text-white/55">]</span>
           </div>
 
           {/* Spread and leverage gain, the two derived readings. */}
           <div className="grid gap-3 mt-4 sm:grid-cols-3">
             <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5">
-              <p className="text-[0.65rem] uppercase tracking-wider text-white/40">
+              <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
                 <MetricTerm metric="ROIC − After-Tax Debt Cost" asSpan>Spread</MetricTerm>
               </p>
               <p className={cn("font-mono text-lg leading-tight mt-0.5", spreadNegative ? "text-loss-strong" : "text-gain-strong")}>
@@ -176,11 +176,11 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
                   {signedPct(t.spread)}
                 </MetricValue>
               </p>
-              <p className="text-[0.65rem] font-mono text-white/35 mt-0.5">ROIC − i(1−t)</p>
+              <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">ROIC − i(1−t)</p>
             </div>
 
             <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5">
-              <p className="text-[0.65rem] uppercase tracking-wider text-white/40">
+              <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
                 <MetricTerm metric="Leverage Gain" asSpan />
               </p>
               <p className={cn("font-mono text-lg leading-tight mt-0.5", (t.leverageGain ?? 0) < 0 ? "text-loss-strong" : "text-white/90")}>
@@ -188,17 +188,17 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
                   {signedPct(t.leverageGain)}
                 </MetricValue>
               </p>
-              <p className="text-[0.65rem] font-mono text-white/35 mt-0.5">D/E × spread</p>
+              <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">D/E × spread</p>
             </div>
 
             <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5">
-              <p className="text-[0.65rem] uppercase tracking-wider text-white/40">
+              <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
                 From leverage
               </p>
               <p className="font-mono text-lg text-white/90 leading-tight mt-0.5">
                 {d.leverageShare == null ? "n/a" : `${(d.leverageShare * 100).toFixed(3)}%`}
               </p>
-              <p className="text-[0.65rem] font-mono text-white/35 mt-0.5">share of ROE</p>
+              <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">share of ROE</p>
             </div>
           </div>
 
@@ -212,7 +212,7 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
               <button
                 type="button"
                 onClick={() => requestDefinition(850)}
-                className="text-white/45 font-mono underline decoration-dotted decoration-white/25 underline-offset-2 hover:text-gold transition-colors text-left"
+                className="text-white/55 font-mono underline decoration-dotted decoration-white/25 underline-offset-2 hover:text-gold transition-colors text-left"
                 title="Why the two ROE figures differ. Click to read the model overview."
               >
                 gap {signedPct(d.nonOperatingGap)}, non-operating profit the identity cannot see

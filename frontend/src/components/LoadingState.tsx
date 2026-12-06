@@ -3,7 +3,7 @@ export function LoadingState({ label = "Loading..." }: { label?: string }) {
     <div className="min-h-[40vh] flex items-center justify-center" role="status" aria-live="polite">
       <div className="text-center">
         <div className="inline-flex w-10 h-10 border-2 border-gold/30 border-t-gold rounded-full animate-spin mb-4" />
-        <p className="text-sm text-white/45 font-mono tracking-wider uppercase">{label}</p>
+        <p className="text-sm text-white/55 font-mono tracking-wider uppercase">{label}</p>
       </div>
     </div>
   );

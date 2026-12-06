@@ -461,9 +461,9 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
           <>
             <p className="text-sm text-white/70">
               So far: {formatScore(live.score, live.total)}
-              {unanswered > 0 && <span className="text-white/45"> · {unanswered} not answered or graded yet</span>}
+              {unanswered > 0 && <span className="text-white/55"> · {unanswered} not answered or graded yet</span>}
             </p>
-            <p className="text-xs text-white/45">
+            <p className="text-xs text-white/55">
               A short answer counts the AI grade when you asked for one, otherwise your own grade.
             </p>
             <button type="button" className="btn-gold" onClick={finish} disabled={saving}>
@@ -477,7 +477,7 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
       {result && debrief && shelf && (
         <section className="space-y-2">
           <p className="label">Tutor review</p>
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/55">
             The tutor reads your results, summarizes what you know and where the gaps are, and offers more questions on the weak areas.
           </p>
           <div className="panel flex h-[36rem] flex-col">
@@ -489,9 +489,9 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
       <section className="space-y-2">
         <p className="label">Past attempts</p>
         {attempts === undefined ? (
-          <p className="text-sm text-white/45">Loading</p>
+          <p className="text-sm text-white/55">Loading</p>
         ) : attempts.length === 0 ? (
-          <p className="text-sm text-white/45">No attempts yet.</p>
+          <p className="text-sm text-white/55">No attempts yet.</p>
         ) : (
           <ul className="space-y-1.5">
             {attempts.map((a) => (

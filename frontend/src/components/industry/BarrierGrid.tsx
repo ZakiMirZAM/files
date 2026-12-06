@@ -72,7 +72,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
           {/* Vertical axis label + entry tiles */}
           <div className="w-40 shrink-0 space-y-2">
             <p className="text-xs font-medium text-white/60 text-center">Entry barriers</p>
-            <div className="text-[0.65rem] text-white/40 text-center">high at top</div>
+            <div className="text-[0.65rem] text-white/55 text-center">high at top</div>
           </div>
 
           {/* The 2x2 cells */}
@@ -80,7 +80,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
             {GRID_CELLS.map((cell) => (
               <div key={cell.axes} className={cell.className}>
                 <p className="text-xs text-white/60 font-medium">{cell.label}</p>
-                <p className="text-[0.6rem] text-white/30 mt-0.5">{cell.axes}</p>
+                <p className="text-[0.6rem] text-white/55 mt-0.5">{cell.axes}</p>
               </div>
             ))}
           </div>
@@ -89,7 +89,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
         {/* Horizontal axis label */}
         <div className="text-center ml-40">
           <p className="text-xs font-medium text-white/60">Exit barriers</p>
-          <p className="text-[0.65rem] text-white/40">low at left, high at right</p>
+          <p className="text-[0.65rem] text-white/55">low at left, high at right</p>
         </div>
       </div>
 
@@ -98,7 +98,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
         <p className="eyebrow mb-2">Entry evidence</p>
         <EvidenceTiles tiles={entryTiles} />
         <LeaderCogsTable leaders={structure.entryEvidence.leaderCogsToRevenue5y} />
-        <p className="text-xs text-white/40 leading-relaxed mt-2">
+        <p className="text-xs text-white/55 leading-relaxed mt-2">
           {netEntryWindowSentence(structure.entryEvidence.netEntryWindow)}
           {duplicateNote ? ` ${duplicateNote}` : ""}
         </p>
@@ -127,7 +127,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
         scaleLabel={SCALE_LABELS.exitBarrier}
       />
 
-      <p className="text-xs text-white/40 leading-relaxed">{BARRIER_GRID_NOTE}</p>
+      <p className="text-xs text-white/55 leading-relaxed">{BARRIER_GRID_NOTE}</p>
     </div>
   );
 }

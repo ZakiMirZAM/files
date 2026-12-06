@@ -129,7 +129,7 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
           <Card title={`Share and margins · FY${sm.yearThen} against FY${sm.year}`}>
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-[0.65rem] uppercase tracking-wider text-white/40">
+                <tr className="text-[0.65rem] uppercase tracking-wider text-white/55">
                   <th scope="col" className="text-left font-normal pb-2" />
                   <th scope="col" className="text-right font-normal pb-2">Five years ago</th>
                   <th scope="col" className="text-right font-normal pb-2">Now</th>
@@ -215,13 +215,13 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
           <ul className="mt-3 space-y-3">
             {powers.map((p) => (
               <li key={p.id}>
-                <p className="text-[0.7rem] text-white/40 leading-snug">{p.question}</p>
+                <p className="text-[0.7rem] text-white/55 leading-snug">{p.question}</p>
                 <p className="text-sm text-white/80 leading-relaxed mt-1 whitespace-pre-wrap">{p.answer}</p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-white/40 mt-3">Not answered yet. The 7 Powers questions are in the section above.</p>
+          <p className="text-sm text-white/55 mt-3">Not answered yet. The 7 Powers questions are in the section above.</p>
         )}
       </details>
 
@@ -321,5 +321,5 @@ function Td({ value, tone, strong }: { value: string; tone?: number | null; stro
 }
 
 function Source({ children }: { children: React.ReactNode }) {
-  return <p className="text-[0.72rem] font-mono text-white/40 pt-2">{children}</p>;
+  return <p className="text-[0.72rem] font-mono text-white/55 pt-2">{children}</p>;
 }

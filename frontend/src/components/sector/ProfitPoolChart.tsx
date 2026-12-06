@@ -168,23 +168,23 @@ function ProfitPoolTable({ industries }: { industries: ProfitPoolIndustry[] }) {
       <table className="w-full text-sm">
         <thead>
           <tr>
-            <th scope="col" className="text-left py-2 pr-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+            <th scope="col" className="text-left py-2 pr-3 text-[0.68rem] uppercase tracking-wider text-white/55">
               Industry
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
               <MetricTerm metric="Revenue share" asSpan>
                 Revenue share
               </MetricTerm>
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
               <MetricTerm metric="Operating margin" asSpan>
                 Operating margin
               </MetricTerm>
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
               Profit share now
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
               Profit share 5y ago
             </th>
           </tr>

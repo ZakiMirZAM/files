@@ -44,7 +44,7 @@ export function GuidePage() {
                 href={`#${section.id}`}
                 className="flex gap-2 text-white/65 hover:text-gold transition-colors"
               >
-                <span className="font-mono text-[0.7rem] text-white/30 pt-0.5">
+                <span className="font-mono text-[0.7rem] text-white/55 pt-0.5">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {section.title}

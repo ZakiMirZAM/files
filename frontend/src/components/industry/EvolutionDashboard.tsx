@@ -37,7 +37,7 @@ function ChartCard({ title, chart, sentence, unavailable }: ChartCardProps) {
     <div className="panel-soft p-4 flex flex-col gap-3">
       <p className="eyebrow">{title}</p>
       {chart}
-      <p className={unavailable ? "text-sm text-white/40 italic" : "text-sm text-white/75"}>
+      <p className={unavailable ? "text-sm text-white/55 italic" : "text-sm text-white/75"}>
         {sentence}
       </p>
     </div>
@@ -91,7 +91,7 @@ export function EvolutionDashboard({ evolution, indicators }: EvolutionDashboard
       </div>
 
       <div className="mt-4 pt-4 border-t border-gold/10">
-        <p className="text-[0.72rem] leading-6 text-white/40">{EVOLUTION_COPY.lifeCycleNote}</p>
+        <p className="text-[0.72rem] leading-6 text-white/55">{EVOLUTION_COPY.lifeCycleNote}</p>
       </div>
     </div>
   );

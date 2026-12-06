@@ -58,7 +58,7 @@ function PastReports({ ticker, onRead }: { ticker: string; onRead: (ev: CompanyE
       </button>
       {open && (
         <div className="mt-3">
-          {loading && <Loader2 className="w-4 h-4 animate-spin text-white/40" />}
+          {loading && <Loader2 className="w-4 h-4 animate-spin text-white/55" />}
           {error && <p className="text-sm text-loss-strong">{error}</p>}
           {reports && reports.length === 0 && (
             <p className="text-sm text-white/55">No past reports on SEC EDGAR for this company.</p>
@@ -96,7 +96,7 @@ function PastReports({ ticker, onRead }: { ticker: string; onRead: (ev: CompanyE
                         {r.reportDate && (
                           <span className="text-[0.78rem] text-white/75 whitespace-nowrap">Period ended {r.reportDate}</span>
                         )}
-                        <span className="font-mono text-[0.72rem] text-white/45 whitespace-nowrap">filed {r.filingDate}</span>
+                        <span className="font-mono text-[0.72rem] text-white/55 whitespace-nowrap">filed {r.filingDate}</span>
                       </div>
                       <button
                         onClick={() => onRead(r)}
@@ -223,7 +223,7 @@ export function EventsSection({ events, ticker, companyName }: EventsSectionProp
                     className={cn(
                       "text-[0.72rem] font-medium px-2 py-1 rounded-sm border transition-colors inline-flex items-center gap-1",
                       loadingKey === ev.accession
-                        ? "border-white/10 text-white/40"
+                        ? "border-white/10 text-white/55"
                         : "border-gold/30 text-gold/90 hover:bg-gold/10",
                     )}
                   >

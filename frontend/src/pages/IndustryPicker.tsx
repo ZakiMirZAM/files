@@ -121,7 +121,7 @@ export function IndustryPicker({ basePath, eyebrow, title, subtitle, kind }: Pic
           Search {kind === "sector" ? "sectors" : "industries"}
         </label>
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/55" />
           <input
             id={`${kind}-search`}
             className="field pl-10"
@@ -135,7 +135,7 @@ export function IndustryPicker({ basePath, eyebrow, title, subtitle, kind }: Pic
           />
         </div>
         <div className="flex items-center justify-between gap-3 mt-2 flex-wrap">
-          <p className="text-[0.7rem] text-white/35">
+          <p className="text-[0.7rem] text-white/55">
             {filtered.length} of {entries.length} {kind === "sector" ? "sectors" : "industries"}
             {grouped && ` · ${sectorGroups.length} sectors`}
           </p>
@@ -143,7 +143,7 @@ export function IndustryPicker({ basePath, eyebrow, title, subtitle, kind }: Pic
             <button
               type="button"
               onClick={toggleAll}
-              className="text-[0.7rem] font-mono uppercase tracking-wider text-white/40 hover:text-gold transition-colors"
+              className="text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold transition-colors"
             >
               {allOpen ? "Collapse all" : "Expand all"}
             </button>
@@ -212,14 +212,14 @@ function SectorGroup({
           <h3 className="font-display text-lg md:text-xl font-semibold text-white group-hover:text-gold transition-colors leading-tight">
             {group.sector}
           </h3>
-          <p className="text-[0.7rem] uppercase tracking-wider font-mono text-white/40 mt-0.5">
+          <p className="text-[0.7rem] uppercase tracking-wider font-mono text-white/55 mt-0.5">
             {group.entries.length} {group.entries.length === 1 ? "industry" : "industries"} ·{" "}
             {group.companies.toLocaleString()} companies
           </p>
         </div>
         <ChevronDown
           className={cn(
-            "w-5 h-5 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+            "w-5 h-5 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
             open && "rotate-180",
           )}
         />
@@ -259,7 +259,7 @@ function IndustryCard({
           <h3 className="font-display text-base font-semibold text-white group-hover:text-gold transition-colors leading-snug">
             {entry.name}
           </h3>
-          <p className="text-xs font-mono text-white/35 mt-1">
+          <p className="text-xs font-mono text-white/55 mt-1">
             {entry.companies} listed companies
           </p>
         </div>
@@ -272,7 +272,7 @@ function IndustryCard({
 function NoMatches({ query, kind }: { query: string; kind: PickerProps["kind"] }) {
   return (
     <div className="col-span-full panel-soft p-10 text-center">
-      <p className="text-white/45">
+      <p className="text-white/55">
         No {kind === "sector" ? "sectors" : "industries"} match &ldquo;{query}&rdquo;.
       </p>
     </div>

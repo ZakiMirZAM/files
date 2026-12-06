@@ -76,7 +76,7 @@ export function SectorPriceChart({ sector }: SectorPriceChartProps) {
             <span className="font-mono text-sm text-white/80">{usd(data.latest)}</span>
           )}
           <ChevronDown
-            className={cn("w-4 h-4 text-white/40 transition-transform", open && "rotate-180")}
+            className={cn("w-4 h-4 text-white/55 transition-transform", open && "rotate-180")}
           />
         </div>
       </button>
@@ -128,13 +128,13 @@ export function SectorPriceChart({ sector }: SectorPriceChartProps) {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[0.72rem] text-white/35 mt-2 font-mono">
+              <p className="text-[0.72rem] text-white/55 mt-2 font-mono">
                 {data!.label ?? `${data!.ticker} adjusted close`} · Yahoo Finance · refreshed every 15 min
                 {data!.asOf ? ` · as of ${data!.asOf}` : ""}
               </p>
             </>
           ) : (
-            <p className="text-sm text-white/40 py-8 text-center">
+            <p className="text-sm text-white/55 py-8 text-center">
               Price history for this sector's index fund is unavailable right now.
             </p>
           )}

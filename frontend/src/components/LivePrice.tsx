@@ -62,7 +62,7 @@ export function LivePrice({ ticker }: LivePriceProps) {
   if (status === "loading" && !quote) {
     return (
       <article className="panel p-6 md:p-8 mb-6 animate-fade-up">
-        <div className="flex items-center gap-3 text-white/40">
+        <div className="flex items-center gap-3 text-white/55">
           <CircleDashed className="w-4 h-4 animate-spin" />
           <p className="text-sm font-mono">Fetching live quote for {ticker}...</p>
         </div>
@@ -108,13 +108,13 @@ export function LivePrice({ ticker }: LivePriceProps) {
             Live · Yahoo Finance · {quote.exchange ?? "n/a"}
           </p>
           <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">
-            {ticker} <span className="text-white/35 font-normal text-base">
+            {ticker} <span className="text-white/55 font-normal text-base">
               {quote.currency !== "USD" ? quote.currency : ""}
             </span>
           </h2>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[0.7rem] font-mono text-white/40">
+          <span className="text-[0.7rem] font-mono text-white/55">
             updated {fetchedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · next in {String(minsUntilRefresh).padStart(2, "0")}:{String(secsUntilRefresh).padStart(2, "0")}
           </span>
           <button
@@ -143,7 +143,7 @@ export function LivePrice({ ticker }: LivePriceProps) {
               {quote.dayChangePct?.toFixed(3)}%)
             </span>
           </div>
-          <p className="text-xs text-white/45 mt-2 font-mono">
+          <p className="text-xs text-white/55 mt-2 font-mono">
             prev close ${quote.previousClose?.toFixed(3)}
           </p>
         </div>
@@ -184,7 +184,7 @@ function Range({
   low, high, current,
 }: { low: number | null; high: number | null; current: number | null }) {
   if (low === null || high === null) {
-    return <p className="text-white/40 text-sm">n/a</p>;
+    return <p className="text-white/55 text-sm">n/a</p>;
   }
   const pct = current !== null && high > low
     ? Math.max(0, Math.min(100, ((current - low) / (high - low)) * 100))

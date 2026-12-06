@@ -193,7 +193,7 @@ export function PageTOC() {
             !open && "pointer-events-none",
           )}
         >
-          <p className="px-3 pb-2 text-[0.6rem] font-mono uppercase tracking-widest text-white/30">
+          <p className="px-3 pb-2 text-[0.6rem] font-mono uppercase tracking-widest text-white/55">
             On this page
           </p>
           <ul className="space-y-px">

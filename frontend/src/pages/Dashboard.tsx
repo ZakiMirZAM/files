@@ -109,7 +109,7 @@ export function DashboardPage() {
               <div className="w-12 h-12 rounded-sm bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-ink-800 transition-colors">
                 <section.icon className="w-5 h-5" strokeWidth={1.75} />
               </div>
-              <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-gold transition-colors" />
+              <ArrowUpRight className="w-5 h-5 text-white/55 group-hover:text-gold transition-colors" />
             </div>
             <p className="eyebrow mb-2">{section.eyebrow}</p>
             <h2 className="font-display text-2xl font-semibold text-white mb-3 group-hover:text-gold transition-colors">
@@ -176,7 +176,7 @@ function GettingStarted() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss"
-          className="p-1.5 rounded-sm text-white/40 hover:text-white transition-colors"
+          className="p-1.5 rounded-sm text-white/55 hover:text-white transition-colors"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -212,7 +212,7 @@ function QuoteOfTheDay() {
         <p className="mt-4 text-sm text-gold font-medium">
           {quote.author}
           {quote.source && (
-            <span className="text-white/35 font-normal italic"> · {quote.source}</span>
+            <span className="text-white/55 font-normal italic"> · {quote.source}</span>
           )}
         </p>
       </div>

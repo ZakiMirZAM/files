@@ -453,7 +453,7 @@ export function IndustryDetail({ mode }: IndustryDetailProps) {
                     type="button"
                     onClick={() => setLimit(SCORECARD_INITIAL)}
                     disabled={loadingMore}
-                    className="text-[0.7rem] font-mono uppercase tracking-wider text-white/40 hover:text-gold transition-colors disabled:opacity-50"
+                    className="text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold transition-colors disabled:opacity-50"
                   >
                     Show top {SCORECARD_INITIAL}
                   </button>

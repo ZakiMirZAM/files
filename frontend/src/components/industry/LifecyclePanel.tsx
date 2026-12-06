@@ -73,25 +73,25 @@ export function LifecyclePanel({ lifecycle }: LifecyclePanelProps) {
       <p className="text-sm text-white/75 max-w-3xl">{lifecycle.reading}</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
         <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/40">Median growth (5y)</p>
+          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Median growth (5y)</p>
           <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">{pct(lifecycle.medianGrowth5y)}</p>
         </div>
         <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/40">Margin slope</p>
+          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Margin slope</p>
           <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">
             {lifecycle.marginSlopePpYr == null ? "n/a" : `${lifecycle.marginSlopePpYr > 0 ? "+" : ""}${lifecycle.marginSlopePpYr}pp/yr`}
           </p>
         </div>
         <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/40">Down years (of 3)</p>
+          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Down years (of 3)</p>
           <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">{lifecycle.negativeGrowthYearsOf3 ?? "n/a"}</p>
         </div>
         <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/40">Years used</p>
+          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Years used</p>
           <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">{lifecycle.yearsUsed ?? "n/a"}</p>
         </div>
       </div>
-      <p className="text-[0.72rem] leading-6 text-white/40 mt-3 pt-3 border-t border-gold/10">{lifecycle.note}</p>
+      <p className="text-[0.72rem] leading-6 text-white/55 mt-3 pt-3 border-t border-gold/10">{lifecycle.note}</p>
     </div>
   );
 }

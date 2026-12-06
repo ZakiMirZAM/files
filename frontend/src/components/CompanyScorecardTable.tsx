@@ -237,7 +237,7 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
                         {ticker}
                       </span>
                     )}
-                    <span className="block text-[0.65rem] font-mono text-white/30 mt-0.5">
+                    <span className="block text-[0.65rem] font-mono text-white/55 mt-0.5">
                       FY {row?.["_year"] ?? ""} · {formatSectorValue(row?.["_marketCap"], "$")}
                     </span>
                   </th>
@@ -283,7 +283,7 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-end px-4 py-3 border-t border-gold/10 text-[0.68rem] text-white/35">
+      <div className="flex items-center justify-end px-4 py-3 border-t border-gold/10 text-[0.68rem] text-white/55">
         <span className="font-mono">as of {data.asOf}</span>
       </div>
     </div>

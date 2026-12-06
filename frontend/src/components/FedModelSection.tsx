@@ -106,7 +106,7 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
           )}
           <ChevronDown
             className={cn(
-              "w-5 h-5 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+              "w-5 h-5 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
               open && "rotate-180",
             )}
           />
@@ -116,7 +116,7 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
           onClick={() => openDefinition(ECON_PANEL_OFFSET + 64)}
           aria-label="Read the Earnings Yield vs 1-Year Treasury definition"
           title="Definition"
-          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/45 hover:text-gold"
+          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
         >
           <BookOpen className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Define</span>
@@ -225,7 +225,7 @@ function Stat({
 }) {
   return (
     <div className="panel-soft px-3 py-2.5">
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/40 leading-tight">{label}</p>
+      <p className="text-[0.65rem] uppercase tracking-wider text-white/55 leading-tight">{label}</p>
       <p className={cn("font-mono text-[0.95rem] mt-1", accent ? "text-gold" : "text-white/85", className)}>{value}</p>
     </div>
   );

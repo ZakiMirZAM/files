@@ -46,8 +46,9 @@ export default {
         container: "0.5rem",
       },
       boxShadow: {
-        gold: "0 0 0 1px rgba(201,168,76,0.35), 0 12px 32px -16px rgba(201,168,76,0.4)",
-        panel: "0 1px 0 rgba(201,168,76,0.06) inset, 0 24px 48px -32px rgba(0,0,0,0.6)",
+        // Flat surfaces: a 1px ring only, no glow and no drop shadow.
+        gold: "0 0 0 1px rgba(201,168,76,0.35)",
+        panel: "none",
       },
       keyframes: {
         "fade-up": {
@@ -60,7 +61,8 @@ export default {
         },
       },
       animation: {
-        "fade-up": "fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        // Entry motion is off, so data shows at once. The class stays so markup is unchanged.
+        "fade-up": "none",
         shimmer: "shimmer 2.4s linear infinite",
       },
     },

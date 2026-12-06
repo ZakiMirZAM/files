@@ -51,7 +51,7 @@ export function KeyPlayersPanel({ top10, duplicateListingsDropped }: KeyPlayersP
           <tbody>
             {top10.map((c) => (
               <tr key={c.ticker} className="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
-                <td className="py-1.5 pr-3 font-mono text-white/40">{c.rank}</td>
+                <td className="py-1.5 pr-3 font-mono text-white/55">{c.rank}</td>
                 <td className="py-1.5 pr-3 text-white/80 truncate max-w-[10rem]">{c.name}</td>
                 <td className="py-1.5 pr-3">
                   <Link
@@ -76,7 +76,7 @@ export function KeyPlayersPanel({ top10, duplicateListingsDropped }: KeyPlayersP
         </table>
       </div>
 
-      <p className="text-xs text-white/40 leading-relaxed">
+      <p className="text-xs text-white/55 leading-relaxed">
         {KEY_PLAYERS_NOTE}
         {duplicateNote ? ` ${duplicateNote}` : ""}
       </p>

@@ -45,7 +45,7 @@ export function CommoditiesGrid({ commodities }: CommoditiesGridProps) {
         <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
           Commodity Prices + 12-Month Rolling Volatility
         </h2>
-        <p className="text-sm text-white/45 mt-1">
+        <p className="text-sm text-white/55 mt-1">
           Monthly prices from FRED + Yahoo Finance · dashed red line shows annualised
           log-return volatility on a trailing 12-month window
         </p>
@@ -90,12 +90,12 @@ function CommodityCard({ commodity }: { commodity: Commodity }) {
               <h3 className="font-display text-base font-semibold text-white group-hover:text-gold transition-colors">
                 {commodity.label}
               </h3>
-              <BookOpen className="w-3 h-3 text-gold/40 group-hover:text-gold transition-colors" />
+              <BookOpen className="w-3 h-3 text-gold/70 group-hover:text-gold transition-colors" />
             </button>
           ) : (
             <h3 className="font-display text-base font-semibold text-white">{commodity.label}</h3>
           )}
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/35 font-mono">
+          <p className="text-[0.65rem] uppercase tracking-wider text-white/55 font-mono">
             {commodity.ticker} · {commodity.unit}
           </p>
         </div>
@@ -148,12 +148,12 @@ function CommodityCard({ commodity }: { commodity: Commodity }) {
       </div>
 
       <footer className="flex items-center justify-between mt-2 pt-2 border-t border-gold/5">
-        <span className="text-[0.65rem] font-mono text-white/40">
+        <span className="text-[0.65rem] font-mono text-white/55">
           {latestVol ? `vol₁₂ₘ ${latestVol.value.toFixed(3)}%` : ""}
         </span>
         <button
           onClick={() => setShowVol(!showVol)}
-          className="text-[0.65rem] text-white/40 hover:text-gold transition-colors"
+          className="text-[0.65rem] text-white/55 hover:text-gold transition-colors"
         >
           {showVol ? "hide vol" : "show vol"}
         </button>

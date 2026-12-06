@@ -57,7 +57,7 @@ export function ForceCard({
 
       {/* Reference text */}
       {reference && (
-        <p className="text-xs text-white/45 leading-relaxed">{reference}</p>
+        <p className="text-xs text-white/55 leading-relaxed">{reference}</p>
       )}
 
       {/* Extra children (e.g. adjacent-industry tiles) */}

@@ -190,7 +190,7 @@ export function ShareReturnCurve({ shareReturn, deck, industry }: ShareReturnCur
         </div>
 
         {shareReturn.fit && (
-          <p className="text-[0.72rem] text-white/40 mt-2">{shareReturnFitSentence(shareReturn.fit)}</p>
+          <p className="text-[0.72rem] text-white/55 mt-2">{shareReturnFitSentence(shareReturn.fit)}</p>
         )}
 
         {hasQuartiles && (
@@ -202,7 +202,7 @@ export function ShareReturnCurve({ shareReturn, deck, industry }: ShareReturnCur
           </p>
         )}
 
-        <p className="text-[0.72rem] leading-6 text-white/40 mt-3 pt-3 border-t border-gold/10">
+        <p className="text-[0.72rem] leading-6 text-white/55 mt-3 pt-3 border-t border-gold/10">
           {SHARE_RETURN_COPY.caveat}
         </p>
 

@@ -322,7 +322,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <p className="eyebrow">Metric</p>
-              <span className="text-[0.65rem] uppercase tracking-wider text-white/35 font-mono">
+              <span className="text-[0.65rem] uppercase tracking-wider text-white/55 font-mono">
                 {frequency}
               </span>
               {isRateOfChange && (
@@ -387,7 +387,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                     title={opt.years ? `Last ${opt.years} years` : "Full history"}
                     className={cn(
                       "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15 first:border-l-0",
-                      active ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                      active ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                     )}
                   >
                     {opt.label}
@@ -407,7 +407,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   aria-pressed={!useAlt}
                   className={cn(
                     "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
-                    !useAlt ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                    !useAlt ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
                   {baseVariantLabel ?? "Nominal"}
@@ -418,7 +418,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   aria-pressed={useAlt}
                   className={cn(
                     "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
-                    useAlt ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                    useAlt ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
                   {altVariantLabel ?? "Real"}
@@ -437,7 +437,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   aria-pressed={!showYoY}
                   className={cn(
                     "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
-                    !showYoY ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                    !showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
                   Level
@@ -449,14 +449,14 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   title="Percent change from a year ago"
                   className={cn(
                     "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
-                    showYoY ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                    showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
                   YoY %
                 </button>
               </div>
             )}
-            <p className="text-[0.7rem] text-white/30 font-mono whitespace-nowrap">
+            <p className="text-[0.7rem] text-white/55 font-mono whitespace-nowrap">
               {viewTrend.length} pts ·{" "}
               {viewTrend.length ? formatPeriodLabel(viewTrend[0].period, frequency) : "n/a"} →{" "}
               {viewTrend.length ? formatPeriodLabel(viewTrend[viewTrend.length - 1].period, frequency) : "n/a"}
@@ -618,7 +618,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
         <section className="mb-8">
           <div className="flex items-center justify-between mb-3">
             <p className="label">Period-over-Period % Change</p>
-            <p className="text-[0.7rem] text-white/30 font-mono">
+            <p className="text-[0.7rem] text-white/55 font-mono">
               highlighted when |Δ| ≥ <span className="text-gold">20%</span>
             </p>
           </div>
@@ -632,8 +632,8 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
               if (change === null) {
                 return (
                   <div key={period} className="rounded-sm px-3 py-2.5 border border-white/[0.05] text-center">
-                    <p className="text-[0.65rem] uppercase tracking-wider text-white/30">{period}</p>
-                    <p className="font-mono text-sm text-white/30 mt-1">n/a</p>
+                    <p className="text-[0.65rem] uppercase tracking-wider text-white/55">{period}</p>
+                    <p className="font-mono text-sm text-white/55 mt-1">n/a</p>
                   </div>
                 );
               }
@@ -649,7 +649,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                     material && !positive && "border-loss/40 bg-loss-ghost shadow-[0_0_24px_-12px_rgba(200,118,114,0.6)]",
                   )}
                 >
-                  <p className="text-[0.65rem] uppercase tracking-wider text-white/40">{period}</p>
+                  <p className="text-[0.65rem] uppercase tracking-wider text-white/55">{period}</p>
                   <p
                     className={cn(
                       "font-mono text-sm mt-1 font-medium",
@@ -672,7 +672,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
         <section className="mb-8">
           <div className="flex items-center justify-between mb-3">
             <p className="label">Lookback Snapshots</p>
-            <p className="text-[0.7rem] text-white/30 font-mono">
+            <p className="text-[0.7rem] text-white/55 font-mono">
               {isRateOfChange ? "absolute pp Δ vs that point" : "compound % a year vs same-period-of-year"}
             </p>
           </div>
@@ -691,7 +691,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                     material && !positive && "border-loss/40 bg-loss-ghost",
                   )}
                 >
-                  <p className="text-[0.65rem] uppercase tracking-wider text-white/40">
+                  <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
                     {years}y {kind === "cagr" ? "a year" : kind === "cumulative" ? "cumulative" : "Δ"}
                   </p>
                   <p
@@ -715,7 +715,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
       <section className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-2 panel-soft p-5">
           <p className="label mb-3">
-            Historical {frequency !== "annual" && <span className="text-white/30">({frequency})</span>}
+            Historical {frequency !== "annual" && <span className="text-white/55">({frequency})</span>}
           </p>
           <div className="h-72 -mx-2">
             <ResponsiveContainer width="100%" height="100%">

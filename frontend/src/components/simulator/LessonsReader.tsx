@@ -34,7 +34,7 @@ export function LessonsReader() {
   }, [active?.id]);
 
   if (!active) {
-    return <p className="text-white/40">No lessons available.</p>;
+    return <p className="text-white/55">No lessons available.</p>;
   }
 
   return (
@@ -62,7 +62,7 @@ export function LessonsReader() {
               <p className={cn("font-display text-[0.95rem] leading-snug", isActive ? "text-gold" : "text-white")}>
                 {lesson.title}
               </p>
-              <p className="text-xs text-white/45 mt-1 leading-snug">{lesson.summary}</p>
+              <p className="text-xs text-white/55 mt-1 leading-snug">{lesson.summary}</p>
             </button>
           );
         })}
@@ -77,7 +77,7 @@ export function LessonsReader() {
         <h2 className="font-display text-3xl font-semibold text-white mb-1.5">{active.title}</h2>
         <p className="text-white/50 mb-6">{active.summary}</p>
         <Markdown content={active.body} />
-        <p className="mt-8 pt-4 border-t border-gold/10 text-xs text-white/35">
+        <p className="mt-8 pt-4 border-t border-gold/10 text-xs text-white/55">
           Highlight any sentence and choose Explain using AI for a sourced, plain-language explanation.
         </p>
       </article>

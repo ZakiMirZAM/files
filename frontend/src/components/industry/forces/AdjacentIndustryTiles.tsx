@@ -55,7 +55,7 @@ export function AdjacentIndustryTiles({
   if (!partnerName) {
     return (
       <div className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-2">
-        <p className="text-xs text-white/40 leading-relaxed">
+        <p className="text-xs text-white/55 leading-relaxed">
           No {isSupplierSide ? "supplier" : "buyer"} industry selected yet.
           Pick one in the Value System section below, and the comparison will
           appear here.
@@ -66,7 +66,7 @@ export function AdjacentIndustryTiles({
 
   if (state === "loading") {
     return (
-      <p className="text-xs text-white/40 italic">{SECTION_STATUS.partnerLoading}</p>
+      <p className="text-xs text-white/55 italic">{SECTION_STATUS.partnerLoading}</p>
     );
   }
 

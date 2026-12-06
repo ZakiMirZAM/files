@@ -101,7 +101,7 @@ export function QuestionField({
           )}
           <span>{question}</span>
         </span>
-        {hint && <span className="block text-xs text-white/35 mt-1">{hint}</span>}
+        {hint && <span className="block text-xs text-white/55 mt-1">{hint}</span>}
       </label>
       {steps && steps.length > 0 && (
         <div className="mt-2 text-sm text-white/70 leading-relaxed">
@@ -125,12 +125,12 @@ export function QuestionField({
         Explain using AI
       </button>
       {!allowed && (
-        <p className="mb-2.5 text-[0.7rem] text-white/40">
+        <p className="mb-2.5 text-[0.7rem] text-white/55">
           {budgetWaitMessage(seconds)}
         </p>
       )}
       {gatherFailed && (
-        <p className="mb-2.5 text-[0.7rem] text-white/40">{CONNECT_AI.gatherFailed}</p>
+        <p className="mb-2.5 text-[0.7rem] text-white/55">{CONNECT_AI.gatherFailed}</p>
       )}
       <textarea
         id={questionId}
@@ -142,7 +142,7 @@ export function QuestionField({
       />
       <div className="mt-2 h-4 flex items-center text-[0.7rem] font-mono">
         {status === "saving" && (
-          <span className="text-white/40 inline-flex items-center gap-1.5">
+          <span className="text-white/55 inline-flex items-center gap-1.5">
             <CircleDashed className="w-3 h-3 animate-spin" /> saving...
           </span>
         )}

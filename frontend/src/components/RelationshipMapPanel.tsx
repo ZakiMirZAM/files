@@ -168,7 +168,7 @@ export function RelationshipMapPanel({ ticker, companyName, onMap }: Props) {
                   <h4 className="text-xs font-mono uppercase tracking-wider text-gold mb-2">
                     {label}
                     {isSuggestionGroup(key) && (
-                      <span className="ml-2 normal-case tracking-normal text-white/45">suggestion</span>
+                      <span className="ml-2 normal-case tracking-normal text-white/55">suggestion</span>
                     )}
                   </h4>
                   {cats.map((c) => (
@@ -208,7 +208,7 @@ const inputCls =
 function AiAnswerBlock({ label, text }: { label: string; text: string }) {
   return (
     <div className="mt-3 panel-soft p-4 text-sm text-white/75 leading-relaxed">
-      <p className="text-[0.7rem] font-mono uppercase tracking-wider text-white/45 mb-2">{label}</p>
+      <p className="text-[0.7rem] font-mono uppercase tracking-wider text-white/55 mb-2">{label}</p>
       <Markdown content={text} />
     </div>
   );
@@ -385,12 +385,12 @@ function LinkItem({ link, group, companyName }: { link: MapLink; group: GroupKey
     <li className="text-sm text-white/70 leading-6">
       <span className="text-white">{link.name}</span>
       {link.ticker && <span className="ml-1 font-mono text-white/55">({link.ticker})</span>}
-      {dataLabel && <span className="ml-2 text-xs text-white/45">{dataLabel}</span>}
-      {link.addedOnRequest && <span className="ml-2 text-xs text-white/45">{ADDED_ON_REQUEST}</span>}
+      {dataLabel && <span className="ml-2 text-xs text-white/55">{dataLabel}</span>}
+      {link.addedOnRequest && <span className="ml-2 text-xs text-white/55">{ADDED_ON_REQUEST}</span>}
       <span className="text-white/60"> · {link.product}</span>
       {link.geography && <span className="text-white/50"> · {link.geography}</span>}
       {link.note && <span className="text-white/50"> · {link.note}</span>}
-      <span className="text-white/45">
+      <span className="text-white/55">
         {" · Source: "}
         {href ? (
           <a href={href} target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">
@@ -404,7 +404,7 @@ function LinkItem({ link, group, companyName }: { link: MapLink; group: GroupKey
         <ul className="mt-0.5 text-xs text-white/55 leading-5">
           {lines.map((ln) => (
             <li key={ln.label}>
-              <span className="text-white/40">{ln.label}:</span> {ln.text}
+              <span className="text-white/55">{ln.label}:</span> {ln.text}
             </li>
           ))}
         </ul>

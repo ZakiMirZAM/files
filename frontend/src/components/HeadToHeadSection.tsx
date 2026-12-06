@@ -215,7 +215,7 @@ export function HeadToHeadSection({ industry, companies, dataContext }: HeadToHe
             Use the whole competitor group
           </label>
         )}
-        {!canShow && <span className="text-xs text-white/45">Pick at least one rival first.</span>}
+        {!canShow && <span className="text-xs text-white/55">Pick at least one rival first.</span>}
       </div>
 
       {showTable && tableRes.state === "loading" && (
@@ -264,7 +264,7 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
   const gs = payload.groupShares;
 
   const cell = "px-3 py-2 text-right font-mono tabular-nums whitespace-nowrap";
-  const gapRow = "text-xs text-white/45";
+  const gapRow = "text-xs text-white/55";
 
   return (
     <div className="panel p-4">
@@ -284,7 +284,7 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
                 <th key={f.ticker} className="px-3 py-2 text-right font-mono font-normal" title={f.name ?? undefined}>
                   {f.ticker}
                   {f.fromRelationshipMap && (f.fiscalYear != null || f.industry) && (
-                    <span className="block text-[11px] font-sans text-white/45 whitespace-nowrap">
+                    <span className="block text-[11px] font-sans text-white/55 whitespace-nowrap">
                       {[f.fiscalYear != null ? `FY ${f.fiscalYear}` : null, f.industry].filter(Boolean).join(" · ")}
                     </span>
                   )}
@@ -373,7 +373,7 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
           </tbody>
         </table>
       </div>
-      {gs?.basis && <p className="text-xs text-white/45 mt-3">Share of group revenue uses {gs.basis}.</p>}
+      {gs?.basis && <p className="text-xs text-white/55 mt-3">Share of group revenue uses {gs.basis}.</p>}
     </div>
   );
 }

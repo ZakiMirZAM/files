@@ -108,10 +108,10 @@ export function AiVerificationStrip({
       <span
         className={cn(
           "inline-flex items-center gap-1.5",
-          review > 0 ? "text-gold/80" : "text-white/35",
+          review > 0 ? "text-gold/80" : "text-white/55",
         )}
       >
-        <ShieldCheck className={cn("w-3 h-3 shrink-0", review > 0 ? "text-gold/70" : "text-gold/40")} />
+        <ShieldCheck className={cn("w-3 h-3 shrink-0", review > 0 ? "text-gold/70" : "text-gold/70")} />
         Figures checked
         {total > 0 && (
           <>
@@ -128,7 +128,7 @@ export function AiVerificationStrip({
       </span>
 
       {revised && (
-        <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-white/45">
+        <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-white/55">
           <span aria-hidden="true">·</span>
           <span>
             Revised · {corrected > 0 ? corrected : 1}{" "}
@@ -199,7 +199,7 @@ export function AiVerificationDetail({ report }: { report: VerificationReport | 
         </span>
         <ChevronDown
           className={cn(
-            "w-4 h-4 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+            "w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
             open && "rotate-180 text-gold",
           )}
         />
@@ -221,7 +221,7 @@ export function AiVerificationDetail({ report }: { report: VerificationReport | 
 
           {arithmetic.map((a, i) => (
             <div key={`a${i}`} className="space-y-1">
-              <p className="font-mono text-[0.7rem] text-white/45 leading-snug break-words">{a.text}</p>
+              <p className="font-mono text-[0.7rem] text-white/55 leading-snug break-words">{a.text}</p>
               <Columns
                 cells={[
                   a.stated != null ? `Stated ${fmtNum(a.stated)}` : "Stated not read",
@@ -244,7 +244,7 @@ export function AiVerificationDetail({ report }: { report: VerificationReport | 
             </div>
           ))}
 
-          <p className="text-[0.7rem] text-white/35 leading-relaxed pt-1">
+          <p className="text-[0.7rem] text-white/55 leading-relaxed pt-1">
             Each figure above is quoted exactly as the answer wrote it, so your browser&apos;s find
             will locate it in the text.
           </p>

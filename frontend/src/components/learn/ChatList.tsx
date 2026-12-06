@@ -51,7 +51,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
           <Plus className="w-4 h-4" /> New chat
         </button>
         <label className="flex items-center gap-2 rounded-sm border border-gold/15 bg-ink-800 px-2 py-1.5">
-          <Search className="w-3.5 h-3.5 text-white/35 shrink-0" />
+          <Search className="w-3.5 h-3.5 text-white/55 shrink-0" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -64,17 +64,17 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
 
       <nav aria-label="Saved chats" className="flex-1 min-h-0 overflow-y-auto p-2">
         {!isAuthenticated ? (
-          <p className="px-2 py-3 text-xs text-white/45 leading-relaxed">Sign in to save your chats.</p>
+          <p className="px-2 py-3 text-xs text-white/55 leading-relaxed">Sign in to save your chats.</p>
         ) : chats === undefined ? (
-          <p className="px-2 py-3 text-xs text-white/45">Loading chats</p>
+          <p className="px-2 py-3 text-xs text-white/55">Loading chats</p>
         ) : chats.length === 0 ? (
-          <p className="px-2 py-3 text-xs text-white/45 leading-relaxed">
+          <p className="px-2 py-3 text-xs text-white/55 leading-relaxed">
             {term ? "No chat title matches." : "Your chats appear here after the first question."}
           </p>
         ) : (
           groupChats(chats).map((g) => (
             <div key={g.label} className="mb-3">
-              <p className="px-2 pb-1 text-[0.65rem] uppercase tracking-wider text-white/35">{g.label}</p>
+              <p className="px-2 pb-1 text-[0.65rem] uppercase tracking-wider text-white/55">{g.label}</p>
               <ul className="space-y-0.5">
                 {g.chats.map((c) => (
                   <li key={c._id} className="group relative">
@@ -125,7 +125,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
                             type="button"
                             onClick={() => setRenaming({ id: c._id, title: c.title })}
                             aria-label={`Rename ${c.title}`}
-                            className="p-1 text-white/45 hover:text-white"
+                            className="p-1 text-white/55 hover:text-white"
                           >
                             <Pencil className="w-3 h-3" />
                           </button>
@@ -133,7 +133,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
                             type="button"
                             onClick={() => setConfirmDelete(c._id)}
                             aria-label={`Delete ${c.title}`}
-                            className="p-1 text-white/45 hover:text-loss"
+                            className="p-1 text-white/55 hover:text-loss"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>

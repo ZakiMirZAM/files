@@ -37,22 +37,22 @@ export function GroupTable({ groups, firms, highlightTicker }: GroupTableProps) 
                 <ShapeIcon shape={shape} color={color} />
                 <span style={{ color }}>{g.label}</span>
               </p>
-              <p className="font-mono text-[0.7rem] text-white/45">
+              <p className="font-mono text-[0.7rem] text-white/55">
                 {g.firmCount} {g.firmCount === 1 ? "company" : "companies"}
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-[0.7rem] text-white/50 mb-3">
               <div>
-                <p className="text-white/35">Combined share</p>
+                <p className="text-white/55">Combined share</p>
                 <p className="font-mono text-white/80">{pctFromFraction(g.combinedShare)}%</p>
               </div>
               <div>
-                <p className="text-white/35">Median pre-tax return</p>
+                <p className="text-white/55">Median pre-tax return</p>
                 <p className="font-mono text-white/80">{pctFromFraction(g.medianPreTaxRoic)}%</p>
               </div>
               <div>
-                <p className="text-white/35">Range</p>
+                <p className="text-white/55">Range</p>
                 <p className="font-mono text-white/80">
                   {g.preTaxRoicRange
                     ? `${pctFromFraction(g.preTaxRoicRange[0])}% to ${pctFromFraction(g.preTaxRoicRange[1])}%`
@@ -73,14 +73,14 @@ export function GroupTable({ groups, firms, highlightTicker }: GroupTableProps) 
                   >
                     {f.ticker}
                   </Link>
-                  <span className="text-white/40 truncate flex-1">{f.name}</span>
+                  <span className="text-white/55 truncate flex-1">{f.name}</span>
                   <span className="font-mono text-white/55 shrink-0">
                     {pctFromFraction(f.preTaxRoic)}% return · {pctFromFraction(f.revenueShare)}% share
                   </span>
                 </li>
               ))}
               {members.length === 0 && (
-                <li className="text-white/35 text-[0.72rem]">No companies mapped to this group.</li>
+                <li className="text-white/55 text-[0.72rem]">No companies mapped to this group.</li>
               )}
             </ul>
           </div>

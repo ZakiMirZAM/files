@@ -77,7 +77,7 @@ export function TickerSearchForm() {
           <HelpBadge topic="tickerSearch" />
         </div>
         <div className="relative" data-tour="ticker-search">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/55" />
           <input
             id="ticker-input"
             className="field field-mono uppercase pl-11 text-lg py-4"
@@ -105,7 +105,7 @@ export function TickerSearchForm() {
         {/* Suggestions */}
         {suggestions.length > 0 && (
           <div className="mt-3 panel-soft overflow-hidden">
-            <p className="px-3 pt-2 text-[0.65rem] uppercase tracking-wider text-white/40 font-mono">
+            <p className="px-3 pt-2 text-[0.65rem] uppercase tracking-wider text-white/55 font-mono">
               Matches in financials.db
             </p>
             <ul>
@@ -122,7 +122,7 @@ export function TickerSearchForm() {
                       <span className="font-mono text-white font-medium">{s.ticker}</span>
                       <span className="text-white/55 text-sm ml-3">{s.name}</span>
                     </span>
-                    <span className="text-[0.65rem] font-mono text-white/35">
+                    <span className="text-[0.65rem] font-mono text-white/55">
                       {s.sector ?? s.industry ?? ""}
                     </span>
                   </button>
@@ -132,7 +132,7 @@ export function TickerSearchForm() {
           </div>
         )}
 
-        <p className="text-[0.7rem] text-white/35 mt-2">
+        <p className="text-[0.7rem] text-white/55 mt-2">
           Examples: AAPL, MSFT, NVDA, BRK.B · {suggestions.length === 0 && !validationError && "type to search"}
         </p>
         <button

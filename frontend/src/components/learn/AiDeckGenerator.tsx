@@ -182,7 +182,7 @@ export function AiDeckGenerator({ onCreated }: AiDeckGeneratorProps) {
         </label>
       </div>
       {countOk && count > 100 && (
-        <p className="text-xs text-white/45">
+        <p className="text-xs text-white/55">
           Large decks are made 25 cards at a time and take about a minute per batch. Keep this page open.
         </p>
       )}
@@ -245,7 +245,7 @@ export function AiDeckGenerator({ onCreated }: AiDeckGeneratorProps) {
                   )}
                 </div>
                 <p className="text-sm text-white/70 whitespace-pre-wrap leading-relaxed">{c.back}</p>
-                {c.tags.length > 0 && <p className="text-xs text-white/40">{c.tags.join(", ")}</p>}
+                {c.tags.length > 0 && <p className="text-xs text-white/55">{c.tags.join(", ")}</p>}
               </li>
             ))}
           </ol>

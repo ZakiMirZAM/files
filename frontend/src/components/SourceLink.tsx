@@ -30,7 +30,7 @@ export function SourceLink({ tag }: { tag: string }) {
     >
       <BookOpen className="h-3 w-3 shrink-0" aria-hidden="true" />
       <span className="truncate">{label.book}</span>
-      {pages && <span className="shrink-0 text-gold/60">{pages}</span>}
+      {pages && <span className="shrink-0 text-gold/70">{pages}</span>}
     </button>
   );
 }

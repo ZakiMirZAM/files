@@ -180,7 +180,7 @@ export function QualitativeBlock({ section, scopeKey, hideHeader = false, dataCo
               >
                 <ChevronDown
                   className={cn(
-                    "w-4 h-4 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+                    "w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
                     isOpen && "rotate-180 text-gold",
                   )}
                 />
@@ -190,7 +190,7 @@ export function QualitativeBlock({ section, scopeKey, hideHeader = false, dataCo
                 <span
                   className={cn(
                     "font-mono text-[0.7rem] shrink-0",
-                    complete ? "text-gain-strong" : "text-white/35",
+                    complete ? "text-gain-strong" : "text-white/55",
                   )}
                 >
                   {answered}/{group.questions.length}
@@ -292,7 +292,7 @@ function ReasonsCheck({
       {error && <p className="mt-1 text-xs text-white/50">{error}</p>}
       {reply && (
         <div className="mt-2 panel-soft p-4 text-sm text-white/75 leading-relaxed">
-          <p className="text-[0.7rem] font-mono uppercase tracking-wider text-white/45 mb-2">
+          <p className="text-[0.7rem] font-mono uppercase tracking-wider text-white/55 mb-2">
             Ask AI on your reasons (your answer is unchanged)
           </p>
           <Markdown content={reply} />

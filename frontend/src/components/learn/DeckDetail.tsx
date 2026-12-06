@@ -68,7 +68,7 @@ export function DeckDetail({ deckId, onBack, onStudy }: DeckDetailProps) {
       )}
 
       {status !== "LoadingFirstPage" && results.length === 0 && (
-        <p className="text-sm text-white/45 py-6 text-center">No cards yet. Add one above.</p>
+        <p className="text-sm text-white/55 py-6 text-center">No cards yet. Add one above.</p>
       )}
 
       <ul className="space-y-2">
@@ -82,7 +82,7 @@ export function DeckDetail({ deckId, onBack, onStudy }: DeckDetailProps) {
           Show more cards
         </button>
       )}
-      {status === "LoadingMore" && <p className="text-xs text-white/40 text-center">Loading...</p>}
+      {status === "LoadingMore" && <p className="text-xs text-white/55 text-center">Loading...</p>}
     </div>
   );
 }
@@ -204,7 +204,7 @@ function CardRow({ card }: { card: Doc<"learnCards"> }) {
       <div className="min-w-0 flex-1 grid gap-2 md:grid-cols-2">
         <p className="text-sm text-white/90 whitespace-pre-wrap break-words line-clamp-4">{card.front}</p>
         <p className="text-sm text-white/55 whitespace-pre-wrap break-words line-clamp-4">{card.back}</p>
-        <p className="text-[0.7rem] text-white/35 md:col-span-2">
+        <p className="text-[0.7rem] text-white/55 md:col-span-2">
           {card.srs ? (wait === "now" ? "Due now" : `Due in ${wait}`) : "New"}
           {card.tags && card.tags.length > 0 && ` · ${card.tags.join(" ")}`}
         </p>

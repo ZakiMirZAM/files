@@ -48,7 +48,7 @@ function DiagramBox({
     >
       <span className="block font-medium">{label}</span>
       {rating != null && (
-        <span className="block text-[0.65rem] text-white/40 mt-0.5 font-mono">
+        <span className="block text-[0.65rem] text-white/55 mt-0.5 font-mono">
           {rating}
         </span>
       )}

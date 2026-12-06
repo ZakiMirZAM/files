@@ -126,7 +126,7 @@ export function SignInForm({ onBack }: SignInFormProps) {
           )}
         </button>
 
-        <div className="text-center text-sm text-white/45 pt-2">
+        <div className="text-center text-sm text-white/55 pt-2">
           {flow === "signIn" ? "Don't have an account? " : "Already have an account? "}
           <button
             type="button"
@@ -140,7 +140,7 @@ export function SignInForm({ onBack }: SignInFormProps) {
 
       <div className="flex items-center my-7 animate-fade-up" style={{ animationDelay: "200ms" }}>
         <div className="flex-1 h-px bg-gold/15" />
-        <span className="px-4 text-[0.7rem] uppercase tracking-[0.16em] text-white/30">
+        <span className="px-4 text-[0.7rem] uppercase tracking-[0.16em] text-white/55">
           or
         </span>
         <div className="flex-1 h-px bg-gold/15" />
@@ -162,7 +162,7 @@ export function SignInForm({ onBack }: SignInFormProps) {
         Continue anonymously
       </button>
 
-      <p className="text-[0.7rem] text-white/30 text-center mt-8 leading-relaxed">
+      <p className="text-[0.7rem] text-white/55 text-center mt-8 leading-relaxed">
         By continuing you agree this isn't financial advice. It's an educational tool.
       </p>
     </div>

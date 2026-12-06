@@ -39,7 +39,7 @@ export function DefinitionQuestions({ section, scopeKey, questions, dataContext 
         <h4 className="font-display text-base font-semibold text-gold leading-tight">
           Precise Qualitative Questions
         </h4>
-        <span className="font-mono text-[0.7rem] text-white/35 shrink-0">
+        <span className="font-mono text-[0.7rem] text-white/55 shrink-0">
           {savedMap.size}/{questions.length} answered
         </span>
       </div>

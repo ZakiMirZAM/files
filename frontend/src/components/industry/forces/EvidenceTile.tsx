@@ -16,12 +16,12 @@ export function EvidenceTile({ tile }: EvidenceTileProps) {
       <MetricTerm metric={tile.label} resolve={resolveIndustryDef} asSpan className="text-xs text-white/60 block mb-0.5">
         {tile.label}
       </MetricTerm>
-      <span className={`text-sm font-mono ${isUnavailable ? "text-white/30 italic" : "text-white/90"}`}>
+      <span className={`text-sm font-mono ${isUnavailable ? "text-white/55 italic" : "text-white/90"}`}>
         {tile.value}
         {!isUnavailable && tile.suffix ? ` ${tile.suffix}` : ""}
       </span>
       {tile.percentile && (
-        <span className="block text-[0.65rem] text-white/40 mt-0.5">
+        <span className="block text-[0.65rem] text-white/55 mt-0.5">
           {tile.percentile}
         </span>
       )}

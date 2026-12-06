@@ -28,7 +28,7 @@ export function ValuationCard({ analysis }: ValuationCardProps) {
           <p className="eyebrow mb-2">Valuation + Verdict</p>
           <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
             {analysis.ticker}{" "}
-            <span className="text-white/45 font-normal">
+            <span className="text-white/55 font-normal">
              , <MetricTerm metric="Quality Score" scope="valuation">Quality Score</MetricTerm>
             </span>
           </h2>
@@ -62,7 +62,7 @@ export function ValuationCard({ analysis }: ValuationCardProps) {
           </p>
           <ul className="space-y-2">
             {verdict.strengths.length === 0 ? (
-              <li className="text-sm text-white/40 italic">No strengths met quality thresholds.</li>
+              <li className="text-sm text-white/55 italic">No strengths met quality thresholds.</li>
             ) : (
               verdict.strengths.map((s) => (
                 <li key={s} className="flex items-start gap-2 text-sm text-white/80 leading-snug">
@@ -79,7 +79,7 @@ export function ValuationCard({ analysis }: ValuationCardProps) {
           </p>
           <ul className="space-y-2">
             {verdict.weaknesses.length === 0 ? (
-              <li className="text-sm text-white/40 italic">No flagged weaknesses.</li>
+              <li className="text-sm text-white/55 italic">No flagged weaknesses.</li>
             ) : (
               verdict.weaknesses.map((w) => (
                 <li key={w} className="flex items-start gap-2 text-sm text-white/80 leading-snug">
@@ -123,7 +123,7 @@ function QualityGauge({ score }: { score: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-xl font-semibold text-white">{score.toFixed(0)}</span>
-        <span className="text-[0.65rem] uppercase tracking-wider text-white/40">/ 100</span>
+        <span className="text-[0.65rem] uppercase tracking-wider text-white/55">/ 100</span>
       </div>
     </div>
   );
@@ -162,7 +162,7 @@ function IntrinsicPanel({
   const shownMos = refusal ? null : active?.marginOfSafety ?? mos;
   const mosPct = shownMos != null ? shownMos * 100 : null;
   const mosColor =
-    mosPct === null ? "text-white/40" :
+    mosPct === null ? "text-white/55" :
     mosPct >= 25 ? "text-gain-strong" :
     mosPct >= 0 ? "text-gain" :
     mosPct >= -25 ? "text-gold" :
@@ -186,7 +186,7 @@ function IntrinsicPanel({
             {valuation.modelLabel}
           </MetricTerm>
           {valuation.rationale && valuation.rationale.length > 0 && (
-            <span className="text-white/40"> · {valuation.rationale[0]}</span>
+            <span className="text-white/55"> · {valuation.rationale[0]}</span>
           )}
         </p>
       )}
@@ -220,12 +220,12 @@ function IntrinsicPanel({
           <p className="text-xs text-white/55 leading-snug pt-1">{refusal}</p>
         )}
         {valuation.notApplicableReason && (
-          <p className="text-xs text-white/45 leading-snug pt-1">
+          <p className="text-xs text-white/55 leading-snug pt-1">
             {valuation.notApplicableReason}
           </p>
         )}
         {(discount != null || terminal != null) && (
-          <div className="pt-3 mt-3 border-t border-gold/10 text-[0.7rem] text-white/35 font-mono">
+          <div className="pt-3 mt-3 border-t border-gold/10 text-[0.7rem] text-white/55 font-mono">
             {discount != null && <>Discount {(discount * 100).toFixed(2)}%</>}
             {terminal != null && <> · Terminal {(terminal * 100).toFixed(2)}%</>}
             {horizon != null && horizon > 0 && <> · {horizon}yr explicit</>}
@@ -296,7 +296,7 @@ function CashRow({ rows }: { rows: IndividualAnalysis["cashGeneration"] }) {
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead>
-            <tr className="text-white/40 text-[0.65rem] uppercase tracking-wider">
+            <tr className="text-white/55 text-[0.65rem] uppercase tracking-wider">
               <th className="text-left font-medium pb-2">Year</th>
               <th className="text-right font-medium pb-2"><MetricTerm metric="NOPAT" scope="valuation" /></th>
               <th className="text-right font-medium pb-2"><MetricTerm metric="OCF" scope="valuation" /></th>

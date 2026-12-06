@@ -56,7 +56,7 @@ export function SectorMetricsPanel({
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">{title}</h2>
         </div>
-        <p className="text-xs font-mono text-white/30 text-right">
+        <p className="text-xs font-mono text-white/55 text-right">
           {col["_companies"] ?? "n/a"} companies · FY{col["_year"] ?? ""}
         </p>
       </div>
@@ -70,7 +70,7 @@ export function SectorMetricsPanel({
         >
           <div>
             <p className="label">ROIC − WACC spread</p>
-            <p className="text-xs text-white/45 mt-0.5 max-w-md">
+            <p className="text-xs text-white/55 mt-0.5 max-w-md">
               {spread >= 0
                 ? "Capital employed earns above its cost, growth creates value."
                 : "Returns sit below the cost of capital, growth destroys value."}

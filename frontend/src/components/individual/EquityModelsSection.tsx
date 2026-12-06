@@ -94,7 +94,7 @@ function DdmCard({ ddm, ticker }: { ddm?: DividendDiscount | null; ticker: strin
             <Stat k="g → term" v={`${rate(ddm.growthInitial)}→${rate(ddm.growthTerminal)}`} />
           </div>
           {ddm.buybacksIncluded && ddm.conventionalPayout != null && (
-            <p className="text-xs text-white/45 mb-3 leading-snug">
+            <p className="text-xs text-white/55 mb-3 leading-snug">
               The augmented payout counts buybacks as returned cash
               ({rate(ddm.augmentedPayout)} vs {rate(ddm.conventionalPayout)} on
               dividends alone), aggregated over recent years because buybacks
@@ -164,7 +164,7 @@ function FcfeCard({ fcfe }: { fcfe?: FcfeRegulatory | null }) {
             <Stat k="Reinvest g/ROE" v={rate(fcfe.equityReinvestmentRate)} />
           </div>
           {fcfe.growthSource && (
-            <p className="text-xs text-white/45 mb-3 leading-snug">
+            <p className="text-xs text-white/55 mb-3 leading-snug">
               Growth source: {fcfe.growthSource}.
             </p>
           )}

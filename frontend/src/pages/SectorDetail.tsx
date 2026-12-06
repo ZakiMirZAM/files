@@ -234,7 +234,7 @@ export function SectorDetail() {
               <span className="flex-1 h-px bg-gold/15" />
             </h2>
             {industryMetrics.data.dropped && industryMetrics.data.dropped.length > 0 && (
-              <p className="text-[0.7rem] text-white/30 mb-4">
+              <p className="text-[0.7rem] text-white/55 mb-4">
                 Excluded (&lt;3 large-cap companies): {industryMetrics.data.dropped.join(", ")}
               </p>
             )}

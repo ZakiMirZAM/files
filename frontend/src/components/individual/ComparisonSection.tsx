@@ -121,7 +121,7 @@ function ComparisonTable({ p, company }: { p: SpreadsData; company: string }) {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-[0.7rem] font-mono uppercase tracking-wider text-white/45">
+          <tr className="text-left text-[0.7rem] font-mono uppercase tracking-wider text-white/55">
             <th className="py-2 pr-3">Metric</th>
             <th className="py-2 px-3 text-right">{company}</th>
             <th className="py-2 px-3 text-right">Industry median</th>
@@ -153,7 +153,7 @@ function ComparisonTable({ p, company }: { p: SpreadsData; company: string }) {
                         {m.label}
                       </button>
                       {CONTEXT_MARKER_KEYS.has(k) && (
-                        <span className="block text-[0.65rem] text-white/40">direction depends on context</span>
+                        <span className="block text-[0.65rem] text-white/55">direction depends on context</span>
                       )}
                     </td>
                     <td className="py-1.5 px-3 text-right font-mono tabular-nums text-white/90">{formatSectorValue(m.company, u)}</td>
@@ -201,7 +201,7 @@ function QuestionBox({
                   {q.label && <span className="font-semibold text-white mr-1.5">{q.label}.</span>}
                   {q.text}
                 </p>
-                {q.rowsLine && <p className="mt-1 text-xs text-white/40">Rows: {q.rowsLine}</p>}
+                {q.rowsLine && <p className="mt-1 text-xs text-white/55">Rows: {q.rowsLine}</p>}
                 <button
                   type="button"
                   disabled={!allowed}
@@ -280,7 +280,7 @@ function DeckQuestionField({
 
   return (
     <div className="panel-soft p-5">
-      <p className="text-xs text-white/45 mb-1.5">Look at: {q.lookAt}</p>
+      <p className="text-xs text-white/55 mb-1.5">Look at: {q.lookAt}</p>
       <label htmlFor={`${ticker}-${q.id}`} className="block text-[0.95rem] text-white/85 leading-snug mb-2">
         {q.boundText}
       </label>
@@ -455,7 +455,7 @@ export function ComparisonSection({ ticker, resolvedTicker, companyName, events,
           </p>
         )}
         {p && (
-          <div className="mt-2 space-y-0.5 text-[0.7rem] leading-relaxed text-white/40">
+          <div className="mt-2 space-y-0.5 text-[0.7rem] leading-relaxed text-white/55">
             <p>
               Peers are {companyName} and the {Math.max(0, (p.peerCount ?? 1) - 1)} largest other companies in the industry that report in US dollars. Both medians count {companyName} as one of the firms.
             </p>
@@ -465,7 +465,7 @@ export function ComparisonSection({ ticker, resolvedTicker, companyName, events,
         )}
       </header>
 
-      {state === "loading" && <p className="text-sm text-white/40 font-mono">loading…</p>}
+      {state === "loading" && <p className="text-sm text-white/55 font-mono">loading…</p>}
       {state === "error" && (
         <p className="text-sm text-loss">
           {error}{" "}
@@ -484,8 +484,8 @@ export function ComparisonSection({ ticker, resolvedTicker, companyName, events,
 
           <div>
             <h3 className="font-display text-xl font-semibold text-white mb-3">Question the comparison</h3>
-            {!allowed && <p className="mb-2 text-[0.7rem] text-white/40">{budgetWaitMessage(seconds)}</p>}
-            {gatherFailed && <p className="mb-2 text-[0.7rem] text-white/40">{CONNECT_AI.gatherFailed}</p>}
+            {!allowed && <p className="mb-2 text-[0.7rem] text-white/55">{budgetWaitMessage(seconds)}</p>}
+            {gatherFailed && <p className="mb-2 text-[0.7rem] text-white/55">{CONNECT_AI.gatherFailed}</p>}
             <QuestionBox
               questions={box.filter((q): q is BoundQuestion => !isHidden(q))}
               onAsk={askBox}

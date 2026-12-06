@@ -189,7 +189,7 @@ export function ImportPanel({ onClose, onImported }: ImportPanelProps) {
                       <td className="py-2 pr-3 text-white/60 whitespace-pre-wrap">
                         <Clamp text={c.back} />
                         {c.tags && c.tags.length > 0 && (
-                          <p className="text-[0.7rem] text-white/35 mt-1">{c.tags.join(" ")}</p>
+                          <p className="text-[0.7rem] text-white/55 mt-1">{c.tags.join(" ")}</p>
                         )}
                       </td>
                     </tr>
@@ -197,7 +197,7 @@ export function ImportPanel({ onClose, onImported }: ImportPanelProps) {
                 </tbody>
               </table>
               {cards.length > PREVIEW_ROWS && (
-                <p className="text-xs text-white/40 mt-2">
+                <p className="text-xs text-white/55 mt-2">
                   Showing the first {PREVIEW_ROWS} of {cards.length.toLocaleString()}.
                 </p>
               )}
@@ -263,5 +263,5 @@ function ColumnSelect({
 
 function Clamp({ text }: { text: string }) {
   const short = text.length > 240 ? `${text.slice(0, 240)}...` : text;
-  return <>{short || <span className="text-white/30">(empty)</span>}</>;
+  return <>{short || <span className="text-white/55">(empty)</span>}</>;
 }

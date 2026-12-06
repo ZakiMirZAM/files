@@ -415,7 +415,7 @@ export function AiPanel() {
             <h3 className="flex-1 min-w-0 font-display text-base font-semibold text-white leading-tight truncate">
               {req?.title ?? "AI"}
             </h3>
-            <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/30 shrink-0">
+            <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/55 shrink-0">
               {req?.mode === "explain" ? "Explain" : isChat ? "Chat" : "Answer"}
             </span>
             <div
@@ -432,7 +432,7 @@ export function AiPanel() {
                   title={m === "opus" ? "Opus 5.5: deeper answers" : "Haiku 5.5: faster answers"}
                   className={cn(
                     "px-2 py-1 transition-colors",
-                    aiModel === m ? "bg-gold/15 text-gold" : "text-white/45 hover:text-white/80",
+                    aiModel === m ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/80",
                   )}
                 >
                   {m === "opus" ? "Opus" : "Haiku"}
@@ -491,7 +491,7 @@ export function AiPanel() {
 
           <div ref={scrollRef} className={cn("flex-1 overflow-y-auto px-4 py-4", isChat && "hidden")}>
             {status === "loading" && (
-              <div className="flex items-center gap-2.5 text-sm text-white/45 font-mono py-6">
+              <div className="flex items-center gap-2.5 text-sm text-white/55 font-mono py-6">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 {gathering
                   ? CONNECT_AI.gathering
@@ -517,10 +517,10 @@ export function AiPanel() {
             {status === "done" && result && (
               <div className="space-y-5">
                 {((fromCache && savedAt != null) || (AI_VERIFY_UI && !!result.verification)) && (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.7rem] font-mono text-white/35">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.7rem] font-mono text-white/55">
                     {fromCache && savedAt != null && (
                       <span className="inline-flex items-center gap-1.5">
-                        <Save className="w-3 h-3 text-gold/50" />
+                        <Save className="w-3 h-3 text-gold/70" />
                         Saved · {new Date(savedAt).toLocaleString()}
                       </span>
                     )}

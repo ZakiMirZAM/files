@@ -16,7 +16,7 @@ const SEV_STYLE: Record<CreditSeverity, string> = {
   good: "text-gain border-gain/25 bg-gain-ghost",
   warn: "text-gold border-gold/40 bg-gold/10",
   bad: "text-loss-strong border-loss/40 bg-loss-ghost",
-  na: "text-white/45 border-white/10 bg-white/[0.03]",
+  na: "text-white/55 border-white/10 bg-white/[0.03]",
 };
 
 const SEV_LABEL: Record<CreditSeverity, string> = {
@@ -81,7 +81,7 @@ export function CreditAnalysisSection({ credit }: CreditAnalysisSectionProps) {
             />
             <p className="text-2xl font-mono font-semibold text-white tabular-nums">
               {summary.score.toFixed(0)}
-              <span className="text-sm text-white/40"> / 100</span>
+              <span className="text-sm text-white/55"> / 100</span>
               <span className="text-sm uppercase tracking-wider ml-2">{summary.band}</span>
             </p>
             <p className="text-sm leading-snug mt-1">{summary.headline}</p>
@@ -184,7 +184,7 @@ function CreditMetricCard({ m }: { m: CreditMetricItem }) {
         </span>
       </div>
       <p className="text-xl font-mono font-semibold text-white tabular-nums">{fmt(m.value, m.unit)}</p>
-      <p className="text-[0.68rem] font-mono text-white/35 mt-0.5">
+      <p className="text-[0.68rem] font-mono text-white/55 mt-0.5">
         target {cmp} {m.unit === "x" ? `${m.threshold}x` : m.threshold}
       </p>
     </div>

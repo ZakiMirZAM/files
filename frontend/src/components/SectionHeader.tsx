@@ -11,10 +11,10 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ eyebrow, title, actions }: SectionHeaderProps) {
   return (
-    <header className="mb-10 flex flex-wrap items-end justify-between gap-6">
-      <div className="max-w-3xl animate-fade-up">
-        <p className="eyebrow mb-3">{eyebrow}</p>
-        <h1 className="font-display text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.05]">
+    <header className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-gold/15 pb-3">
+      <div className="max-w-3xl">
+        <p className="eyebrow mb-1">{eyebrow}</p>
+        <h1 className="font-display text-2xl font-semibold text-white tracking-tight leading-tight">
           {title}
         </h1>
       </div>

@@ -69,7 +69,7 @@ export function TreasuryYieldsSection({
             <h3 className="font-display text-lg md:text-xl font-semibold text-white leading-tight truncate group-hover:text-gold/90 transition-colors">
               Treasury Yields
             </h3>
-            <p className="text-[0.7rem] uppercase tracking-wider font-mono mt-0.5 text-white/40">
+            <p className="text-[0.7rem] uppercase tracking-wider font-mono mt-0.5 text-white/55">
               {selected.frequency} · {list.length} maturities · as of{" "}
               {selected.trend[selected.trend.length - 1].period.slice(0, 7)}
             </p>
@@ -81,7 +81,7 @@ export function TreasuryYieldsSection({
           </span>
           <ChevronDown
             className={cn(
-              "w-5 h-5 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+              "w-5 h-5 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
               open && "rotate-180",
             )}
           />
@@ -92,7 +92,7 @@ export function TreasuryYieldsSection({
           onClick={() => openDefinition(ECON_PANEL_OFFSET + number)}
           aria-label="Read the Treasury Yields definition"
           title="Definition"
-          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/45 hover:text-gold"
+          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
         >
           <BookOpen className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Define</span>
@@ -117,7 +117,7 @@ export function TreasuryYieldsSection({
                   title={m.name}
                   className={cn(
                     "px-3 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15 first:border-l-0",
-                    isActive ? "bg-gold/15 text-gold" : "text-white/40 hover:text-white/70",
+                    isActive ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
                   {MATURITY_LABEL[m.name] ?? m.name}

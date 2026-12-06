@@ -65,7 +65,7 @@ export function StageToggle({
               {isRecommended && (
                 <span className={cn(
                   "ml-1.5 text-[0.6rem] uppercase tracking-wide",
-                  isActive ? "text-gold/80" : "text-white/35",
+                  isActive ? "text-gold/80" : "text-white/55",
                 )}>
                   Recommended
                 </span>
@@ -79,7 +79,7 @@ export function StageToggle({
         <p className="text-xs text-white/50 leading-snug">
           {activeVariant.accuracyNote}
           {active !== recommended && (
-            <span className="text-white/35">
+            <span className="text-white/55">
               {" "}Scores and the verdict stay on the recommended structure; this
               view is a lens.
             </span>

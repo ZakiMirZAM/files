@@ -50,13 +50,13 @@ export function DupontSection({ dupont: d }: DupontSectionProps) {
           {FACTORS.map((f, i) => (
             <div key={f.key} className="flex items-center gap-2">
               <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5 min-w-[112px]">
-                <p className="text-[0.65rem] uppercase tracking-wider text-white/40">
+                <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
                   <MetricTerm metric={f.label} scope="dupont" />
                 </p>
                 <p className="font-mono text-lg text-white/90 leading-tight mt-0.5">{fmt(f.key, f.kind)}</p>
-                <p className="text-[0.65rem] font-mono text-white/35 mt-0.5">{f.sub}</p>
+                <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">{f.sub}</p>
               </div>
-              <span className="text-gold/60 font-mono text-lg">{i < FACTORS.length - 1 ? "×" : "="}</span>
+              <span className="text-gold/70 font-mono text-lg">{i < FACTORS.length - 1 ? "×" : "="}</span>
             </div>
           ))}
           <div className="rounded-sm border border-gold/40 bg-gold/10 px-3 py-2.5 min-w-[112px]">
@@ -64,7 +64,7 @@ export function DupontSection({ dupont: d }: DupontSectionProps) {
               <MetricTerm metric="ROE" scope="dupont" />
             </p>
             <p className="font-mono text-lg text-gold leading-tight mt-0.5">{pct(d.roe)}</p>
-            <p className="text-[0.65rem] font-mono text-white/35 mt-0.5">NI / Avg Equity</p>
+            <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">NI / Avg Equity</p>
           </div>
         </div>
 
@@ -74,11 +74,11 @@ export function DupontSection({ dupont: d }: DupontSectionProps) {
             {d.reconciles ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
             product {mult(d.product, 3)} {d.reconciles ? "= " : "≈ "} ROE {pct(d.roe)}
           </span>
-          <span className="text-white/45 font-mono">
+          <span className="text-white/55 font-mono">
             Net margin (Tax × Interest × EBIT Margin) = {pct(d.netMargin)}
           </span>
           {d.roeReported != null && (
-            <span className="text-white/40 font-mono" title="Stored ROE uses period-end equity; the decomposition uses average equity.">
+            <span className="text-white/55 font-mono" title="Stored ROE uses period-end equity; the decomposition uses average equity.">
               reported ROE (period-end equity) = {pct(d.roeReported)}
             </span>
           )}

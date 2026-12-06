@@ -37,7 +37,7 @@ function CardShell({
 function Tile({ label, value, hi }: { label: string; value: string; hi?: boolean }) {
   return (
     <div className={cn("rounded-sm px-2.5 py-2 border", hi ? "border-gold/40 bg-gold/[0.06]" : "border-gold/10 bg-white/[0.015]")}>
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/40"><MetricTerm metric={label} asSpan /></p>
+      <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric={label} asSpan /></p>
       <p className={cn("font-mono text-[0.9rem] mt-0.5", hi ? "text-gold" : "text-white/85")}>{value}</p>
     </div>
   );
@@ -96,7 +96,7 @@ export function ValueLensesSection({ epv, tobinsQ, ownerEarnings }: ValueLensesS
                 </div>
                 {tobinsQ.trend && tobinsQ.trend.length > 1 && (
                   <div className="mt-3">
-                    <p className="text-[0.65rem] uppercase tracking-wider text-white/40 mb-1.5">History</p>
+                    <p className="text-[0.65rem] uppercase tracking-wider text-white/55 mb-1.5">History</p>
                     <div className="flex items-end gap-1 h-14">
                       {tobinsQ.trend.slice(-10).map((t) => {
                         const max = Math.max(...tobinsQ.trend!.slice(-10).map((x) => x.q), 1);
@@ -110,7 +110,7 @@ export function ValueLensesSection({ epv, tobinsQ, ownerEarnings }: ValueLensesS
                         );
                       })}
                     </div>
-                    <div className="flex justify-between text-[0.6rem] font-mono text-white/35 mt-1">
+                    <div className="flex justify-between text-[0.6rem] font-mono text-white/55 mt-1">
                       <span>{tobinsQ.trend.slice(-10)[0]?.year}</span>
                       <span>{tobinsQ.trend[tobinsQ.trend.length - 1]?.year}</span>
                     </div>
@@ -137,10 +137,10 @@ export function ValueLensesSection({ epv, tobinsQ, ownerEarnings }: ValueLensesS
                   <Tile label="Growth capex" value={money(ownerEarnings.growthCapex)} />
                 </div>
                 <dl className="mt-3 space-y-1 text-[0.75rem] font-mono text-white/55">
-                  <div className="flex justify-between"><dt className="text-white/45">Net income</dt><dd>{money(ownerEarnings.netIncome)}</dd></div>
-                  <div className="flex justify-between"><dt className="text-white/45">+ D&amp;A</dt><dd>{money(ownerEarnings.depreciationAmortization)}</dd></div>
-                  <div className="flex justify-between"><dt className="text-white/45">− upkeep capex (est.)</dt><dd>{money(ownerEarnings.maintenanceCapexProxy)}</dd></div>
-                  <div className="flex justify-between"><dt className="text-white/45">± working capital</dt><dd>{money(ownerEarnings.workingCapitalChange)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-white/55">Net income</dt><dd>{money(ownerEarnings.netIncome)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-white/55">+ D&amp;A</dt><dd>{money(ownerEarnings.depreciationAmortization)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-white/55">− upkeep capex (est.)</dt><dd>{money(ownerEarnings.maintenanceCapexProxy)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-white/55">± working capital</dt><dd>{money(ownerEarnings.workingCapitalChange)}</dd></div>
                 </dl>
                 {ownerEarnings.lookThroughFlag && (
                   <p className="text-[0.72rem] text-gold/80 mt-2.5">Look-through earnings flag</p>

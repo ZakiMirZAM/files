@@ -43,7 +43,7 @@ function Deck({ group, header, isOpen, onToggle, industry }: DeckProps) {
       >
         <ChevronDown
           className={cn(
-            "w-4 h-4 text-white/40 shrink-0 mt-0.5 transition-transform duration-200 group-hover:text-gold",
+            "w-4 h-4 text-white/55 shrink-0 mt-0.5 transition-transform duration-200 group-hover:text-gold",
             isOpen && "rotate-180 text-gold",
           )}
         />

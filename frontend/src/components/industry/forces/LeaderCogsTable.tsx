@@ -60,13 +60,13 @@ export function LeaderCogsTable({ leaders }: LeaderCogsTableProps) {
     <div className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-2.5 space-y-2">
       <p className="text-xs text-white/60">{LEADER_COGS_TITLE}</p>
       {rows.length === 0 ? (
-        <p className="text-xs text-white/35 italic">{LEADER_COGS_EMPTY}</p>
+        <p className="text-xs text-white/55 italic">{LEADER_COGS_EMPTY}</p>
       ) : (
         <>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[0.65rem] uppercase tracking-wider text-white/35">
+                <tr className="text-left text-[0.65rem] uppercase tracking-wider text-white/55">
                   <th scope="col" className="py-1 pr-3 font-normal">{LEADER_COGS_COLUMNS.company}</th>
                   <th scope="col" className="py-1 pr-3 font-normal text-right">{LEADER_COGS_COLUMNS.first}</th>
                   <th scope="col" className="py-1 pr-3 font-normal text-right">{LEADER_COGS_COLUMNS.last}</th>
@@ -83,7 +83,7 @@ export function LeaderCogsTable({ leaders }: LeaderCogsTableProps) {
                       >
                         {row.ticker}
                       </Link>
-                      <span className="text-white/40 ml-2 hidden sm:inline">{row.name}</span>
+                      <span className="text-white/55 ml-2 hidden sm:inline">{row.name}</span>
                     </th>
                     <td className="py-1.5 pr-3 text-right font-mono text-white/70">
                       {row.firstYear != null ? `${row.firstYear}: ` : ""}
@@ -106,7 +106,7 @@ export function LeaderCogsTable({ leaders }: LeaderCogsTableProps) {
               </tbody>
             </table>
           </div>
-          <p className="text-[0.65rem] text-white/35 leading-relaxed">{LEADER_COGS_NOTE}</p>
+          <p className="text-[0.65rem] text-white/55 leading-relaxed">{LEADER_COGS_NOTE}</p>
         </>
       )}
     </div>

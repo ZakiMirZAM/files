@@ -49,7 +49,7 @@ function IndustryPicker({
   const filtered = options.filter((o) => o.name !== excludeName);
   return (
     <label className="flex-1 min-w-[220px] space-y-1.5">
-      <span className="text-[0.7rem] uppercase tracking-wider text-white/45">{label}</span>
+      <span className="text-[0.7rem] uppercase tracking-wider text-white/55">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -239,7 +239,7 @@ export function ValueSystemSection({
 
       <div className="flex flex-wrap gap-4">
         {!options ? (
-          <span className="inline-flex items-center gap-2 text-sm text-white/45">
+          <span className="inline-flex items-center gap-2 text-sm text-white/55">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading industries…
           </span>
         ) : (
@@ -267,16 +267,16 @@ export function ValueSystemSection({
           <table className="w-full text-sm">
             <thead>
               <tr>
-                <th scope="col" className="text-left py-2 pr-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+                <th scope="col" className="text-left py-2 pr-3 text-[0.68rem] uppercase tracking-wider text-white/55">
                   Metric
                 </th>
-                <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+                <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
                   {supplier?.industry ?? "Supplier"}
                 </th>
                 <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-gold/80">
                   {industry} ({VALUE_SYSTEM_COPY.focalTag})
                 </th>
-                <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/40">
+                <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
                   {buyer?.industry ?? "Buyer"}
                 </th>
               </tr>
@@ -324,7 +324,7 @@ export function ValueSystemSection({
 
       {focal && (
         <div>
-          <p className="text-[0.7rem] uppercase tracking-wider text-white/40 mb-2">
+          <p className="text-[0.7rem] uppercase tracking-wider text-white/55 mb-2">
             <MetricTerm metric="Days payable" asSpan>
               Days payable
             </MetricTerm>{" "}

@@ -523,14 +523,14 @@ export function AiChat({ active, companion = false, tutorSeed, persist }: AiChat
     <div className={cn("flex-1 min-h-0 flex flex-col", !active && "hidden")}>
       <div ref={logRef} role="log" aria-live="polite" className="flex-1 overflow-y-auto px-4 py-4 space-y-6">
         {switching && (
-          <div className="flex items-center gap-2.5 text-sm text-white/45 font-mono">
+          <div className="flex items-center gap-2.5 text-sm text-white/55 font-mono">
             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             Opening the chat…
           </div>
         )}
 
         {!switching && messages.length === 0 && (
-          <p className="text-sm text-white/45 leading-relaxed">
+          <p className="text-sm text-white/55 leading-relaxed">
             {tutor
               ? "Tutor mode. Name a topic (for example \"tutor me on WACC\"). The tutor first asks a few questions, one at a time, to find your level, then teaches by questions and tracks each subskill from 0 to 5. Type \"show progress\" at any time, or \"just tell me\" for a direct answer."
               : companion
@@ -552,7 +552,7 @@ export function AiChat({ active, companion = false, tutorSeed, persist }: AiChat
             </p>
 
             {m.status === "loading" && (
-              <div className="flex items-center gap-2.5 text-sm text-white/45 font-mono">
+              <div className="flex items-center gap-2.5 text-sm text-white/55 font-mono">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 {m.bookName ? `Reading ${m.bookName}…` : "Researching the vault and web…"}
               </div>
@@ -575,7 +575,7 @@ export function AiChat({ active, companion = false, tutorSeed, persist }: AiChat
               <>
                 <Markdown content={m.answer} />
                 {persist && (
-                <div className="flex flex-wrap items-center gap-3 text-[0.7rem] text-white/40">
+                <div className="flex flex-wrap items-center gap-3 text-[0.7rem] text-white/55">
                   <button type="button" onClick={() => copy(m)} className="inline-flex items-center gap-1 hover:text-white/75" title="Copy the answer">
                     {copied === m.id ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                     {copied === m.id ? "Copied" : "Copy"}
@@ -635,7 +635,7 @@ export function AiChat({ active, companion = false, tutorSeed, persist }: AiChat
             onChange={setBook}
           />
         )}
-        {!usesBooks && seconds > 0 && <p className="text-[0.7rem] text-white/45">{budgetWaitMessage(seconds)}</p>}
+        {!usesBooks && seconds > 0 && <p className="text-[0.7rem] text-white/55">{budgetWaitMessage(seconds)}</p>}
         {suggestions.length > 0 && (
           <ul role="listbox" aria-label="Books" className="max-h-56 overflow-y-auto rounded-sm border border-gold/20 bg-ink-800">
             {suggestions.map((b, i) => (
@@ -703,7 +703,7 @@ export function AiChat({ active, companion = false, tutorSeed, persist }: AiChat
               type="button"
               onClick={newChat}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 text-[0.7rem] text-white/40 hover:text-white/70 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 text-[0.7rem] text-white/55 hover:text-white/70 disabled:opacity-40"
             >
               {persist ? <Plus className="w-3 h-3" /> : <Trash2 className="w-3 h-3" />} New chat
             </button>

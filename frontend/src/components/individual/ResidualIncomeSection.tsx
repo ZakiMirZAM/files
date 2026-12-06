@@ -136,7 +136,7 @@ export function ResidualIncomeSection({ residualIncome: ri }: ResidualIncomeSect
               </table>
             </div>
           ) : (
-            <p className="text-sm text-white/45">No projection rows.</p>
+            <p className="text-sm text-white/55">No projection rows.</p>
           )}
         </div>
       </div>

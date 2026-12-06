@@ -46,7 +46,7 @@ export function PublicGuide() {
         <GuideContent />
 
         <div className="mt-16 pt-8 border-t border-gold/10 flex items-center justify-between gap-4 flex-wrap">
-          <p className="text-sm text-white/45">Ready to try it for yourself?</p>
+          <p className="text-sm text-white/55">Ready to try it for yourself?</p>
           <Link to="/auth" className="btn-gold">
             Get started
           </Link>

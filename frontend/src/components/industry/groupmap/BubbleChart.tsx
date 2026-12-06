@@ -98,7 +98,7 @@ function GroupMapTooltip({ active, payload, xLabel, yLabel }: TooltipContentProp
   return (
     <div className="rounded-md border border-gold/25 bg-[#10131f] px-3 py-2 text-xs shadow-lg space-y-0.5 max-w-[220px]">
       <p className="font-mono font-semibold text-white/90">
-        {p.ticker} <span className="text-white/40 font-normal">{p.name}</span>
+        {p.ticker} <span className="text-white/55 font-normal">{p.name}</span>
       </p>
       <p className="text-white/60">
         {xLabel}: {pctFromFraction(p.x)}%

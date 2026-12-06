@@ -203,12 +203,12 @@ export function TestBuilder({ onCreated }: TestBuilderProps) {
               </option>
             ))}
           </select>
-          {decks && decks.length === 0 && <span className="text-xs text-white/45 block">You have no decks yet.</span>}
+          {decks && decks.length === 0 && <span className="text-xs text-white/55 block">You have no decks yet.</span>}
           {deckId && deckCards && deckCards.length === 0 && (
-            <span className="text-xs text-white/45 block">This deck has no cards.</span>
+            <span className="text-xs text-white/55 block">This deck has no cards.</span>
           )}
           {deckCards && deckCards.length >= 400 && (
-            <span className="text-xs text-white/45 block">The test uses the first 400 cards of this deck.</span>
+            <span className="text-xs text-white/55 block">The test uses the first 400 cards of this deck.</span>
           )}
         </label>
       )}
@@ -237,7 +237,7 @@ export function TestBuilder({ onCreated }: TestBuilderProps) {
           />
           <span>
             Socratic questions
-            <span className="block text-xs text-white/45">
+            <span className="block text-xs text-white/55">
               The questions ask you to predict, explain why, find the flaw in a claim, or apply an idea to a new case.
             </span>
           </span>

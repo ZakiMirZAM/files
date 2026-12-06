@@ -71,7 +71,7 @@ export function RivalMovesSection({ ticker, companyName }: RivalMovesSectionProp
         {members.length ? (
           <table className="w-full text-sm max-w-xl">
             <thead>
-              <tr className="text-[0.65rem] uppercase tracking-wider text-white/40">
+              <tr className="text-[0.65rem] uppercase tracking-wider text-white/55">
                 <th scope="col" className="text-left font-normal pb-2">Company</th>
                 <th scope="col" className="text-right font-normal pb-2">Share of industry revenue</th>
               </tr>
@@ -88,11 +88,11 @@ export function RivalMovesSection({ ticker, companyName }: RivalMovesSectionProp
             </tbody>
           </table>
         ) : (
-          <p className="text-sm text-white/45">
+          <p className="text-sm text-white/55">
             No strategic group on file for {companyName}. Name the rivals you know from the Peer Ranking table above.
           </p>
         )}
-        <p className="text-[0.72rem] font-mono text-white/40 pt-3">
+        <p className="text-[0.72rem] font-mono text-white/55 pt-3">
           Listed companies in the same strategic group, largest revenue first. Rivals from other industries are not
           listed; add them in your answers.
         </p>

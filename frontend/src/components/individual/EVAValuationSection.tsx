@@ -126,12 +126,12 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
                 <div key={form.label} className="flex items-baseline justify-between gap-3">
                   <span className="text-white/55 text-xs leading-snug">{form.label}</span>
                   <span className="font-mono text-white/85 whitespace-nowrap">
-                    {money(form.mva)} <span className="text-white/35">·</span> {perShare(form.ps)}
+                    {money(form.mva)} <span className="text-white/55">·</span> {perShare(form.ps)}
                   </span>
                 </div>
               ))}
             </div>
-            <p className="text-[0.75rem] font-mono text-white/40 mt-3">
+            <p className="text-[0.75rem] font-mono text-white/55 mt-3">
               Cross-check vs FCFF DCF: <span className="text-white/70">{perShare(f.intrinsicPerShare)}</span>
             </p>
           </div>
@@ -178,7 +178,7 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
               </tbody>
             </table>
           </div>
-          <p className="text-[0.72rem] text-white/40 mt-3 font-mono">
+          <p className="text-[0.72rem] text-white/55 mt-3 font-mono">
             <MetricTerm metric="Terminal EVA" asSpan /> {money(eva.terminalEva)} · PV {money(eva.pvTerminalEva)} ·{" "}
             <MetricTerm metric="MVA" asSpan /> {money(eva.mva)}
           </p>
@@ -200,7 +200,7 @@ function EvNopatCard({ ev }: { ev: EvNopat }) {
         <BridgeRow label="Justified EV / NOPAT" value={x(ev.justified)} />
         <BridgeRow label="Actual ÷ justified" value={x(ev.actualToJustified)} strong />
       </dl>
-      <p className="text-[0.75rem] font-mono text-white/40 mt-3 leading-relaxed">
+      <p className="text-[0.75rem] font-mono text-white/55 mt-3 leading-relaxed">
         (1 − {rate(ev.growth)} ÷ {rate(ev.roic)}) × (1 + {rate(ev.growth)}) ÷ ({rate(ev.wacc)} − {rate(ev.growth)})
       </p>
       <p className="text-[0.75rem] text-white/55 mt-1">Below 1 means cheap.</p>

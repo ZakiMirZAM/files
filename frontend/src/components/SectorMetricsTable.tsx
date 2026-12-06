@@ -92,7 +92,7 @@ export function SectorMetricsTable({
                     ) : (
                       <span className="block text-[0.72rem] font-semibold text-white/85 leading-tight">{s}</span>
                     )}
-                    <span className="block text-[0.65rem] font-mono text-white/30 mt-0.5">
+                    <span className="block text-[0.65rem] font-mono text-white/55 mt-0.5">
                       {/* Single-company columns (the comparative matrix) show just the year. */}
                       {col?.["_companies"] === 1
                         ? `FY ${col?.["_year"] ?? ""}`
@@ -197,7 +197,7 @@ export function SectorMetricsTable({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-end px-4 py-3 border-t border-gold/10 text-[0.68rem] text-white/35">
+      <div className="flex items-center justify-end px-4 py-3 border-t border-gold/10 text-[0.68rem] text-white/55">
         <span className="font-mono">as of {data.asOf}</span>
       </div>
     </div>

@@ -105,7 +105,7 @@ export function HelpBadge({ topic, label, className }: HelpBadgeProps) {
         aria-expanded={open}
         aria-controls={dialogId}
         className={cn(
-          "inline-flex items-center justify-center w-7 h-7 rounded-full text-white/40 hover:text-gold transition-colors align-middle",
+          "inline-flex items-center justify-center w-7 h-7 rounded-full text-white/55 hover:text-gold transition-colors align-middle",
           className,
         )}
       >
@@ -138,7 +138,7 @@ export function HelpBadge({ topic, label, className }: HelpBadgeProps) {
                 type="button"
                 onClick={close}
                 aria-label="Close help"
-                className="-mt-0.5 -mr-1 p-1 rounded-sm text-white/45 hover:text-gold transition-colors"
+                className="-mt-0.5 -mr-1 p-1 rounded-sm text-white/55 hover:text-gold transition-colors"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>

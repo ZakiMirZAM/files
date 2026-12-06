@@ -38,7 +38,7 @@ export function EarningsBridgeSection({ data, ticker, companyName }: EarningsBri
       <header className="mb-5">
         <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Earnings Bridge</h2>
         {data.periodEnd && (
-          <p className="text-[0.7rem] font-mono text-white/40 mt-1.5">10-K period ending {data.periodEnd}</p>
+          <p className="text-[0.7rem] font-mono text-white/55 mt-1.5">10-K period ending {data.periodEnd}</p>
         )}
         <DefinitionLink number={530} prominent className="mt-3">How earnings normalization works</DefinitionLink>
       </header>
@@ -70,7 +70,7 @@ export function EarningsBridgeSection({ data, ticker, companyName }: EarningsBri
           })}
         </dl>
         {data.operatingLeasePV != null && (
-          <p className="text-[0.72rem] font-mono text-white/40 mt-3">
+          <p className="text-[0.72rem] font-mono text-white/55 mt-3">
             <MetricTerm metric="Operating Leases as Debt" asSpan>
               Operating-lease liability
             </MetricTerm>

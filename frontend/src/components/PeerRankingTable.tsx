@@ -258,7 +258,7 @@ export function PeerRankingTable({
             aria-label="Minimum market cap in billions"
             className="w-16 bg-transparent px-2 py-1 text-sm text-white/85 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
-          <span className="px-2 py-1 text-xs text-white/40 font-mono border-l border-gold/15">
+          <span className="px-2 py-1 text-xs text-white/55 font-mono border-l border-gold/15">
             {PEER_RANKING.billions}
           </span>
         </span>
@@ -285,7 +285,7 @@ export function PeerRankingTable({
               >
                 <ChevronDown
                   className={cn(
-                    "w-4 h-4 text-white/40 shrink-0 transition-transform duration-200 group-hover:text-gold",
+                    "w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
                     open && "rotate-180 text-gold",
                   )}
                 />
@@ -306,12 +306,12 @@ export function PeerRankingTable({
         {expanded && (
           <>
             {notRanked && (
-              <p className="text-[0.75rem] text-white/45 mb-3">{PEER_RANKING.notRanked}</p>
+              <p className="text-[0.75rem] text-white/55 mb-3">{PEER_RANKING.notRanked}</p>
             )}
             {status === "error" ? (
               <PanelLoadError what={WHAT} onRetry={retry} />
             ) : status === "empty" ? (
-              <p className="text-[0.8rem] text-white/45">{PEER_RANKING.noneAfterFilters}</p>
+              <p className="text-[0.8rem] text-white/55">{PEER_RANKING.noneAfterFilters}</p>
             ) : view ? (
               <CompanyScorecardTable
                 data={view}

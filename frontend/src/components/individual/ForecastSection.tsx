@@ -413,7 +413,7 @@ function ForecastView({
               <p className="text-xs text-white/55 leading-snug pt-1">{priceRefusal}</p>
             )}
             {sgLens && (
-              <p className="text-xs text-white/45 leading-snug pt-1">
+              <p className="text-xs text-white/55 leading-snug pt-1">
                 The value per share is at the risk-free stable growth; the lines
                 above it stay at the default stable growth.
               </p>
@@ -667,7 +667,7 @@ function GrowthUsedPanel({
         </div>
       )}
       {alts?.rf && choice === "rf" && !lensApplies && (
-        <p className="text-xs text-white/40 leading-snug">
+        <p className="text-xs text-white/55 leading-snug">
           This choice changes the value on the recommended structure only.
         </p>
       )}

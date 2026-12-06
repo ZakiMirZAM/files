@@ -243,7 +243,7 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
                     {String(def.number).padStart(3, "0")}
                   </span>
                 )}
-                <BookOpen className="w-4 h-4 text-gold/60 shrink-0" />
+                <BookOpen className="w-4 h-4 text-gold/70 shrink-0" />
                 <h3 className="flex-1 min-w-0 font-display text-base font-semibold text-white leading-tight truncate">
                   {title}
                 </h3>
@@ -322,7 +322,7 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
                         max={benchMax}
                       />
                     </div>
-                    <p className="mt-2.5 text-[0.65rem] leading-relaxed text-white/35">
+                    <p className="mt-2.5 text-[0.65rem] leading-relaxed text-white/55">
                       Group values are market-cap-weighted averages of each company's most
                       recent fiscal year, from the sector and industry scorecards.
                     </p>
@@ -348,7 +348,7 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
                     </dl>
                     )}
                     {calculation.note && !calculation.tree && (
-                      <p className="mt-2.5 text-[0.65rem] leading-relaxed text-white/35">{calculation.note}</p>
+                      <p className="mt-2.5 text-[0.65rem] leading-relaxed text-white/55">{calculation.note}</p>
                     )}
                   </div>
                 )}
@@ -359,7 +359,7 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
                     Could not load this definition. Check your connection and reopen to retry.
                   </p>
                 ) : def && markdown === null ? (
-                  <p className="text-sm text-white/40 font-mono py-3">loading definition…</p>
+                  <p className="text-sm text-white/55 font-mono py-3">loading definition…</p>
                 ) : markdown !== null ? (
                   split && questionScope && split.questions.length > 0 ? (
                     <>

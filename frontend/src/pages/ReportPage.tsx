@@ -145,7 +145,7 @@ export function ReportPage() {
         <p className="eyebrow">{REPORT_PICKER.eyebrow}</p>
         <div className="flex items-center gap-3 flex-wrap">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/30" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/55" />
             <input
               className="field field-mono uppercase pl-9 text-sm py-2 w-40"
               placeholder={REPORT_PICKER.placeholder}
@@ -212,16 +212,16 @@ export function ReportPage() {
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
             <span className="text-white/70">
-              <span className="text-white/40">Risk:</span>{" "}
+              <span className="text-white/55">Risk:</span>{" "}
               <span className="font-mono">{policy.riskTolerance}</span>
             </span>
             <span className="text-white/70">
-              <span className="text-white/40">Horizon:</span>{" "}
+              <span className="text-white/55">Horizon:</span>{" "}
               <span className="font-mono">{policy.horizonYears} years</span>
             </span>
             {policy.liquidityNeeds && (
               <span className="text-white/70">
-                <span className="text-white/40">Liquidity:</span> {policy.liquidityNeeds}
+                <span className="text-white/55">Liquidity:</span> {policy.liquidityNeeds}
               </span>
             )}
           </div>
@@ -229,11 +229,11 @@ export function ReportPage() {
             <p className="text-sm text-white/60 mt-2 max-w-3xl">{policy.objectives}</p>
           )}
           {policy.constraints && (
-            <p className="text-[0.8rem] text-white/45 mt-1.5 max-w-3xl">
+            <p className="text-[0.8rem] text-white/55 mt-1.5 max-w-3xl">
               Constraints: {policy.constraints}
             </p>
           )}
-          <p className="text-[0.72rem] leading-6 text-white/40 mt-2.5 pt-2.5 border-t border-gold/10">
+          <p className="text-[0.72rem] leading-6 text-white/55 mt-2.5 pt-2.5 border-t border-gold/10">
             Judge every answer below against this policy. A stock can pass every test on its own
             merits and still fail yours.
           </p>

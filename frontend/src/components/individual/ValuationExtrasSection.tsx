@@ -54,7 +54,7 @@ function AnchorsCard({ a }: { a: ValuationAnchors }) {
           <span className="text-white/55 text-xs">Passes net-net test</span>
           <span className={cn(
             "font-mono text-xs px-2 py-0.5 rounded-sm border",
-            a.passesNetNetTest == null ? "text-white/40 border-white/10"
+            a.passesNetNetTest == null ? "text-white/55 border-white/10"
             : a.passesNetNetTest ? "text-gain-strong border-gain/40 bg-gain-ghost"
             : "text-white/55 border-white/10",
           )}>

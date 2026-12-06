@@ -24,16 +24,16 @@ export function TestsTab() {
       <section className="space-y-2">
         <p className="label">Your tests</p>
         {tests === undefined ? (
-          <p className="text-sm text-white/45">Loading</p>
+          <p className="text-sm text-white/55">Loading</p>
         ) : tests.length === 0 ? (
-          <p className="text-sm text-white/45">No tests yet. Make one above.</p>
+          <p className="text-sm text-white/55">No tests yet. Make one above.</p>
         ) : (
           <ul className="space-y-2">
             {tests.map((t) => (
               <li key={t._id} className="panel-soft p-3 flex flex-wrap items-center gap-3">
                 <button type="button" className="flex-1 min-w-[12rem] text-left" onClick={() => setOpenId(t._id)}>
                   <span className="block text-sm font-medium text-white">{t.title}</span>
-                  <span className="block text-xs text-white/45 mt-0.5">
+                  <span className="block text-xs text-white/55 mt-0.5">
                     {t.mc} multiple choice · {t.short} short answer · {new Date(t.createdAt).toLocaleDateString()}
                     {t.lastScore && ` · last score ${formatScore(t.lastScore.score, t.lastScore.total)}`}
                   </span>

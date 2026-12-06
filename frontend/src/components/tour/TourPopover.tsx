@@ -74,14 +74,14 @@ export function TourPopover({
       className="fixed z-[80] w-[min(360px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] overflow-y-auto panel p-4 outline-none"
     >
       <div className="flex items-center justify-between gap-3 mb-2">
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/40">
+        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/55">
           Step {index + 1} of {total}
         </span>
         <button
           type="button"
           onClick={onSkip}
           aria-label="Close tour"
-          className="-mr-1.5 p-1.5 rounded-sm text-white/45 hover:text-gold transition-colors"
+          className="-mr-1.5 p-1.5 rounded-sm text-white/55 hover:text-gold transition-colors"
         >
           <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
         </button>
@@ -108,7 +108,7 @@ export function TourPopover({
         <button
           type="button"
           onClick={onSkip}
-          className="text-xs text-white/45 hover:text-white/80 transition-colors"
+          className="text-xs text-white/55 hover:text-white/80 transition-colors"
         >
           Skip tour
         </button>
