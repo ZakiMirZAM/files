@@ -55,6 +55,9 @@ interface PeerRankingTableProps {
   highlightTicker?: string;
   /** Append the four exposure figures as one extra column group. */
   withExposures?: boolean;
+  /** Open on the company's strategic group. The toggle still widens the table
+   *  to the whole industry. Needs `highlightTicker`. */
+  startWithGroupOnly?: boolean;
 }
 
 /** What a reader is told did not load, when it does not. */
@@ -79,6 +82,7 @@ export function PeerRankingTable({
   collapsible = false,
   highlightTicker,
   withExposures = false,
+  startWithGroupOnly = false,
 }: PeerRankingTableProps) {
   const [open, setOpen] = useState(!collapsible);
   const instanceId = useId();
@@ -95,7 +99,7 @@ export function PeerRankingTable({
     return () => clearTimeout(t);
   }, [minMcapInput]);
 
-  const [groupOnly, setGroupOnly] = useState(false);
+  const [groupOnly, setGroupOnly] = useState(startWithGroupOnly);
   const [attempt, setAttempt] = useState(0);
 
   const [data, setData] = useState<SectorMetricsData | null>(null);
@@ -180,7 +184,9 @@ export function PeerRankingTable({
     status === "ready" && !!ticker && !!data && !data.sectors.some((t) => t.toUpperCase() === ticker);
 
   const expanded = !collapsible || open;
-  const bodyId = `peer-ranking-${industry.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  // The company page carries this table twice (peer ranking and rivals), so the
+  // industry alone does not make the id unique.
+  const bodyId = `peer-ranking-${industry.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${instanceId}`;
   // The switch's only child is its knob, so it needs the label beside it named
   // explicitly: a wrapping <label> gives an accessible name to form controls,
   // not to a button playing a switch.

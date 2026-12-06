@@ -460,7 +460,7 @@ export function IndividualPage() {
             capabilities, then their next move and the company's response. */}
         {result?.status === "ok" && ticker && (
           <ErrorBoundary compact>
-            <RivalMovesSection ticker={ticker} companyName={companyName ?? ticker} />
+            <RivalMovesSection ticker={ticker} companyName={companyName ?? ticker} industry={analysis?.industry} />
           </ErrorBoundary>
         )}
 

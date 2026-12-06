@@ -4,11 +4,14 @@ import { buildRivalMovesDeck } from "../../lib/rivalMovesDeck";
 import { formatMetricValue } from "../../lib/metricFormat";
 import { API_BASE, SLOW_ROUTE_TIMEOUT_MS, getJson, useResource } from "../../lib/useResource";
 import type { PeerGroupRivals } from "../../lib/peerRanking";
+import { PeerRankingTable } from "../PeerRankingTable";
 import { QualitativeBlock } from "../QualitativeBlock";
 
 interface RivalMovesSectionProps {
   ticker: string;
   companyName: string;
+  /** The company's industry: the ranking the rival metrics are read from. */
+  industry?: string | null;
 }
 
 /** The rivals route returns more per member than `PeerGroupRival` declares. */
@@ -25,7 +28,7 @@ interface GroupMember {
  * rivals, then asks Porter's competitor-analysis questions. The list is context
  * only: the app predicts nothing and labels no rival.
  */
-export function RivalMovesSection({ ticker, companyName }: RivalMovesSectionProps) {
+export function RivalMovesSection({ ticker, companyName, industry }: RivalMovesSectionProps) {
   const rivals = useResource<PeerGroupRivals>(
     rivalsCacheKey(ticker),
     (signal) =>
@@ -98,6 +101,20 @@ export function RivalMovesSection({ ticker, companyName }: RivalMovesSectionProp
           Listed companies in the same strategic group, largest revenue first. Rivals from other industries are not
           listed; add them in your answers.
         </p>
+        {/* Every metric of the Comparative ranking matrix, for the whole group. The
+            same table and cache key as the Peer ranking block, opened on the
+            strategic group. Closed until the reader asks: the ranking is large. */}
+        {industry && members.length > 0 && (
+          <div className="mt-4 pt-4 border-t border-white/[0.06]">
+            <PeerRankingTable
+              industry={industry}
+              heading="Ranking metrics for this strategic group"
+              highlightTicker={rivals?.ticker ?? ticker}
+              collapsible
+              startWithGroupOnly
+            />
+          </div>
+        )}
       </div>
 
       <div className="mt-4">
