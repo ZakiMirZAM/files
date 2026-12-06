@@ -63,7 +63,7 @@ Before building any item: re-check the "Evidence" files, build only the "Minimal
 | Agency credit ratings | synthetic rating only | Ratings are licensed; practical version = user-entered rating override |
 | 13F + Form 4 feeds (covers insider holdings item) | DEF 14A link only | Reuse betas/edgar_client.py |
 | Earnings calendar / corporate actions | none | yfinance |
-| Transcripts + in-app filing viewer + AI on metric adjustments | 10-K/10-Q links + "Explain this filing" | Transcripts have no clean free source |
+| Transcripts + AI on metric adjustments | 10-K/10-Q links + "Explain this filing" + in-app filing reader (2026-12-06: "Read" on Latest Filings, sepia page tones, Notebook notes per filing, Past reports list of every 10-Q/10-K on EDGAR back to ~2000; `/api/filing-document`, `/api/filing-history/{ticker}`, `FilingReader.tsx`) | Transcripts have no clean free source |
 | Geographic revenue + subsidiaries (enables revenue map) | segments on backend, not rendered; geography axis skipped | Parse EDGAR geography axis, then map |
 | Industry-specific data on sector pages (oil/gas spot etc.) | commodity grid on Economic page only | Map commodities → sectors |
 | Period-over-period delta for every metric | first→last delta, YoY toggle | Apply to matrices + peer tables |

@@ -35,6 +35,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi import Path as PathParam
 from fastapi import Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 # ── Path wiring ──────────────────────────────────────────────────────────────
@@ -1061,6 +1062,33 @@ def _today_iso() -> str:
 
 
 # ── Health & metadata ────────────────────────────────────────────────────────
+
+@app.get("/api/filing-document", response_class=HTMLResponse)
+@limiter.limit("30/minute")
+def filing_document_endpoint(request: Request, url: str = Query(..., max_length=300)) -> HTMLResponse:
+    """One SEC filing document (10-Q, 10-K) for the in-app reader. The SEC
+    refuses framing and needs a contact User-Agent, so the backend fetches it."""
+    from betas import edgar_client
+
+    html = edgar_client.fetch_filing_document(url)
+    if html is None:
+        raise HTTPException(404, "Filing document not available")
+    return HTMLResponse(html, headers={
+        # The document is outside content: no scripts, images from the SEC only.
+        "Content-Security-Policy": "default-src 'none'; img-src https://www.sec.gov data:; style-src 'unsafe-inline'",
+    })
+
+
+@app.get("/api/filing-history/{ticker}")
+@limiter.limit("30/minute")
+def filing_history_endpoint(request: Request, ticker: str = PathParam(pattern=TICKER_PATTERN)) -> list[dict]:
+    """Every past 10-Q and 10-K for one company, newest first, for the reader's
+    Past reports list. Loaded on click, not with the page."""
+    from betas import edgar_client
+
+    with sqlite3.connect(DB_PATH) as conn:
+        return edgar_client.report_history(conn, ticker)
+
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:

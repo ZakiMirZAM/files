@@ -3,8 +3,118 @@ import type { CompanyEvent } from "../../lib/types";
 import { cn } from "../../lib/cn";
 import { askQuestion } from "../../lib/aiApi";
 import { Markdown } from "../Markdown";
-import { Sparkles, Loader2, ExternalLink } from "lucide-react";
+import { Sparkles, Loader2, ExternalLink, BookOpen, ChevronDown } from "lucide-react";
 import { DefinitionLink } from "./DefinitionsBlock";
+import { FilingReader } from "./FilingReader";
+import { API_BASE } from "../../lib/useResource";
+
+type ReportFilter = "quarterly" | "annual" | "all";
+const REPORT_FILTERS: { key: ReportFilter; label: string }[] = [
+  { key: "quarterly", label: "Quarterly" },
+  { key: "annual", label: "Annual" },
+  { key: "all", label: "All" },
+];
+
+/**
+ * Past reports: every 10-Q and 10-K the company filed on EDGAR, newest first,
+ * loaded only when the reader opens the list.
+ */
+function PastReports({ ticker, onRead }: { ticker: string; onRead: (ev: CompanyEvent) => void }) {
+  const [open, setOpen] = useState(false);
+  const [reports, setReports] = useState<CompanyEvent[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<ReportFilter>("quarterly");
+
+  const toggle = async () => {
+    setOpen((o) => !o);
+    if (reports || loading) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/filing-history/${encodeURIComponent(ticker)}`);
+      if (!res.ok) throw new Error(`Past reports failed (${res.status}).`);
+      setReports((await res.json()) as CompanyEvent[]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Past reports failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const shown = (reports ?? []).filter((r) =>
+    filter === "all" ? true : filter === "quarterly" ? r.form.startsWith("10-Q") : !r.form.startsWith("10-Q"),
+  );
+
+  return (
+    <div className="mt-4 pt-4 border-t border-gold/10">
+      <button
+        onClick={toggle}
+        aria-expanded={open}
+        className="inline-flex items-center gap-1 text-[0.8rem] font-medium text-gold/90 hover:text-gold"
+      >
+        <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", open && "rotate-180")} />
+        Past reports
+      </button>
+      {open && (
+        <div className="mt-3">
+          {loading && <Loader2 className="w-4 h-4 animate-spin text-white/40" />}
+          {error && <p className="text-sm text-loss-strong">{error}</p>}
+          {reports && reports.length === 0 && (
+            <p className="text-sm text-white/55">No past reports on SEC EDGAR for this company.</p>
+          )}
+          {reports && reports.length > 0 && (
+            <>
+              <div className="flex rounded-sm border border-gold/25 overflow-hidden w-fit mb-2.5" role="group" aria-label="Report type">
+                {REPORT_FILTERS.map((f) => (
+                  <button
+                    key={f.key}
+                    onClick={() => setFilter(f.key)}
+                    aria-pressed={filter === f.key}
+                    className={cn(
+                      "text-[0.72rem] px-2.5 py-1 transition-colors",
+                      filter === f.key ? "bg-gold/20 text-gold" : "text-white/60 hover:text-gold",
+                    )}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              {shown.length === 0 ? (
+                <p className="text-sm text-white/55">No reports of this type.</p>
+              ) : (
+                <ul className="max-h-96 overflow-y-auto space-y-1.5 pr-1">
+                  {shown.map((r) => (
+                    <li
+                      key={r.accession}
+                      className="flex items-center justify-between gap-3 rounded-sm border border-gold/10 bg-white/[0.015] px-3 py-1.5"
+                    >
+                      <div className="flex items-center gap-2.5 flex-wrap min-w-0">
+                        <span className="font-mono text-[0.68rem] font-semibold px-2 py-0.5 rounded-sm border border-gold/30 text-gold whitespace-nowrap">
+                          {r.form}
+                        </span>
+                        {r.reportDate && (
+                          <span className="text-[0.78rem] text-white/75 whitespace-nowrap">Period ended {r.reportDate}</span>
+                        )}
+                        <span className="font-mono text-[0.72rem] text-white/45 whitespace-nowrap">filed {r.filingDate}</span>
+                      </div>
+                      <button
+                        onClick={() => onRead(r)}
+                        className="text-[0.72rem] font-medium px-2 py-1 rounded-sm border border-gold/30 text-gold/90 hover:bg-gold/10 inline-flex items-center gap-1 shrink-0"
+                      >
+                        <BookOpen className="w-3 h-3" /> Read
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface EventsSectionProps {
   events?: CompanyEvent[] | null;
@@ -28,12 +138,14 @@ const formLabel = (form: string): string => FORM_LABELS[form] ?? form;
  * Latest Filings: the most recent annual report (10-K) and quarterly report
  * (10-Q), the primary documents an investor reads to analyze a company. Each row
  * links to the filing on SEC EDGAR; the "Explain" button answers one question,
- * a short summary of that specific filing on request.
+ * a short summary of that specific filing on request. "Read" opens the filing
+ * in the in-app reader with notes beside it.
  */
 export function EventsSection({ events, ticker, companyName }: EventsSectionProps) {
   const [summaries, setSummaries] = useState<Record<string, string>>({});
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [reading, setReading] = useState<CompanyEvent | null>(null);
 
   if (!events || events.length === 0) return null;
 
@@ -88,6 +200,14 @@ export function EventsSection({ events, ticker, companyName }: EventsSectionProp
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {ev.url && (
+                    <button
+                      onClick={() => setReading(ev)}
+                      className="text-[0.72rem] font-medium px-2 py-1 rounded-sm border border-gold/30 text-gold/90 hover:bg-gold/10 inline-flex items-center gap-1"
+                    >
+                      <BookOpen className="w-3 h-3" /> Read
+                    </button>
+                  )}
+                  {ev.url && (
                     <a
                       href={ev.url}
                       target="_blank"
@@ -124,7 +244,18 @@ export function EventsSection({ events, ticker, companyName }: EventsSectionProp
             </li>
           ))}
         </ul>
+        <PastReports ticker={ticker} onRead={setReading} />
       </div>
+      {reading?.url && (
+        <FilingReader
+          url={reading.url}
+          ticker={ticker}
+          form={reading.form}
+          filingDate={reading.filingDate}
+          title={`${companyName ?? ticker} · ${formLabel(reading.form)} · filed ${reading.filingDate}`}
+          onClose={() => setReading(null)}
+        />
+      )}
     </section>
   );
 }
