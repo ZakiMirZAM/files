@@ -23,7 +23,6 @@ import sys
 import os
 import sqlite3
 import argparse
-from datetime import date
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(_HERE, "..", "data"))
@@ -33,7 +32,12 @@ from financial_db import FinancialDB, EXCEL_COLUMNS, capm_discount_rate, RISK_FR
 # beside the conversion that puts the cap in USD in the first place.
 from fx_convert import MAX_MARKET_CAP_USD  # noqa: E402
 # The blank-group guard every by-group query carries; see backend/group_sql.py.
-from group_sql import named_group_sql  # noqa: E402
+from group_sql import (  # noqa: E402
+    FX_JOIN_SQL as _FX_JOIN_SQL,
+    FX_SPOT_FROM_YEAR as _FX_SPOT_FROM_YEAR,
+    FX_WEIGHT_SQL as _FX_WEIGHT_SQL,
+    named_group_sql,
+)
 
 # Bottom-up beta engine (optional). When BETA_RESOLVER=on, the group-DCF SQL
 # below reads resolver betas via LEFT JOIN computed_betas (same financials.db).
@@ -195,31 +199,8 @@ def _is_bank_like(lev: float | None) -> bool:
 
 # ── CORE COMPUTE FUNCTIONS ────────────────────────────────────────────────────
 
-# FX-normalised size weight (see _avg_exprs). Converts each filer's Market Cap to
-# USD before weighting so a ¥/₩ cap is not summed against a $ cap at face value.
-# The rate is the one that applied at the ROW'S OWN fiscal year end: converting a
-# 2016 cap at today's rate understates a JPY filer by ~28% and a KRW filer by ~19%
-# while inflating EUR/GBP by ~8%. The most recent year is the exception — its cap
-# is refreshed to spot weekly, so it pairs with the spot rate.
-# USD / NULL currency -> 1.0 per unit; an unknown currency -> NULL, so that row
-# drops from both numerator and denominator.
-# Any query using this MUST carry _FX_JOIN_SQL.
-_FX_SPOT_FROM_YEAR = date.today().year - 1
-
-_FX_JOIN_SQL = (
-    ' LEFT JOIN fx_rates x ON x.currency = f."Reported Currency"'
-    ' LEFT JOIN fx_rates_hist xh ON xh.currency = f."Reported Currency"'
-    ' AND xh.year = CAST(f."Calendar Year" AS INTEGER)'
-)
-
-_FX_WEIGHT_SQL = (
-    'f."Market Cap" * COALESCE('
-    f'CASE WHEN CAST(f."Calendar Year" AS INTEGER) < {_FX_SPOT_FROM_YEAR} '
-    'THEN xh.usd_per_unit END, '
-    'x.usd_per_unit, '
-    "CASE WHEN f.\"Reported Currency\" = 'USD' "
-    "OR f.\"Reported Currency\" IS NULL THEN 1.0 ELSE NULL END)"
-)
+# FX-normalised size weight (see _avg_exprs): group_sql.FX_WEIGHT_SQL.
+# Any query using it MUST carry _FX_JOIN_SQL.
 
 
 def _avg_exprs(target_metrics: list[str], weight: str = _FX_WEIGHT_SQL) -> str:

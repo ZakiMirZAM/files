@@ -51,6 +51,7 @@ from financial_db import (  # noqa: E402
 
 # Damodaran Ch.9 earnings/capital normalization (self-contained, no back-import).
 import earnings_normalization as _earn_norm  # noqa: E402
+from group_sql import rows_for_ticker  # noqa: E402
 from valuation import valuation_engine  # noqa: E402
 from valuation import growth as _vgrowth  # noqa: E402
 from valuation import stages as _vstages  # noqa: E402
@@ -893,14 +894,14 @@ def load_ticker_rows(db: FinancialDB, ticker: str) -> list[sqlite3.Row]:
         SELECT f.*, t.name AS t_name, t.sector AS t_sector, t.industry AS t_industry
         FROM financials f
         LEFT JOIN tickers t ON t.ticker = f.Ticker
-        WHERE UPPER(f.Ticker) = ?
+        WHERE {ticker_match}
           AND f."Calendar Year" GLOB '[0-9][0-9][0-9][0-9]'
         ORDER BY CAST(f."Calendar Year" AS INTEGER)
     """
     conn = sqlite3.connect(db.db_path)
     conn.row_factory = sqlite3.Row
     try:
-        return conn.execute(sql, [ticker.upper()]).fetchall()
+        return rows_for_ticker(conn, sql, "f.Ticker", (ticker.upper(),))
     finally:
         conn.close()
 

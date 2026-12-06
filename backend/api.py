@@ -23,6 +23,7 @@ import sqlite3
 import subprocess
 import sys
 import threading
+from concurrent.futures import ThreadPoolExecutor
 import time
 import urllib.parse
 import urllib.request
@@ -57,7 +58,13 @@ import ttm_lib  # noqa: E402 -- pure TTM/latest-row selection logic (Phase 4)
 from fx_convert import MAX_MARKET_CAP_USD  # noqa: E402
 # The blank-group guard every sector/industry query carries, written once so
 # dropping the TRIM half at one call site cannot happen quietly.
-from group_sql import named_group_sql  # noqa: E402
+from group_sql import (  # noqa: E402
+    FX_JOIN_SQL as _FX_JOIN_SQL,
+    FX_SPOT_FROM_YEAR as _FX_SPOT_FROM_YEAR,
+    FX_WEIGHT_SQL as _FX_WEIGHT_SQL,
+    named_group_sql,
+    rows_for_ticker,
+)
 
 MIN_YEAR = 2012
 
@@ -168,6 +175,7 @@ try:
     from industry_averages import (  # type: ignore
         compute_sector_averages_by_year,
         compute_industry_averages_by_year,
+        SCORE_METRICS,
         compute_cape,
         compute_dcf,
         score_and_rank,
@@ -381,6 +389,9 @@ _TICKER_RE = re.compile(TICKER_PATTERN)
 
 _cache: dict[str, tuple[float, Any]] = {}
 _cache_lock = threading.Lock()
+# One lock per key: callers that miss at the same time share one build.
+# Re-entrant, so a function that recurses on its own key fails loudly, not silently.
+_build_locks: dict[str, threading.RLock] = {}
 
 # TTL for degraded payloads (dict results carrying an "analysis_error" marker,
 # i.e. the analysis pipeline crashed) — cache briefly so a transient failure
@@ -388,8 +399,26 @@ _cache_lock = threading.Lock()
 _DEGRADED_TTL_SECONDS = 60.0
 
 
+class _Degraded:
+    """Marks a fallback result: the source failed and this value stands in for it.
+    `cached` keeps a marked result for _DEGRADED_TTL_SECONDS only, so the next
+    caller asks the source again instead of living with the fallback for hours."""
+
+
+class _DegradedList(_Degraded, list):
+    pass
+
+
+class _DegradedDict(_Degraded, dict):
+    pass
+
+
 def cached(ttl_seconds: float, key_prefix: str = "") -> Callable:
     """TTL cache decorator. Key = prefix:funcname:args:kwargs.
+
+    One caller builds a missing entry; callers that arrive during the build wait
+    for it and read the stored result. A build that raises stores nothing, and the
+    callers that waited for it then build on their own, in parallel.
 
     Request objects (injected for slowapi's per-route limits) are excluded from
     the key — their repr is unique per request and would disable caching."""
@@ -401,20 +430,45 @@ def cached(ttl_seconds: float, key_prefix: str = "") -> Callable:
                 (k, v) for k, v in kwargs.items() if not isinstance(v, Request)
             ))
             key = f"{key_prefix}:{fn.__name__}:{key_args!r}:{key_kwargs!r}"
-            now = time.time()
-            with _cache_lock:
+
+            def fresh() -> Optional[tuple[float, Any]]:
                 entry = _cache.get(key)
-                if entry and (now - entry[0]) < ttl_seconds:
-                    return entry[1]
-            result = fn(*args, **kwargs)
+                return entry if entry and (time.time() - entry[0]) < ttl_seconds else None
+
             with _cache_lock:
-                if isinstance(result, dict) and result.get("analysis_error"):
-                    # Backdate the entry so it expires after _DEGRADED_TTL_SECONDS.
-                    effective = min(ttl_seconds, _DEGRADED_TTL_SECONDS)
-                    _cache[key] = (now - ttl_seconds + effective, result)
-                else:
-                    _cache[key] = (now, result)
-            return result
+                entry = fresh()
+                if entry:
+                    return entry[1]
+                build_lock = _build_locks.setdefault(key, threading.RLock())
+
+            def build() -> Any:
+                now = time.time()
+                result = fn(*args, **kwargs)
+                with _cache_lock:
+                    if isinstance(result, _Degraded) or (
+                            isinstance(result, dict) and result.get("analysis_error")):
+                        # Backdate the entry so it expires after _DEGRADED_TTL_SECONDS.
+                        effective = min(ttl_seconds, _DEGRADED_TTL_SECONDS)
+                        _cache[key] = (now - ttl_seconds + effective, result)
+                    else:
+                        _cache[key] = (now, result)
+                return result
+
+            waited = not build_lock.acquire(blocking=False)
+            if waited:
+                build_lock.acquire()
+            try:
+                with _cache_lock:
+                    entry = fresh()  # built by another caller during the wait
+                    if entry:
+                        return entry[1]
+                if not waited:
+                    return build()
+            finally:
+                build_lock.release()
+            # The build this caller waited for stored nothing (it raised). Queueing
+            # every waiter behind the next slow failure would hold a worker thread each.
+            return build()
         return wrapper
     return decorator
 
@@ -611,7 +665,8 @@ def fred_fetch(series_id: str, start: str, end: str) -> list[dict[str, Any]]:
             data = json.loads(resp.read())
     except Exception as e:
         log.warning("FRED fetch failed for %s: %s", series_id, e)
-        return []
+        # Without a key every request fails; that is a setup, not an outage to retry.
+        return _DegradedList() if FRED_API_KEY else []
     out: list[dict[str, Any]] = []
     for obs in data.get("observations", []):
         if obs.get("value") in (".", "", None):
@@ -900,7 +955,7 @@ def yahoo_monthly(ticker: str, start: str, end: str) -> list[dict[str, Any]]:
         data = yf.download(ticker, start=start, end=end, progress=False, auto_adjust=True)
     except Exception as e:  # noqa: BLE001
         log.warning("yahoo_fetch %s failed: %s", ticker, e)
-        return []
+        return _DegradedList()
     if data is None or data.empty:
         return []
     out: list[dict[str, Any]] = []
@@ -999,8 +1054,11 @@ def get_live_wacc_params() -> dict[str, float]:
         log.warning("erp_anchor: implied ERP unavailable, using fixed %.4f: %s",
                     FIXED_EQUITY_RISK_PREMIUM, exc)
 
-    return {"rf": round(rf, 4), "erp": round(erp, 4),
-            "erpMethod": erp_method, "rfSource": rf_source}
+    params = {"rf": round(rf, 4), "erp": round(erp, 4),
+              "erpMethod": erp_method, "rfSource": rf_source}
+    if rf_source == "static_fallback" or erp_method == "fixed_fallback":
+        return _DegradedDict(params)
+    return params
 
 
 def _yoy_from_levels(vals: list[tuple[str, float]],
@@ -2082,6 +2140,39 @@ def _extended_economic_metrics(start: str, end: str) -> list[dict[str, Any]]:
     return out
 
 
+# ── FRED prefetch ────────────────────────────────────────────────────────────
+# The series the economic and credit pages read. The pages fetch them in parallel
+# before they build, which only fills fred_fetch's cache: a series that is missing
+# from a list still loads, one request at a time, as every series did before.
+_ECONOMIC_FRED_SERIES = (
+    "A191RL1Q225SBEA", "GFDGDPA188S", "CPIAUCSL", "PPIACO", "M2SL", "M1SL", "M2REAL", "T10Y2Y",
+    "T10Y3M", "DGS3MO", "DGS1", "DGS2", "DGS10", "SP500", "HBFIGDQ188S", "DTWEXBGS", "BOPGSTB",
+    "EXPGSC1", "IMPGSC1", "UNRATE", "IR", "PAYEMS", "PRFI", "CES0500000003", "UMCSENT",
+    "HTRUCKSSAAR", "PCOPPUSDM", "DCOILWTICO", "DTWEXAFEGS", "TCU", "INDPRO", "GDPC1", "GDPPOT",
+    "T5YIE", "U6RATE", "CIVPART", "RSAFS", "PSAVERT", "BAMLH0A0HYM2", "BUSLOANS", "TOTLL",
+    "CIBOARD", "IEABC", "GDP", "TODNS", "WALCL", "WTREGEN", "VIXCLS", "DEXUSAL", "DEXJPUS",
+    "MORTGAGE30US", "PIORECRUSDM", "POPTHM", "SOFR", "EFFR", "DFII10", "RRPONTSYD",
+    "PWHEAMTUSDM", "WTISPLC", "POILBREUSDM", "MHHNGSP",
+)
+_CREDIT_FRED_SERIES = (
+    "USREC", "BAMLH0A0HYM2", "BAMLC0A0CM", "BAA10Y", "DRTSCILM", "TOTBKCR", "BUSLOANS",
+    "CREACBM027NBOG", "CCLACBW027SBOG", "DPSACBW027SBOG", "DRALACBN", "CORALACBN", "DRBLACBS",
+    "DRSFRMACBS", "EQTA", "USNIM", "TOTRESNS", "STLFSI4",
+)
+
+
+def _prefetch_fred(series_ids: tuple[str, ...], start: str, end: str) -> bool:
+    """Fetch the series in parallel. True when FRED failed for at least one."""
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda sid: fred_fetch(sid, start, end), series_ids))
+    return any(isinstance(r, _Degraded) for r in results)
+
+
+def _payload(body: dict[str, Any], fred_failed: bool) -> dict[str, Any]:
+    """A page payload built while FRED failed is a fallback: cached briefly."""
+    return _DegradedDict(body) if fred_failed else body
+
+
 # ── /api/economic ────────────────────────────────────────────────────────────
 # Each metric is returned at its native FRED frequency so the frontend can
 # render line charts (sub-annual) vs bar charts (annual) appropriately.
@@ -2098,6 +2189,7 @@ def economic(request: Request) -> dict[str, Any]:
     # Pull a year of buffer so YoY can compute on the first MIN_YEAR observation
     start = f"{MIN_YEAR - 1}-01-01"
     end = datetime.date.today().isoformat()
+    fred_failed = _prefetch_fred(_ECONOMIC_FRED_SERIES, start, end)
 
     # Core series — money, prices, rates, growth, debt, markets
     gdp_q = filter_from(fred_fetch("A191RL1Q225SBEA", start, end), MIN_YEAR)
@@ -2496,7 +2588,7 @@ def economic(request: Request) -> dict[str, Any]:
     fed_model = _build_fed_model(dgs1_d, sp500_d)
     sp500_valuation = _sp500_valuation()
 
-    return {
+    return _payload({
         "section": "economic",
         "scopeKey": "global",
         "title": "Economic Analysis",
@@ -2507,7 +2599,7 @@ def economic(request: Request) -> dict[str, Any]:
         "treasuryYields": treasury_yields,
         "fedModel": fed_model,
         "sp500Valuation": sp500_valuation,
-    }
+    }, fred_failed)
 
 
 # ── /api/credit-banks ────────────────────────────────────────────────────────
@@ -2612,6 +2704,7 @@ def _credit_bank_metrics(start: str, end: str) -> list[dict[str, Any]]:
 def credit_banks(request: Request) -> dict[str, Any]:
     start = f"{MIN_YEAR - 1}-01-01"
     end = datetime.date.today().isoformat()
+    fred_failed = _prefetch_fred(_CREDIT_FRED_SERIES, start, end)
     recession_bands = fetch_recession_bands(start, end)
 
     metrics: list[dict[str, Any]] = []
@@ -2620,7 +2713,7 @@ def credit_banks(request: Request) -> dict[str, Any]:
     except Exception as e:  # noqa: BLE001
         log.warning("credit-bank metrics failed: %s", e)
 
-    return {
+    return _payload({
         "section": "credit",
         "scopeKey": "global",
         "title": "Credit & Banking",
@@ -2631,7 +2724,7 @@ def credit_banks(request: Request) -> dict[str, Any]:
         "treasuryYields": [],
         "fedModel": None,
         "sp500Valuation": None,
-    }
+    }, fred_failed)
 
 
 # ── /api/sector-etf/{sector} ─────────────────────────────────────────────────
@@ -2944,41 +3037,6 @@ _GROUP_METRIC_DISPLAY: list[tuple[int, str, str, str, str, float, float, str, st
 ]
 
 
-# FX-normalised size weight shared by the by-year group aggregates. Requires the
-# query to carry `LEFT JOIN fx_rates x ON x.currency = f."Reported Currency"`.
-# USD / NULL currency -> 1.0 per unit; a known currency -> its usd_per_unit; an
-# unknown currency -> NULL (the row drops from both numerator and denominator).
-# A row's market cap is as-of its OWN fiscal year end, so it must be converted at
-# THAT year's exchange rate. Using the spot rate for every year understates a 2016
-# JPY filer by ~28% and a KRW filer by ~19% while inflating EUR/GBP by ~8% — a
-# systematic mis-weighting between currency blocs that grows the further back the
-# chart goes.
-#
-# Exception: the company's most recent stored year carries a SPOT cap (
-# `refresh_market_caps` overwrites it every week), so pairing it with a spot FX
-# rate is the correct as-of match. `_FX_SPOT_FROM_YEAR` is that boundary.
-#
-# Any query using _FX_WEIGHT_SQL MUST carry BOTH joins in _FX_JOIN_SQL.
-_FX_SPOT_FROM_YEAR = MAX_YEAR - 1
-
-_FX_JOIN_SQL = (
-    ' LEFT JOIN fx_rates x ON x.currency = f."Reported Currency"'
-    " LEFT JOIN fx_rates_hist xh ON xh.currency = f.\"Reported Currency\""
-    ' AND xh.year = CAST(f."Calendar Year" AS INTEGER)'
-)
-
-_FX_WEIGHT_SQL = (
-    'f."Market Cap" * COALESCE('
-    # historical years -> that year's rate
-    f'CASE WHEN CAST(f."Calendar Year" AS INTEGER) < {_FX_SPOT_FROM_YEAR} '
-    'THEN xh.usd_per_unit END, '
-    # latest year (spot cap) / no historical rate -> spot
-    'x.usd_per_unit, '
-    # USD or unknown currency -> 1.0; anything else -> NULL (row drops out)
-    "CASE WHEN f.\"Reported Currency\" = 'USD' "
-    "OR f.\"Reported Currency\" IS NULL THEN 1.0 ELSE NULL END)"
-)
-
 # Spot-only sibling of _FX_WEIGHT_SQL for the peer-ranking queries, which size
 # companies by their LATEST-year (spot) cap. Same currency contract: known
 # currency -> spot rate; USD or NULL currency -> 1.0; unknown currency -> NULL
@@ -3094,7 +3152,13 @@ def _lifecycle_from_series(
     }
 
 
-@cached(ttl_seconds=30 * 60, key_prefix="db")
+def _ticker_row(conn: sqlite3.Connection, columns: str, ticker: str) -> Optional[sqlite3.Row]:
+    """The tickers row of one symbol, or None."""
+    rows = rows_for_ticker(conn, f"SELECT {columns} FROM tickers WHERE {{ticker_match}}",
+                           "ticker", (ticker,))
+    return rows[0] if rows else None
+
+
 def _location_inputs(ticker: str, rows: list, rf: Optional[float],
                      erp: Optional[float]) -> tuple[Optional[float], Optional[float], Optional[dict]]:
     """(rf, erp, locationRates) for one company: the risk-free rate in its
@@ -3116,8 +3180,7 @@ def _location_inputs(ticker: str, rows: list, rf: Optional[float],
             if currency:
                 break
         with db_conn() as conn:
-            meta = conn.execute("SELECT country FROM tickers WHERE UPPER(ticker) = ?",
-                                (ticker.upper(),)).fetchone()
+            meta = _ticker_row(conn, "country", ticker.upper())
         # Expected inflation looks forward from TODAY, not from the filing year.
         loc = location_rates(ticker, meta["country"] if meta else None, currency,
                              rf, erp, _dt.date.today().year)
@@ -3148,10 +3211,7 @@ def _industry_growth_norms(ticker: str) -> dict[str, Any]:
     behavior."""
     try:
         with db_conn() as conn:
-            row = conn.execute(
-                "SELECT sector, industry FROM tickers WHERE UPPER(ticker) = ?",
-                (ticker.upper(),),
-            ).fetchone()
+            row = _ticker_row(conn, "sector, industry", ticker.upper())
         if not row or not row["sector"] or not row["industry"]:
             return {}
         matrix = _industry_metrics_for_sector(row["sector"])
@@ -3407,10 +3467,7 @@ def _group_valuation(group_col: str) -> dict[str, dict[str, Any]]:
         dcf = compute_dcf(db, group_col, rf=_rf, erp=_erp)
 
         # Latest-year averages for value scoring
-        if group_col == "industry":
-            by_year = compute_industry_averages_by_year(db)
-        else:
-            by_year = compute_sector_averages_by_year(db)
+        by_year = _group_averages_by_year(group_col)
         years = sorted(by_year.keys())
         latest_year = years[-1] if years else None
 
@@ -3434,7 +3491,7 @@ def _group_valuation(group_col: str) -> dict[str, dict[str, Any]]:
         return out
     except Exception as exc:  # noqa: BLE001
         log.warning("[api] _group_valuation(%s) failed: %s", group_col, exc)
-        return {}
+        return _DegradedDict()
 
 
 # Stored/derived by-year columns the integrity questions read (decimal units).
@@ -3469,7 +3526,7 @@ def _integrity_inputs(group_col: str) -> dict[str, dict[int, dict[str, Any]]]:
         return out
     except Exception as exc:  # noqa: BLE001
         log.warning("[api] _integrity_inputs(%s) failed: %s", group_col, exc)
-        return {}
+        return _DegradedDict()
 
 
 @cached(ttl_seconds=30 * 60, key_prefix="db")
@@ -3504,7 +3561,7 @@ def _group_excess_return(group_col: str) -> dict[str, dict[str, Any]]:
             rows = conn.execute(sql, (window_start, _SECTOR_MC_FLOOR)).fetchall()
     except Exception as exc:  # noqa: BLE001
         log.warning("[api] _group_excess_return(%s) query failed: %s", group_col, exc)
-        return {}
+        return _DegradedDict()
 
     # (group, year) → market-cap-weighted accumulators; latest year tracked per group.
     acc: dict[tuple[str, int], dict[str, float]] = {}
@@ -3602,21 +3659,50 @@ def _group_excess_return(group_col: str) -> dict[str, dict[str, Any]]:
 BANK_LEVERAGE_THRESHOLD_API = 8.0
 
 
-@cached(ttl_seconds=30 * 60, key_prefix="db")
-def _group_derived_metrics(group_col: str, group_name: str) -> list[dict[str, Any]]:
-    """Compute the 17 derived industry/sector metrics + selected stored EXCEL_COLUMNS
-    metrics as time series. Returns metric dicts (frontend Metric shape)."""
-    if not ANALYSIS_MODULES_OK:
-        return []
+# Select an interesting subset of derived + stored metrics worth surfacing
+# in the UI (full set is huge — 194+17 metrics)
+_GROUP_EXTRA_METRICS: list[tuple[int, str, str, str, str, float, float, str, str]] = [
+    # number, name, unit, db_col, stored_as, clip_low, clip_high, definition, analysis
+    (10, "Asset Turnover", "x", "Asset Turnover", "as-is", 0.0, 5.0,
+     "Revenue / Total Assets. How efficiently the group converts assets into sales.",
+     "Above 1.0 = capital-light businesses (software, services). Below 0.3 = capital-intensive (banks, utilities)."),
+    (11, "ROA", "%", "ROA", "decimal", -1.0, 1.0,
+     "Net Income / Total Assets. Asset profitability stripped of leverage effects.",
+     "Sustained ROA > 7% is exceptional. Compare with ROE to spot leverage-driven returns."),
+    (12, "R&D Intensity", "%", "R&D Intensity", "decimal", 0.0, 1.0,
+     "R&D Expenses / Revenue. Innovation intensity proxy.",
+     "Tech, pharma, biotech routinely >15%. Mature industries <2%. Rising R&D often precedes margin pressure."),
+    (13, "Capital Intensity Ratio", "%", "Capital Intensity Ratio", "decimal", 0.0, 1.0,
+     "PP&E / Total Assets. How much of the balance sheet is tied up in hard assets.",
+     "Above 30% = capital-intensive (utilities, telco, energy). Below 10% = capital-light (software)."),
+    (14, "Cash Conversion Cycle", "", "Cash Conversion Cycle", "as-is", -200.0, 365.0,
+     "Days Sales Outstanding + Days Inventory − Days Payable. How long capital is tied up before becoming cash.",
+     "Lower is better. Negative CCC (Apple, Costco) = supplier-financed growth."),
+    (15, "Quick Ratio", "x", "Quick Ratio", "as-is", 0.0, 20.0,
+     "(Current Assets − Inventory) / Current Liabilities. Liquidity stripped of inventory.",
+     "Above 1.0 = comfortable. Below 0.5 = working-capital stress risk."),
+    (16, "Financial Leverage (Assets/Equity)", "x", "Financial Leverage", "as-is", 0.0, 50.0,
+     "Total Assets / Equity. Capital structure proxy. Banks structurally run 8-15x.",
+     "Above 8x for non-bank companies is a flag. Decompose ROE: high financial leverage inflates ROE."),
+    (17, "FCF to Revenue", "%", "FCF To Revenue", "decimal", -1.0, 1.0,
+     "Free Cash Flow / Revenue. How much of every dollar of sales converts to cash for owners.",
+     "Sustained >20% = exceptional. Below 5% = working capital or capex headwinds."),
+    # 5-factor DuPont levers (the two not already shown as Operating Income Ratio,
+    # Asset Turnover, Financial Leverage and Net Income Ratio above).
+    (18, "DuPont · Tax Burden", "x", "Tax Burden", "as-is", -2.0, 2.0,
+     "Net Income / Pre-tax Income (EBT), market-cap weighted. The tax-retention lever of the 5-factor DuPont.",
+     "Higher = more pre-tax profit kept after tax. Full DuPont: ROE = Tax Burden × Interest Burden × EBIT Margin (Operating Income Ratio) × Asset Turnover × Financial Leverage."),
+    (19, "DuPont · Interest Burden", "x", "Interest Burden", "as-is", -2.0, 2.0,
+     "Pre-tax Income (EBT) / Operating Income (EBIT), market-cap weighted. The interest-burden lever of the 5-factor DuPont.",
+     "Near 1.0 = little interest/non-operating drag; well below 1.0 = heavy interest expense eroding operating profit."),
+]
 
-    db = get_db()
-    if group_col == "industry":
-        by_year = compute_industry_averages_by_year(db)
-    else:
-        by_year = compute_sector_averages_by_year(db)
 
-    # Filter to years where this group has data + reporting quality survives
-    valid_years: list[int] = []
+def _reported_years(by_year: dict[int, dict[str, dict]], group_name: str) -> list[int]:
+    """Years in which the group has enough reporting companies to chart: at least
+    MIN_TICKERS_PER_GROUP_YEAR, and not under 60% of the last kept year (the
+    latest year is often missing tickers)."""
+    years: list[int] = []
     prev_count: int | None = None
     for yr in sorted(by_year.keys()):
         grp_data = by_year[yr].get(group_name)
@@ -3627,52 +3713,38 @@ def _group_derived_metrics(group_col: str, group_name: str) -> list[dict[str, An
             continue
         if prev_count is not None and n < int(prev_count * 0.6):
             continue
-        valid_years.append(yr)
+        years.append(yr)
         prev_count = n
+    return years
+
+
+@cached(ttl_seconds=30 * 60, key_prefix="db")
+def _group_averages_by_year(group_col: str) -> dict[int, dict[str, dict]]:
+    """Size-weighted averages by (year, group) for the columns the group pages read:
+    the Value Score inputs and the extra tiles. One full scan of financials, shared
+    by _group_valuation and _group_derived_metrics. Read-only for callers."""
+    wanted = {m for m, *_ in SCORE_METRICS} | {row[3] for row in _GROUP_EXTRA_METRICS}
+    fn = (compute_industry_averages_by_year if group_col == "industry"
+          else compute_sector_averages_by_year)
+    return fn(get_db(), metrics=sorted(wanted & set(ALL_STORED_METRIC_COLS)))
+
+
+@cached(ttl_seconds=30 * 60, key_prefix="db")
+def _group_derived_metrics(group_col: str, group_name: str) -> list[dict[str, Any]]:
+    """The extra group tiles (_GROUP_EXTRA_METRICS) as time series.
+    Returns metric dicts (frontend Metric shape)."""
+    if not ANALYSIS_MODULES_OK:
+        return []
+
+    by_year = _group_averages_by_year(group_col)
+
+    valid_years = _reported_years(by_year, group_name)
 
     if not valid_years:
         return []
 
-    # Select an interesting subset of derived + stored metrics worth surfacing
-    # in the UI (full set is huge — 194+17 metrics)
-    extra_metrics: list[tuple[int, str, str, str, str, float, float, str, str]] = [
-        # number, name, unit, db_col, stored_as, clip_low, clip_high, definition, analysis
-        (10, "Asset Turnover", "x", "Asset Turnover", "as-is", 0.0, 5.0,
-         "Revenue / Total Assets. How efficiently the group converts assets into sales.",
-         "Above 1.0 = capital-light businesses (software, services). Below 0.3 = capital-intensive (banks, utilities)."),
-        (11, "ROA", "%", "ROA", "decimal", -1.0, 1.0,
-         "Net Income / Total Assets. Asset profitability stripped of leverage effects.",
-         "Sustained ROA > 7% is exceptional. Compare with ROE to spot leverage-driven returns."),
-        (12, "R&D Intensity", "%", "R&D Intensity", "decimal", 0.0, 1.0,
-         "R&D Expenses / Revenue. Innovation intensity proxy.",
-         "Tech, pharma, biotech routinely >15%. Mature industries <2%. Rising R&D often precedes margin pressure."),
-        (13, "Capital Intensity Ratio", "%", "Capital Intensity Ratio", "decimal", 0.0, 1.0,
-         "PP&E / Total Assets. How much of the balance sheet is tied up in hard assets.",
-         "Above 30% = capital-intensive (utilities, telco, energy). Below 10% = capital-light (software)."),
-        (14, "Cash Conversion Cycle", "", "Cash Conversion Cycle", "as-is", -200.0, 365.0,
-         "Days Sales Outstanding + Days Inventory − Days Payable. How long capital is tied up before becoming cash.",
-         "Lower is better. Negative CCC (Apple, Costco) = supplier-financed growth."),
-        (15, "Quick Ratio", "x", "Quick Ratio", "as-is", 0.0, 20.0,
-         "(Current Assets − Inventory) / Current Liabilities. Liquidity stripped of inventory.",
-         "Above 1.0 = comfortable. Below 0.5 = working-capital stress risk."),
-        (16, "Financial Leverage (Assets/Equity)", "x", "Financial Leverage", "as-is", 0.0, 50.0,
-         "Total Assets / Equity. Capital structure proxy. Banks structurally run 8-15x.",
-         "Above 8x for non-bank companies is a flag. Decompose ROE: high financial leverage inflates ROE."),
-        (17, "FCF to Revenue", "%", "FCF To Revenue", "decimal", -1.0, 1.0,
-         "Free Cash Flow / Revenue. How much of every dollar of sales converts to cash for owners.",
-         "Sustained >20% = exceptional. Below 5% = working capital or capex headwinds."),
-        # 5-factor DuPont levers (the two not already shown as Operating Income Ratio,
-        # Asset Turnover, Financial Leverage and Net Income Ratio above).
-        (18, "DuPont · Tax Burden", "x", "Tax Burden", "as-is", -2.0, 2.0,
-         "Net Income / Pre-tax Income (EBT), market-cap weighted. The tax-retention lever of the 5-factor DuPont.",
-         "Higher = more pre-tax profit kept after tax. Full DuPont: ROE = Tax Burden × Interest Burden × EBIT Margin (Operating Income Ratio) × Asset Turnover × Financial Leverage."),
-        (19, "DuPont · Interest Burden", "x", "Interest Burden", "as-is", -2.0, 2.0,
-         "Pre-tax Income (EBT) / Operating Income (EBIT), market-cap weighted. The interest-burden lever of the 5-factor DuPont.",
-         "Near 1.0 = little interest/non-operating drag; well below 1.0 = heavy interest expense eroding operating profit."),
-    ]
-
     metrics_out: list[dict[str, Any]] = []
-    for number, name, unit, db_col, stored_as, _lo, _hi, definition, analysis in extra_metrics:
+    for number, name, unit, db_col, stored_as, _lo, _hi, definition, analysis in _GROUP_EXTRA_METRICS:
         scale = 100.0 if (stored_as == "decimal" and unit == "%") else 1.0
         trend: list[tuple[str, float]] = []
         for yr in valid_years:
@@ -3704,20 +3776,7 @@ def _group_section(
     if not any(group_name in groups for groups in by_year.values()):
         raise HTTPException(404, f"No data for {group_col}={group_name}")
 
-    # Drop partially-reported years (latest year often missing tickers)
-    valid_years: list[int] = []
-    prev_count: int | None = None
-    for yr in sorted(by_year.keys()):
-        grp_data = by_year[yr].get(group_name)
-        if not grp_data:
-            continue
-        n = grp_data.get("_ticker_count", 0)
-        if n < MIN_TICKERS_PER_GROUP_YEAR:
-            continue
-        if prev_count is not None and n < int(prev_count * 0.6):
-            continue
-        valid_years.append(yr)
-        prev_count = n
+    valid_years = _reported_years(by_year, group_name)
 
     if not valid_years:
         raise HTTPException(404, f"No data for {group_col}={group_name}")
@@ -6458,11 +6517,11 @@ def _company_metric_rows(ticker: str) -> tuple[Any, Any | None, list[Any]]:
         'CAST(f."Calendar Year" AS INTEGER) AS yr, ' + sel +
         " FROM financials f JOIN tickers t ON t.ticker = f.Ticker"
         " LEFT JOIN security_map s ON s.symbol = f.Ticker" + _cb_join() +
-        " WHERE UPPER(f.Ticker) = ?"
+        " WHERE {ticker_match}"
         " AND f.\"Calendar Year\" GLOB '[0-9][0-9][0-9][0-9]'"
     )
     with db_conn() as conn:
-        rows = conn.execute(sql, (ticker,)).fetchall()
+        rows = rows_for_ticker(conn, sql, "f.Ticker", (ticker,))
     rs = [r for r in rows if _sector_row_plausible(r)]
     if not rs:
         return None, None, []
@@ -6493,9 +6552,7 @@ def individual_benchmarks_endpoint(request: Request,
                                    ticker: str = PathParam(pattern=TICKER_PATTERN)) -> dict[str, Any]:
     tk = _resolve_symbol(ticker)
     with db_conn() as conn:
-        meta = conn.execute(
-            "SELECT sector, industry FROM tickers WHERE UPPER(ticker) = ?", (tk,),
-        ).fetchone()
+        meta = _ticker_row(conn, "sector, industry", tk)
     sector = meta["sector"] if meta else None
     industry = meta["industry"] if meta else None
 
@@ -6559,8 +6616,7 @@ def _individual_payload(ticker_upper: str) -> dict[str, Any]:
                 snap = build_individual_snapshot(
                     ticker_upper, rows_full, db=db, rf=_rf, erp=_erp,
                     erp_method=macro.get("erpMethod"), hist_params=hist_params,
-                    industry_norms=(_norms_with_location(ticker_upper, _loc) if _loc
-                                    else _industry_growth_norms(ticker_upper)),
+                    industry_norms=_norms_with_location(ticker_upper, _loc),
                     gdp_growth=_gdp)
                 if snap is not None:
                     snap_dict = _snapshot_to_dict(snap)
@@ -6569,10 +6625,7 @@ def _individual_payload(ticker_upper: str) -> dict[str, Any]:
             snap_error = str(exc) or repr(exc)  # never empty — the marker must stay truthy
 
     with db_conn() as conn:
-        meta = conn.execute(
-            "SELECT name, sector, industry FROM tickers WHERE UPPER(ticker) = ?",
-            (ticker_upper,),
-        ).fetchone()
+        meta = _ticker_row(conn, "name, sector, industry", ticker_upper)
 
         cols = ["Total Assets", "Revenue"] + [m[3] for m in _INDIVIDUAL_METRICS]
         seen: set[str] = set()
@@ -6582,18 +6635,20 @@ def _individual_payload(ticker_upper: str) -> dict[str, Any]:
                 seen.add(c)
                 unique_cols.append(c)
         col_list = ", ".join(f'"{c}"' for c in unique_cols)
-        rows = conn.execute(
+        rows = rows_for_ticker(
+            conn,
             f"""
             SELECT CAST("Calendar Year" AS INTEGER) AS yr, {col_list}
             FROM financials
-            WHERE UPPER(Ticker) = ?
+            WHERE {{ticker_match}}
               AND "Calendar Year" GLOB '[0-9][0-9][0-9][0-9]'
               AND CAST("Calendar Year" AS INTEGER) >= ?
               AND CAST("Calendar Year" AS INTEGER) <= ?
             ORDER BY yr
             """,
+            "Ticker",
             (ticker_upper, MIN_YEAR, _max_year()),
-        ).fetchall()
+        )
 
     if not rows:
         raise HTTPException(404, f"No financial data for ticker '{ticker_upper}' in {MIN_YEAR}-{_max_year()}")
@@ -7269,10 +7324,7 @@ def search_tickers(
         # itself is no longer a tickers row after remediation.
         primary_row = None
         if resolved != q_clean:
-            primary_row = conn.execute(
-                "SELECT ticker, name, sector, industry FROM tickers WHERE UPPER(ticker) = ?",
-                (resolved,),
-            ).fetchone()
+            primary_row = _ticker_row(conn, "ticker, name, sector, industry", resolved)
 
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -7340,9 +7392,7 @@ def _ticker_group(conn, tk: str) -> tuple[str | None, str | None, Any]:
     ``industry`` comes back None when the warehouse has no industry for the
     ticker, and the caller answers with its own not-applicable line.
     """
-    meta = conn.execute(
-        "SELECT sector, industry FROM tickers WHERE UPPER(ticker) = ?", (tk,),
-    ).fetchone()
+    meta = _ticker_row(conn, "sector, industry", tk)
     if not meta or not meta["industry"]:
         return None, None, None
     from company_profile.common import industry_peer_set  # noqa: PLC0415
@@ -7455,10 +7505,7 @@ from relationship_map.prompt import PROMPT_VERSION as _RELMAP_PROMPT_VERSION  # 
 
 def _relmap_company(tk: str) -> sqlite3.Row | None:
     with db_conn() as conn:
-        return conn.execute(
-            "SELECT ticker, name, sector, industry FROM tickers WHERE UPPER(ticker) = ?",
-            (tk,),
-        ).fetchone()
+        return _ticker_row(conn, "ticker, name, sector, industry", tk)
 
 
 def _relmap_filing_year(tk: str) -> int | None:

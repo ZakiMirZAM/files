@@ -77,6 +77,21 @@ if (Test-Path $PIDFILE) {
     Remove-Item $PIDFILE -ErrorAction SilentlyContinue
 }
 
+# A service that another window or tool started is not in the PID file. Its port
+# answers, so Start-Local would skip it, and the site would keep serving the code
+# that process loaded when it started. Stop it, so this start loads the files on disk.
+# The backend on 8001 is local only. The RAG server and the AI proxy are shared
+# with the public site, so they are stopped only when the public backend (8000) is down.
+$staleNames = 'backend\.api:app.*--port\s+8001'
+if (-not (Test-Port 8000)) { $staleNames += '|(^|[\s"\\/])(server|ai_proxy)\.py' }
+$stale = @(Get-CimInstance Win32_Process -Filter "Name LIKE 'python%'" -ErrorAction SilentlyContinue |
+           Where-Object { $_.CommandLine -match $staleNames })
+if ($stale.Count -gt 0) {
+    foreach ($proc in $stale) { Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue }
+    Write-Host "Stopped $($stale.Count) service(s) that ran outside this window, so the newest code loads." -ForegroundColor Yellow
+    Start-Sleep -Seconds 2
+}
+
 # Settings every child process inherits.
 $env:LOCAL_BOOKS = "1"            # book routes on the RAG server and the backend
 $env:RAG_VERIFY = "on"
