@@ -395,11 +395,11 @@ export function AiPanel() {
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "fixed inset-y-0 right-0 z-50 w-full bg-ink-900/95 backdrop-blur-md",
+          "fixed inset-y-0 right-0 z-50 w-full bg-ink-900",
           expanded ? "sm:w-[760px]" : "sm:w-[480px]",
           "transform transition-[width,transform] duration-300 ease-out",
           open ? "translate-x-0" : "translate-x-full",
-          // lg:z-40 keeps the fixed page outline (PageTOC, z-30) from drawing over the panel.
+          // lg:z-40 keeps the panel above in-page sticky elements.
           "lg:sticky lg:top-0 lg:h-screen lg:self-start lg:z-40 lg:transform-none lg:overflow-clip",
           !open ? "lg:w-0" : expanded ? "lg:w-[760px]" : "lg:w-[480px]",
         )}
@@ -412,16 +412,16 @@ export function AiPanel() {
         >
           <header className="flex items-center gap-3 px-4 py-3 border-b border-gold/15 shrink-0">
             <Sparkles className="w-4 h-4 text-gold shrink-0" />
-            <h3 className="flex-1 min-w-0 font-display text-base font-semibold text-white leading-tight truncate">
+            <h3 className="flex-1 min-w-0 text-sm font-semibold text-white leading-tight truncate">
               {req?.title ?? "AI"}
             </h3>
-            <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/55 shrink-0">
+            <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-white/55 shrink-0">
               {req?.mode === "explain" ? "Explain" : isChat ? "Chat" : "Answer"}
             </span>
             <div
               role="group"
               aria-label="AI model"
-              className="inline-flex shrink-0 rounded-sm border border-gold/15 overflow-hidden font-mono text-[0.65rem]"
+              className="inline-flex shrink-0 rounded-sm border border-gold/15 overflow-hidden font-mono text-[0.6875rem]"
             >
               {(["opus", "haiku"] as const).map((m) => (
                 <button

@@ -38,9 +38,9 @@ export function LessonsReader() {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[18rem_1fr] gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-[18rem_1fr] gap-4">
       {/* Lesson rail */}
-      <nav className="space-y-2" data-tour="sim-lessons">
+      <nav className="space-y-1.5" data-tour="sim-lessons">
         {LESSONS.map((lesson) => {
           const isActive = lesson.id === active.id;
           const isRead = readSet.has(lesson.id);
@@ -49,7 +49,7 @@ export function LessonsReader() {
               key={lesson.id}
               onClick={() => setActiveId(lesson.id)}
               className={cn(
-                "w-full text-left panel p-3.5 transition-colors",
+                "w-full text-left panel p-3 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                 isActive ? "border-gold/45" : "hover:border-gold/20",
               )}
             >
@@ -59,7 +59,7 @@ export function LessonsReader() {
                 </span>
                 {isRead && <Check className="w-3.5 h-3.5 text-gain-strong" />}
               </div>
-              <p className={cn("font-display text-[0.95rem] leading-snug", isActive ? "text-gold" : "text-white")}>
+              <p className={cn("text-sm font-medium leading-snug", isActive ? "text-gold" : "text-white")}>
                 {lesson.title}
               </p>
               <p className="text-xs text-white/55 mt-1 leading-snug">{lesson.summary}</p>
@@ -69,15 +69,15 @@ export function LessonsReader() {
       </nav>
 
       {/* Lesson body */}
-      <article className="panel p-6 lg:p-8 min-w-0">
-        <div className="flex items-center gap-2 mb-1">
-          <BookOpen className="w-4 h-4 text-gold" />
+      <article className="panel p-4 lg:p-5 min-w-0">
+        <div className="flex items-baseline gap-2 mb-1.5">
+          <BookOpen className="w-3.5 h-3.5 text-gold self-center" />
           <span className="eyebrow">Lesson {String(active.number).padStart(2, "0")}</span>
+          <h2 className="section-h">{active.title}</h2>
         </div>
-        <h2 className="font-display text-3xl font-semibold text-white mb-1.5">{active.title}</h2>
-        <p className="text-white/50 mb-6">{active.summary}</p>
+        <p className="text-sm text-white/50 mb-4">{active.summary}</p>
         <Markdown content={active.body} />
-        <p className="mt-8 pt-4 border-t border-gold/10 text-xs text-white/55">
+        <p className="mt-6 pt-3 border-t border-gold/10 text-xs text-white/55">
           Highlight any sentence and choose Explain using AI for a sourced, plain-language explanation.
         </p>
       </article>

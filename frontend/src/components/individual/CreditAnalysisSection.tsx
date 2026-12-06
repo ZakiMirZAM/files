@@ -61,9 +61,9 @@ export function CreditAnalysisSection({ credit }: CreditAnalysisSectionProps) {
   const ratingWithheld = credit.notApplicable?.syntheticRating ?? null;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">
           Credit Analysis {credit.kind === "bank" && <span className="text-gold/70 text-lg">· bank track</span>}
         </h2>
         <DefinitionLink number={545} prominent className="mt-3">How credit analysis works</DefinitionLink>
@@ -77,7 +77,7 @@ export function CreditAnalysisSection({ credit }: CreditAnalysisSectionProps) {
             <MetricTerm
               metric="Composite credit score"
               asSpan
-              className="text-[0.62rem] uppercase tracking-wider text-white/50"
+              className="text-[0.6875rem] uppercase tracking-wider text-white/50"
             />
             <p className="text-2xl font-mono font-semibold text-white tabular-nums">
               {summary.score.toFixed(0)}
@@ -93,7 +93,7 @@ export function CreditAnalysisSection({ credit }: CreditAnalysisSectionProps) {
             {rating.investmentGrade !== null && (
               <span
                 className={cn(
-                  "text-[0.62rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border",
+                  "text-[0.6875rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border",
                   rating.investmentGrade
                     ? "text-gain border-gain/30"
                     : "text-gold border-gold/40",
@@ -179,12 +179,12 @@ function CreditMetricCard({ m }: { m: CreditMetricItem }) {
     <div className={cn("rounded-sm border px-4 py-3", SEV_STYLE[m.severity])}>
       <div className="flex items-center justify-between gap-2 mb-1">
         <MetricTerm metric={m.label} asSpan className="text-sm font-medium text-white/90 leading-tight" />
-        <span className="text-[0.65rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border border-current/30 whitespace-nowrap">
+        <span className="text-[0.6875rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border border-current/30 whitespace-nowrap">
           {SEV_LABEL[m.severity]}
         </span>
       </div>
       <p className="text-xl font-mono font-semibold text-white tabular-nums">{fmt(m.value, m.unit)}</p>
-      <p className="text-[0.68rem] font-mono text-white/55 mt-0.5">
+      <p className="text-[0.6875rem] font-mono text-white/55 mt-0.5">
         target {cmp} {m.unit === "x" ? `${m.threshold}x` : m.threshold}
       </p>
     </div>

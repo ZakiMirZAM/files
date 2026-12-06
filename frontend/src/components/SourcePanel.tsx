@@ -64,7 +64,7 @@ export function SourcePanel() {
   return (
     <aside
       aria-label="Source in the book"
-      className="fixed inset-y-0 left-0 z-[60] flex w-full flex-col border-r border-gold/20 bg-ink-900/95 shadow-2xl backdrop-blur-md sm:w-[34rem]"
+      className="fixed inset-y-0 left-0 z-[60] flex w-full flex-col border-r border-gold/20 bg-ink-900 sm:w-[34rem]"
     >
       <header className="flex shrink-0 items-start gap-3 border-b border-gold/15 px-4 py-3">
         <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
@@ -72,12 +72,12 @@ export function SourcePanel() {
           <p className="eyebrow">Source</p>
           {detail ? (
             <>
-              <h3 className="font-display text-base font-semibold leading-snug text-white">{detail.book}</h3>
+              <h3 className="text-sm font-semibold leading-snug text-white">{detail.book}</h3>
               <p className="mt-0.5 text-xs text-white/60">{detail.chapter}</p>
               {pageLine(detail) && <p className="mt-0.5 font-mono text-xs text-gold/80">{pageLine(detail)}</p>}
             </>
           ) : (
-            <h3 className="font-display text-base text-white/60">Opening the book…</h3>
+            <h3 className="text-sm text-white/60">Opening the book…</h3>
           )}
         </div>
         <button type="button" onClick={closeSource} aria-label="Close the source" className="btn-ghost shrink-0 p-1.5">

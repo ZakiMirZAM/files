@@ -1,5 +1,6 @@
 import { useCartesianScale } from "recharts";
 import type { GroupMapFirm } from "../../../lib/groupMapApi";
+import { CHART } from "../../../lib/chartTheme";
 
 interface FiveYearArrowsProps {
   firms: GroupMapFirm[];
@@ -27,7 +28,7 @@ function Arrow({ firm, colorFor }: { firm: GroupMapFirm; colorFor: (group: strin
       y2={to.y}
       stroke={colorFor(firm.group)}
       strokeOpacity={0.55}
-      strokeWidth={1.25}
+      strokeWidth={CHART.line}
       markerEnd={`url(#${ARROW_MARKER_ID})`}
     />
   );

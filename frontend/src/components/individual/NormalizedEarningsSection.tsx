@@ -20,7 +20,7 @@ const money = (v: number | null | undefined): string =>
 const pct = (v: number | null | undefined, d = 3): string =>
   v == null ? "n/a" : `${(v * 100).toFixed(d)}%`;
 
-const LBL = "text-[0.65rem] uppercase tracking-wider text-white/55";
+const LBL = "text-[0.6875rem] uppercase tracking-wider text-white/55";
 
 /** A clickable metric label rendered in the small uppercase tile style. */
 function Lbl({ children }: { children: string }) {
@@ -42,9 +42,9 @@ export function NormalizedEarningsSection({ data }: NormalizedEarningsSectionPro
   if (!data) return null;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">
           Normalized Earnings &amp; Capital
         </h2>
         <DefinitionLink number={530} prominent className="mt-3">How earnings normalization works</DefinitionLink>
@@ -71,7 +71,7 @@ function CardShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="panel-soft p-5">
+    <div className="panel-soft p-4">
       <p className="eyebrow mb-3 inline-flex items-center gap-2">
         {icon} <MetricTerm metric={title} asSpan />
       </p>
@@ -121,7 +121,7 @@ function LeasesCard({ l }: { l: NormalizedLeases }) {
       <div className="mt-3 flex items-center gap-2">
         <span
           className={cn(
-            "font-mono text-[0.68rem] px-2 py-0.5 rounded-sm border",
+            "font-mono text-[0.6875rem] px-2 py-0.5 rounded-sm border",
             footnote
               ? "text-gain-strong border-gain/40 bg-gain-ghost"
               : "text-white/50 border-white/10",

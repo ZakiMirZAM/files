@@ -53,7 +53,7 @@ export function DefinitionLink({
         type="button"
         onClick={() => openDefinition(number)}
         className={cn(
-          "inline-flex items-center gap-2.5 rounded-xl border border-gold/30 bg-gold/[0.06] px-4 py-2.5",
+          "inline-flex items-center gap-2.5 rounded-sm border border-gold/30 bg-gold/[0.06] px-4 py-2.5",
           "text-base md:text-lg font-medium text-gold hover:bg-gold/[0.12] hover:border-gold/50 transition-colors",
           className,
         )}

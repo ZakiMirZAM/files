@@ -34,7 +34,7 @@ interface ChartCardProps {
 
 function ChartCard({ title, chart, sentence, unavailable }: ChartCardProps) {
   return (
-    <div className="panel-soft p-4 flex flex-col gap-3">
+    <div className="border-t border-white/[0.06] pt-3 flex flex-col gap-2">
       <p className="eyebrow">{title}</p>
       {chart}
       <p className={unavailable ? "text-sm text-white/55 italic" : "text-sm text-white/75"}>
@@ -76,9 +76,9 @@ export function EvolutionDashboard({ evolution, indicators }: EvolutionDashboard
   };
 
   return (
-    <div className="panel-soft p-5" data-tour="industry-evolution">
+    <div className="panel-soft p-4" data-tour="industry-evolution">
       <p className="eyebrow mb-3">{EVOLUTION_COPY.title}</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-3">
         {sentences.map((s) => (
           <ChartCard
             key={s.key}
@@ -90,7 +90,7 @@ export function EvolutionDashboard({ evolution, indicators }: EvolutionDashboard
         ))}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-gold/10">
+      <div className="mt-3 pt-3 border-t border-gold/10">
         <p className="text-[0.72rem] leading-6 text-white/55">{EVOLUTION_COPY.lifeCycleNote}</p>
       </div>
     </div>

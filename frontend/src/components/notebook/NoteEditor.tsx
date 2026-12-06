@@ -148,7 +148,7 @@ export function NoteEditor({ noteId, onBack }: NoteEditorProps) {
           onChange={(e) => onTitleChange(e.target.value)}
           placeholder="Untitled"
           aria-label="Note title"
-          className="flex-1 min-w-0 bg-transparent border-0 outline-none font-display text-lg font-semibold text-white placeholder-white/20"
+          className="flex-1 min-w-0 bg-transparent border-0 outline-none rounded-sm focus-visible:ring-1 focus-visible:ring-gold/60 font-display text-base font-semibold text-white placeholder-white/20"
         />
         <SaveBadge status={status} />
         <button
@@ -173,7 +173,7 @@ export function NoteEditor({ noteId, onBack }: NoteEditorProps) {
       </div>
 
       <div className="px-4 py-2 border-t border-gold/10 shrink-0">
-        <span className="font-mono text-[0.65rem] text-white/55">
+        <span className="font-mono text-[0.6875rem] text-white/55">
           Last saved {new Date(note.updatedAt).toLocaleString()}
         </span>
       </div>
@@ -184,7 +184,7 @@ export function NoteEditor({ noteId, onBack }: NoteEditorProps) {
 function SaveBadge({ status }: { status: SaveStatus }) {
   if (status === "idle") return null;
   return (
-    <span className="text-[0.65rem] font-mono inline-flex items-center gap-1 text-white/55 shrink-0">
+    <span className="text-[0.6875rem] font-mono inline-flex items-center gap-1 text-white/55 shrink-0">
       {status === "saving" && (
         <>
           <CircleDashed className="w-3 h-3 animate-spin" />

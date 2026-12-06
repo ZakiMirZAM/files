@@ -45,7 +45,7 @@ export function LifecyclePanel({ lifecycle }: LifecyclePanelProps) {
   if (!lifecycle) return null;
   if (!lifecycle.applicable) {
     return (
-      <div className="panel-soft p-5">
+      <div className="panel-soft p-4">
         <p className="eyebrow mb-2 inline-flex items-center gap-2">
           <HelpCircle className="w-4 h-4" /> Industry Life Cycle
         </p>
@@ -55,7 +55,7 @@ export function LifecyclePanel({ lifecycle }: LifecyclePanelProps) {
   }
   const meta = STAGE_META[lifecycle.stage ?? "mature"];
   return (
-    <div className="panel-soft p-5" data-tour="industry-lifecycle">
+    <div className="panel-soft p-4" data-tour="industry-lifecycle">
       <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
         <p className="eyebrow inline-flex items-center gap-2">
           {meta.icon} Industry Life Cycle
@@ -72,23 +72,23 @@ export function LifecyclePanel({ lifecycle }: LifecyclePanelProps) {
       </div>
       <p className="text-sm text-white/75 max-w-3xl">{lifecycle.reading}</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
-        <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Median growth (5y)</p>
-          <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">{pct(lifecycle.medianGrowth5y)}</p>
+        <div className="px-2.5 py-1.5 border-t border-white/[0.06]">
+          <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">Median growth (5y)</p>
+          <p className="font-mono tabular-nums text-[0.8125rem] text-white/85 mt-0.5">{pct(lifecycle.medianGrowth5y)}</p>
         </div>
-        <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Margin slope</p>
-          <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">
+        <div className="px-2.5 py-1.5 border-t border-white/[0.06]">
+          <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">Margin slope</p>
+          <p className="font-mono tabular-nums text-[0.8125rem] text-white/85 mt-0.5">
             {lifecycle.marginSlopePpYr == null ? "n/a" : `${lifecycle.marginSlopePpYr > 0 ? "+" : ""}${lifecycle.marginSlopePpYr}pp/yr`}
           </p>
         </div>
-        <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Down years (of 3)</p>
-          <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">{lifecycle.negativeGrowthYearsOf3 ?? "n/a"}</p>
+        <div className="px-2.5 py-1.5 border-t border-white/[0.06]">
+          <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">Down years (of 3)</p>
+          <p className="font-mono tabular-nums text-[0.8125rem] text-white/85 mt-0.5">{lifecycle.negativeGrowthYearsOf3 ?? "n/a"}</p>
         </div>
-        <div className="rounded-sm px-2.5 py-2 border border-gold/10 bg-white/[0.015]">
-          <p className="text-[0.65rem] uppercase tracking-wider text-white/55">Years used</p>
-          <p className="font-mono text-[0.85rem] text-white/85 mt-0.5">{lifecycle.yearsUsed ?? "n/a"}</p>
+        <div className="px-2.5 py-1.5 border-t border-white/[0.06]">
+          <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">Years used</p>
+          <p className="font-mono tabular-nums text-[0.8125rem] text-white/85 mt-0.5">{lifecycle.yearsUsed ?? "n/a"}</p>
         </div>
       </div>
       <p className="text-[0.72rem] leading-6 text-white/55 mt-3 pt-3 border-t border-gold/10">{lifecycle.note}</p>

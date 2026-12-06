@@ -30,30 +30,30 @@ export function KeyPlayersPanel({ top10, duplicateListingsDropped }: KeyPlayersP
   const duplicateNote = duplicateListingsSentence(duplicateListingsDropped);
 
   return (
-    <div className="panel p-5 space-y-3">
-      <h3 className="font-display text-base font-semibold text-white flex items-center gap-3">
-        <span className="text-gold font-mono text-sm">{KEY_PLAYERS_TITLE}</span>
+    <div className="panel p-4 space-y-3">
+      <h3 className="section-h flex items-center gap-3">
+        <span>{KEY_PLAYERS_TITLE}</span>
         <span className="flex-1 h-px bg-gold/15" />
       </h3>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div className="tbl-wrap">
+        <table className="tbl">
           <thead>
-            <tr className="border-b border-white/10 text-left text-xs text-white/50">
-              <th className="py-1.5 pr-3 font-normal">#</th>
-              <th className="py-1.5 pr-3 font-normal">Company</th>
-              <th className="py-1.5 pr-3 font-normal">Ticker</th>
-              <th className="py-1.5 pr-3 font-normal text-right">Revenue (USD)</th>
-              <th className="py-1.5 pr-3 font-normal text-right">Share</th>
-              <th className="py-1.5 font-normal text-right">Relative share</th>
+            <tr>
+              <th scope="col" className="num">#</th>
+              <th scope="col">Company</th>
+              <th scope="col">Ticker</th>
+              <th scope="col" className="num">Revenue (USD)</th>
+              <th scope="col" className="num">Share</th>
+              <th scope="col" className="num">Relative share</th>
             </tr>
           </thead>
           <tbody>
             {top10.map((c) => (
-              <tr key={c.ticker} className="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
-                <td className="py-1.5 pr-3 font-mono text-white/55">{c.rank}</td>
-                <td className="py-1.5 pr-3 text-white/80 truncate max-w-[10rem]">{c.name}</td>
-                <td className="py-1.5 pr-3">
+              <tr key={c.ticker}>
+                <td className="num tabular-nums text-white/55">{c.rank}</td>
+                <td className="text-white/80 truncate max-w-[10rem]">{c.name}</td>
+                <td>
                   <Link
                     to={`/app/individual/${encodeURIComponent(c.ticker)}`}
                     className="text-gold hover:underline font-mono text-xs"
@@ -61,13 +61,13 @@ export function KeyPlayersPanel({ top10, duplicateListingsDropped }: KeyPlayersP
                     {c.ticker}
                   </Link>
                 </td>
-                <td className="py-1.5 pr-3 text-right font-mono text-white/70">
+                <td className="num tabular-nums text-white/70">
                   {formatUsdRevenue(c.revenueUsd)}
                 </td>
-                <td className="py-1.5 pr-3 text-right font-mono text-white/70">
+                <td className="num tabular-nums text-white/70">
                   {pctFromFraction(c.share, 1)}%
                 </td>
-                <td className="py-1.5 text-right font-mono text-white/70">
+                <td className="num tabular-nums text-white/70">
                   {num(c.relativeShare, 2)}
                 </td>
               </tr>

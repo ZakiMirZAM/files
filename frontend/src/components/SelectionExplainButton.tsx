@@ -104,7 +104,7 @@ export function SelectionExplainButton() {
         setSel(null);
       }}
       style={{ left: sel.x, top: Math.max(sel.y - 8, 8) }}
-      className="fixed z-[60] -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-gold text-ink-900 text-xs font-semibold shadow-lg hover:brightness-110 transition"
+      className="fixed z-[60] -translate-x-1/2 -translate-y-full inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-gold text-ink-900 text-xs font-semibold hover:brightness-110 transition focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/70"
     >
       <Sparkles className="w-3.5 h-3.5" /> Explain using AI
     </button>

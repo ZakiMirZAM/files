@@ -50,9 +50,9 @@ export function PerShareSection({ perShareHistory }: PerShareSectionProps) {
   if (tiles.length === 0) return null;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Per-Share Trends</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Per-Share Trends</h2>
       </header>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">

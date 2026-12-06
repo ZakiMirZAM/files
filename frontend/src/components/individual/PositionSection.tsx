@@ -65,9 +65,9 @@ export function PositionSection({ genericStrategy: gs, ticker, companyName, indu
   const gm = gs?.grossMarginGap;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Choose and Defend the Position</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Choose and Defend the Position</h2>
         <p className="text-sm text-white/55 mt-2 max-w-prose">
           Where {companyName} stands among its industry's companies on cost and margin, beside your own five force
           ratings. You choose the position; the page applies no label.
@@ -155,7 +155,7 @@ export function PositionSection({ genericStrategy: gs, ticker, companyName, indu
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="panel-soft p-5 space-y-2">
+    <div className="panel-soft p-4 space-y-2">
       <p className="eyebrow mb-1">{title}</p>
       {children}
     </div>

@@ -65,9 +65,9 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
   const sg = d.sustainableGrowth;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Moat Direction</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Moat Direction</h2>
         <p className="text-sm text-white/55 mt-2 max-w-prose">
           Which way the return above the cost of capital is moving, and how fast {companyName} can grow on its own
           money. The page shows the arithmetic; you decide what it means.
@@ -127,20 +127,22 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
 
         {sm && (
           <Card title={`Share and margins · FY${sm.yearThen} against FY${sm.year}`}>
-            <table className="w-full text-sm">
+            <div className="tbl-wrap">
+            <table className="tbl">
               <thead>
-                <tr className="text-[0.65rem] uppercase tracking-wider text-white/55">
-                  <th scope="col" className="text-left font-normal pb-2" />
-                  <th scope="col" className="text-right font-normal pb-2">Five years ago</th>
-                  <th scope="col" className="text-right font-normal pb-2">Now</th>
+                <tr>
+                  <th scope="col" />
+                  <th scope="col" className="num">Five years ago</th>
+                  <th scope="col" className="num">Now</th>
                 </tr>
               </thead>
-              <tbody className="font-mono tabular-nums">
+              <tbody>
                 <Row label="Share of industry revenue" metric="Market Share" then={pct(sm.shareThen)} now={pct(sm.shareNow)} />
                 {!equity && <Row label="Gross margin" metric="Gross Margin" then={pct(sm.grossMarginThen)} now={pct(sm.grossMarginNow)} />}
                 <Row label="Operating margin" metric="Operating Margin" then={pct(sm.operatingMarginThen)} now={pct(sm.operatingMarginNow)} />
               </tbody>
             </table>
+            </div>
             <Source>
               {sm.shareYear != null && sm.shareYearThen != null
                 ? `Share: FY${sm.shareYearThen} against FY${sm.shareYear}, the industry peer set on the Industry page.`
@@ -151,18 +153,18 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
       </div>
 
       {sg && sg.rows.length > 0 && (
-        <div className="panel-soft p-5 mt-4">
+        <div className="panel-soft p-4 mt-4">
           <p className="eyebrow mb-3">
             <MetricTerm metric="Fundamental Growth" asSpan>
               Sustainable growth
             </MetricTerm>
             {" · net margin × asset turnover × assets over equity × share of profit retained"}
           </p>
-          <div className="overflow-x-auto">
-            <table className="border-collapse text-sm w-full" style={{ minWidth: 560 }}>
+          <div className="tbl-wrap">
+            <table className="tbl" style={{ minWidth: 560 }}>
               <thead>
-                <tr className="text-[0.7rem] text-white/55">
-                  <th scope="col" className="text-left px-2.5 py-2 border-b border-gold/15 font-normal">Year</th>
+                <tr>
+                  <th scope="col">Year</th>
                   <Th metric="Net Margin">Net margin</Th>
                   <Th metric="Asset Turnover">Asset turnover</Th>
                   <Th metric="Equity Multiplier">Assets / equity</Th>
@@ -170,10 +172,10 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
                   <Th metric="Fundamental Growth">Sustainable growth</Th>
                 </tr>
               </thead>
-              <tbody className="font-mono tabular-nums">
+              <tbody>
                 {sg.rows.map((r) => (
                   <tr key={r.year}>
-                    <td className="px-2.5 py-1.5 border-b border-white/[0.06] text-white/55">FY{r.year}</td>
+                    <td className="font-mono text-white/55">FY{r.year}</td>
                     <Td value={pct(r.margin)} />
                     <Td value={times(r.assetTurnover)} />
                     <Td value={times(r.assetsOverEquity)} />
@@ -207,7 +209,7 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
         </div>
       )}
 
-      <details className="panel-soft p-5 mt-4 group">
+      <details className="panel-soft p-4 mt-4 group">
         <summary className="cursor-pointer text-sm text-white/75">
           Your 7 Powers answers {powers.length ? `(${powers.length})` : ""}
         </summary>
@@ -236,7 +238,7 @@ export function MoatDirectionSection({ data: d, ticker, companyName, rndAdjusted
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="panel-soft p-5 space-y-2">
+    <div className="panel-soft p-4 space-y-2">
       <p className="eyebrow mb-1">{title}</p>
       {children}
     </div>
@@ -282,7 +284,7 @@ function Figure({
 function Row({ label, metric, then, now }: { label: string; metric?: string; then: string; now: string }) {
   return (
     <tr>
-      <th scope="row" className="text-left font-sans font-normal text-xs text-white/55 py-1.5">
+      <th scope="row" className="normal-case tracking-normal font-normal text-xs text-white/55 border-b-white/[0.06]">
         {metric ? (
           <MetricTerm metric={metric} asSpan>
             {label}
@@ -291,15 +293,15 @@ function Row({ label, metric, then, now }: { label: string; metric?: string; the
           label
         )}
       </th>
-      <td className="text-right text-white/70 py-1.5">{then}</td>
-      <td className="text-right text-white/90 py-1.5">{now}</td>
+      <td className="num text-white/70">{then}</td>
+      <td className="num text-white/90">{now}</td>
     </tr>
   );
 }
 
 function Th({ metric, children }: { metric: string; children: React.ReactNode }) {
   return (
-    <th scope="col" className="text-right px-2.5 py-2 border-b border-gold/15 font-normal">
+    <th scope="col" className="num">
       <MetricTerm metric={metric} asSpan>
         {children}
       </MetricTerm>
@@ -311,7 +313,7 @@ function Td({ value, tone, strong }: { value: string; tone?: number | null; stro
   return (
     <td
       className={cn(
-        "px-2.5 py-1.5 border-b border-white/[0.06] text-right",
+        "num",
         tone != null && tone < 0 ? "text-loss-strong" : strong ? "text-gold" : "text-white/80",
       )}
     >

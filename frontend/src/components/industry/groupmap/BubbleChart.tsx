@@ -13,6 +13,7 @@ import type { GroupMapAxis, GroupMapFirm, GroupMapGroup } from "../../../lib/gro
 import { pctFromFraction } from "../../../lib/industryStructureFormat";
 import { colorForGroup, shapeForGroup, UNCLASSIFIED_COLOR, type MarkerShape } from "./palette";
 import { FiveYearArrows } from "./FiveYearArrows";
+import { CHART } from "../../../lib/chartTheme";
 
 interface BubbleChartProps {
   firms: GroupMapFirm[];
@@ -96,7 +97,7 @@ function GroupMapTooltip({ active, payload, xLabel, yLabel }: TooltipContentProp
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
-    <div className="rounded-md border border-gold/25 bg-[#10131f] px-3 py-2 text-xs shadow-lg space-y-0.5 max-w-[220px]">
+    <div className="rounded-sm border border-gold/25 bg-[#10131f] px-3 py-2 text-xs space-y-0.5 max-w-[220px]">
       <p className="font-mono font-semibold text-white/90">
         {p.ticker} <span className="text-white/55 font-normal">{p.name}</span>
       </p>
@@ -141,25 +142,25 @@ export function BubbleChart({
     <div className="h-80 w-full min-w-[320px] overflow-x-auto">
       <ResponsiveContainer width="100%" height="100%" minWidth={320}>
         <ScatterChart margin={{ top: 8, right: 24, bottom: 28, left: 8 }}>
-          <CartesianGrid strokeDasharray="2 4" stroke="rgba(255,255,255,0.06)" />
+          <CartesianGrid strokeDasharray="2 4" stroke={CHART.grid} />
           <XAxis
             type="number"
             dataKey="x"
             name={xLabel}
             domain={[`dataMin - ${AXIS_PAD}`, `dataMax + ${AXIS_PAD}`]}
-            tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }}
+            tick={{ fill: CHART.axis, fontSize: 11 }}
             tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
-            label={{ value: xLabel, position: "insideBottom", dy: 18, fill: "rgba(255,255,255,0.35)", fontSize: 11 }}
+            label={{ value: xLabel, position: "insideBottom", dy: 18, fill: CHART.axis, fontSize: 11 }}
           />
           <YAxis
             type="number"
             dataKey="y"
             name={yLabel}
             domain={[`dataMin - ${AXIS_PAD}`, `dataMax + ${AXIS_PAD}`]}
-            tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }}
+            tick={{ fill: CHART.axis, fontSize: 11 }}
             tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
             width={54}
-            label={{ value: yLabel, angle: -90, position: "insideLeft", fill: "rgba(255,255,255,0.35)", fontSize: 11 }}
+            label={{ value: yLabel, angle: -90, position: "insideLeft", fill: CHART.axis, fontSize: 11 }}
           />
           <ZAxis dataKey="revenueShare" range={[MIN_BUBBLE_AREA, MAX_BUBBLE_AREA]} name="Revenue share" />
           <Tooltip content={<GroupMapTooltip xLabel={xLabel} yLabel={yLabel} />} cursor={{ strokeDasharray: "3 3" }} />

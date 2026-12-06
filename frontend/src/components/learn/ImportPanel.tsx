@@ -113,9 +113,9 @@ export function ImportPanel({ onClose, onImported }: ImportPanelProps) {
       : [];
 
   return (
-    <section className="panel p-4 md:p-5 space-y-4" aria-label="Import cards">
+    <section className="panel p-4 space-y-3" aria-label="Import cards">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-semibold text-white">Import cards</h2>
+        <h2 className="section-h">Import cards</h2>
         <button type="button" onClick={onClose} className="btn-ghost min-h-[44px]" aria-label="Close import">
           <X className="w-4 h-4" />
         </button>
@@ -125,7 +125,7 @@ export function ImportPanel({ onClose, onImported }: ImportPanelProps) {
         CSV, TSV, an Anki text export (.txt), a spreadsheet (.xlsx) or an Anki deck (.apkg, up to 25 MB).
       </p>
 
-      <label className="btn-outline min-h-[44px] cursor-pointer w-fit">
+      <label className="btn-outline min-h-[44px] cursor-pointer w-fit focus-within:ring-1 focus-within:ring-gold/60">
         <FileUp className="w-4 h-4" />
         {reading ? "Reading..." : "Choose a file"}
         {/* No `accept`: iPad Safari greys out .apkg and .tsv files it has no type for. */}
@@ -138,12 +138,12 @@ export function ImportPanel({ onClose, onImported }: ImportPanelProps) {
         />
       </label>
 
-      {error && <p className="text-sm text-loss">{error}</p>}
+      {error && <p className="text-sm text-loss-strong">{error}</p>}
 
       {loaded && (
-        <div className="space-y-4">
+        <div className="space-y-3">
           <p className="text-sm text-white/70">
-            <span className="text-gold font-semibold">{cards.length.toLocaleString()}</span> cards found in{" "}
+            <span className="font-mono text-gold font-semibold">{cards.length.toLocaleString()}</span> cards found in{" "}
             {loaded.fileName}
             {loaded.kind === "text" && ` (${loaded.table.separatorName} separated${loaded.table.html ? ", HTML turned into text" : ""})`}.
           </p>
@@ -172,21 +172,21 @@ export function ImportPanel({ onClose, onImported }: ImportPanelProps) {
           )}
 
           {cards.length > 0 && (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse">
+            <div className="tbl-wrap">
+              <table className="tbl">
                 <thead>
-                  <tr className="text-left">
-                    <th className="label py-2 pr-3 w-1/2">Front</th>
-                    <th className="label py-2 pr-3">Back</th>
+                  <tr>
+                    <th scope="col" className="w-1/2">Front</th>
+                    <th scope="col">Back</th>
                   </tr>
                 </thead>
                 <tbody>
                   {cards.slice(0, PREVIEW_ROWS).map((c, i) => (
-                    <tr key={i} className="border-t border-gold/10 align-top">
-                      <td className="py-2 pr-3 text-white/85 whitespace-pre-wrap">
+                    <tr key={i}>
+                      <td className="align-top whitespace-pre-wrap">
                         <Clamp text={c.front} />
                       </td>
-                      <td className="py-2 pr-3 text-white/60 whitespace-pre-wrap">
+                      <td className="align-top text-white/60 whitespace-pre-wrap">
                         <Clamp text={c.back} />
                         {c.tags && c.tags.length > 0 && (
                           <p className="text-[0.7rem] text-white/55 mt-1">{c.tags.join(" ")}</p>

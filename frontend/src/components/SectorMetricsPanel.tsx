@@ -50,11 +50,11 @@ export function SectorMetricsPanel({
   const spread = roic != null && wacc != null ? roic - wacc : null;
 
   return (
-    <section className="space-y-5">
-      <div className="flex items-end justify-between border-b border-gold/15 pb-3">
-        <div>
+    <section className="space-y-4">
+      <div className="flex items-end justify-between border-b border-gold/15 pb-2">
+        <div className="flex items-baseline gap-2 flex-wrap">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">{title}</h2>
+          <h2 className="section-h">{title}</h2>
         </div>
         <p className="text-xs font-mono text-white/55 text-right">
           {col["_companies"] ?? "n/a"} companies · FY{col["_year"] ?? ""}
@@ -64,7 +64,7 @@ export function SectorMetricsPanel({
       {spread != null && (
         <div
           className={cn(
-            "panel-soft p-5 flex items-center justify-between gap-4",
+            "panel-soft p-4 flex items-center justify-between gap-4",
             spread >= 0 ? "border-gain/30" : "border-loss/30",
           )}
         >
@@ -90,21 +90,21 @@ export function SectorMetricsPanel({
 
       {groups.map((g) => (
         <div key={g.name}>
-          <h3 className="eyebrow text-gold/70 mb-2.5">{g.name}</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <h3 className="eyebrow text-gold/70 mb-1">{g.name}</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
             {g.metrics.map((m) => {
               const hasHistory = (colHistory(col, m.key)?.length ?? 0) >= 2;
               return (
                 <div
                   key={m.key}
-                  className="panel-soft px-4 py-3 flex items-start justify-between gap-3"
+                  className="px-1 py-1.5 border-b border-white/[0.06] flex items-start justify-between gap-3"
                 >
                   {/* resolveDef PROP (not the hardcoded sector resolver) so the
                       industry page opens its own 301-range definitions. */}
                   <MetricTerm
                     metric={m.label}
                     resolve={resolveDef}
-                    className="text-xs text-white/70 leading-snug"
+                    className="text-[0.8125rem] text-white/70 leading-snug"
                   >
                     {m.label.replace(/^DuPont · /, "")}
                   </MetricTerm>
@@ -123,7 +123,7 @@ export function SectorMetricsPanel({
                       )
                     }
                     className={cn(
-                      "font-mono text-sm text-gold whitespace-nowrap shrink-0 rounded-sm px-1 -mx-1",
+                      "font-mono tabular-nums text-[0.8125rem] text-gold whitespace-nowrap shrink-0 rounded-sm px-1 -mx-1",
                       "cursor-pointer transition-shadow hover:ring-1 hover:ring-gold/40",
                       "focus:outline-none focus-visible:ring-1 focus-visible:ring-gold",
                     )}

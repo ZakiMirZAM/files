@@ -54,7 +54,7 @@ export function SimulatorPage() {
       />
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-1 mb-8 border-b border-gold/10" role="tablist">
+      <div className="flex flex-wrap gap-1 mb-4 border-b border-gold/10" role="tablist">
         {TABS.map((t) => {
           const isActive = tab === t.id;
           return (
@@ -64,13 +64,13 @@ export function SimulatorPage() {
               aria-selected={isActive}
               onClick={() => selectTab(t.id)}
               className={cn(
-                "inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium -mb-px border-b-2 transition-colors",
+                "inline-flex items-center gap-2 px-3 py-2 text-[0.8125rem] font-medium -mb-px border-b-2 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                 isActive
                   ? "border-gold text-gold"
                   : "border-transparent text-white/50 hover:text-white",
               )}
             >
-              <t.icon className="w-4 h-4" strokeWidth={1.75} />
+              <t.icon className="w-3.5 h-3.5" strokeWidth={1.75} />
               {t.label}
             </button>
           );

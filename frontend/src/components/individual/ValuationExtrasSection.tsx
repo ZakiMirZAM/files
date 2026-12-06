@@ -18,9 +18,9 @@ export function ValuationExtrasSection({ anchors }: ValuationExtrasSectionProps)
   if (!anchors) return null;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Deep Value</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Deep Value</h2>
         <div className="flex flex-wrap gap-2 mt-3">
           <DefinitionLink number={75} prominent>How asset floors work</DefinitionLink>
         </div>
@@ -39,7 +39,7 @@ function AnchorsCard({ a }: { a: ValuationAnchors }) {
   const upTxt = (u: number | null) => (u == null ? "n/a" : `${u >= 0 ? "+" : ""}${(u * 100).toFixed(3)}%`);
 
   return (
-    <div className="panel-soft p-5">
+    <div className="panel-soft p-4">
       <p className="eyebrow mb-3 inline-flex items-center gap-2">
         <Anchor className="w-4 h-4" /> Deep-Value Asset Floors
       </p>

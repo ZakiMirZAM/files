@@ -50,7 +50,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
         <button type="button" onClick={onNew} className="btn-ghost w-full justify-center gap-1.5 text-sm py-1.5">
           <Plus className="w-4 h-4" /> New chat
         </button>
-        <label className="flex items-center gap-2 rounded-sm border border-gold/15 bg-ink-800 px-2 py-1.5">
+        <label className="flex items-center gap-2 rounded-sm border border-gold/15 bg-ink-800 px-2 py-1.5 focus-within:border-gold/60 focus-within:ring-1 focus-within:ring-gold/60">
           <Search className="w-3.5 h-3.5 text-white/55 shrink-0" />
           <input
             value={search}
@@ -74,7 +74,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
         ) : (
           groupChats(chats).map((g) => (
             <div key={g.label} className="mb-3">
-              <p className="px-2 pb-1 text-[0.65rem] uppercase tracking-wider text-white/55">{g.label}</p>
+              <p className="px-2 pb-1 text-[0.6875rem] uppercase tracking-wider text-white/55">{g.label}</p>
               <ul className="space-y-0.5">
                 {g.chats.map((c) => (
                   <li key={c._id} className="group relative">
@@ -89,7 +89,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
                             if (e.key === "Escape") setRenaming(null);
                           }}
                           aria-label="Chat title"
-                          className="w-full rounded-sm border border-gold/30 bg-ink-800 px-2 py-1 text-xs text-white focus:outline-none"
+                          className="w-full rounded-sm border border-gold/30 bg-ink-800 px-2 py-1 text-xs text-white focus:outline-none focus:border-gold/60 focus:ring-1 focus:ring-gold/60"
                         />
                         <button type="button" onClick={saveRename} aria-label="Save title" className="p-1 text-gold/80 hover:text-gold">
                           <Check className="w-3.5 h-3.5" />
@@ -98,7 +98,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
                     ) : confirmDelete === c._id ? (
                       <div className="flex items-center gap-2 rounded-sm bg-loss/10 px-2 py-1.5 text-xs">
                         <span className="flex-1 text-white/75">Delete this chat?</span>
-                        <button type="button" onClick={() => remove(c._id)} className="text-loss hover:underline">
+                        <button type="button" onClick={() => remove(c._id)} className="text-loss-strong hover:underline">
                           Delete
                         </button>
                         <button type="button" onClick={() => setConfirmDelete(null)} aria-label="Cancel" className="text-white/50 hover:text-white">
@@ -113,7 +113,7 @@ export function ChatList({ selected, onSelect, onNew }: ChatListProps) {
                           aria-current={c._id === selected ? "page" : undefined}
                           title={c.title}
                           className={cn(
-                            "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 pr-14 text-left text-xs transition-colors",
+                            "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 pr-14 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                             c._id === selected ? "bg-gold/15 text-gold" : "text-white/70 hover:bg-white/5 hover:text-white",
                           )}
                         >

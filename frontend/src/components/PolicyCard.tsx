@@ -67,17 +67,17 @@ export function PolicyCard() {
   const hasPolicy = Boolean(saved);
 
   return (
-    <div className="panel p-6 mb-6">
+    <div className="panel p-4 mb-4">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-3 text-left"
+        className="w-full flex items-center justify-between gap-3 text-left rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60"
         aria-expanded={open}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <ScrollText className="w-5 h-5 text-gold shrink-0" />
+          <ScrollText className="w-4 h-4 text-gold shrink-0" />
           <div className="min-w-0">
-            <p className="font-display text-lg font-semibold text-white">
+            <p className="text-sm font-semibold text-white">
               Investment Policy Statement
             </p>
             <p className="text-sm text-white/50 truncate">
@@ -91,41 +91,41 @@ export function PolicyCard() {
       </button>
 
       {open && (
-        <div className="mt-5 pt-5 border-t border-gold/10 space-y-4">
+        <div className="mt-3 pt-3 border-t border-white/[0.06] space-y-3">
           <p className="text-sm text-white/55 max-w-3xl">
             Professionals write the policy before the analysis (Reilly &amp; Brown, Ch.2). It is the
             yardstick for every later decision: a stock can be excellent and still not belong in
             your portfolio.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Objectives</span>
+              <span className="text-[0.6875rem] uppercase tracking-wider text-white/55">Objectives</span>
               <textarea
                 value={objectives}
                 onChange={(e) => setObjectives(e.target.value)}
                 rows={3}
                 placeholder="What is this money for, and what return does that goal actually need?"
-                className="mt-1.5 w-full rounded-md bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
+                className="mt-1.5 w-full rounded-sm bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none focus:ring-1 focus:ring-gold/60 px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
               />
             </label>
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Constraints &amp; exclusions</span>
+              <span className="text-[0.6875rem] uppercase tracking-wider text-white/55">Constraints &amp; exclusions</span>
               <textarea
                 value={constraints}
                 onChange={(e) => setConstraints(e.target.value)}
                 rows={3}
                 placeholder="Anything you will not own, position limits, or rules you refuse to break."
-                className="mt-1.5 w-full rounded-md bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
+                className="mt-1.5 w-full rounded-sm bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none focus:ring-1 focus:ring-gold/60 px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
               />
             </label>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Risk tolerance</span>
+              <span className="text-[0.6875rem] uppercase tracking-wider text-white/55">Risk tolerance</span>
               <select
                 value={riskTolerance}
                 onChange={(e) => setRiskTolerance(e.target.value as RiskTolerance)}
-                className="mt-1.5 w-full rounded-md bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 text-sm text-white/85"
+                className="mt-1.5 w-full rounded-sm bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none focus:ring-1 focus:ring-gold/60 px-3 py-2 text-sm text-white/85"
               >
                 {RISK_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value} className="bg-[#10131f]">
@@ -135,35 +135,35 @@ export function PolicyCard() {
               </select>
             </label>
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Time horizon (years)</span>
+              <span className="text-[0.6875rem] uppercase tracking-wider text-white/55">Time horizon (years)</span>
               <input
                 type="number"
                 min={0}
                 max={80}
                 value={horizonYears}
                 onChange={(e) => setHorizonYears(e.target.value)}
-                className="mt-1.5 w-full rounded-md bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 text-sm text-white/85"
+                className="mt-1.5 w-full rounded-sm bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none focus:ring-1 focus:ring-gold/60 px-3 py-2 text-sm text-white/85"
               />
             </label>
             <label className="block">
-              <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Liquidity needs</span>
+              <span className="text-[0.6875rem] uppercase tracking-wider text-white/55">Liquidity needs</span>
               <input
                 type="text"
                 value={liquidityNeeds}
                 onChange={(e) => setLiquidityNeeds(e.target.value)}
                 placeholder="Cash you may need within 2 years"
-                className="mt-1.5 w-full rounded-md bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
+                className="mt-1.5 w-full rounded-sm bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none focus:ring-1 focus:ring-gold/60 px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
               />
             </label>
           </div>
           <label className="block">
-            <span className="text-[0.7rem] uppercase tracking-wider text-white/55">Tax situation</span>
+            <span className="text-[0.6875rem] uppercase tracking-wider text-white/55">Tax situation</span>
             <input
               type="text"
               value={taxNotes}
               onChange={(e) => setTaxNotes(e.target.value)}
               placeholder="Taxable vs sheltered accounts, and anything that changes your after-tax math"
-              className="mt-1.5 w-full rounded-md bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
+              className="mt-1.5 w-full rounded-sm bg-white/[0.03] border border-white/10 focus:border-gold/50 outline-none focus:ring-1 focus:ring-gold/60 px-3 py-2 text-sm text-white/85 placeholder:text-white/25"
             />
           </label>
           <div className="flex items-center gap-3">
@@ -172,7 +172,7 @@ export function PolicyCard() {
               onClick={submit}
               disabled={status === "saving"}
               className={cn(
-                "text-sm font-medium px-4 py-2 rounded-md border transition-colors inline-flex items-center gap-2",
+                "text-xs font-medium px-3 py-1.5 rounded-sm border transition-colors inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                 status === "saving"
                   ? "border-white/10 text-white/55"
                   : "border-gold/40 text-gold hover:bg-gold/10",

@@ -74,7 +74,7 @@ export function TourPopover({
       className="fixed z-[80] w-[min(360px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] overflow-y-auto panel p-4 outline-none"
     >
       <div className="flex items-center justify-between gap-3 mb-2">
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/55">
+        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-white/55">
           Step {index + 1} of {total}
         </span>
         <button
@@ -87,7 +87,7 @@ export function TourPopover({
         </button>
       </div>
 
-      <h2 id={titleId} className="font-display text-base font-semibold text-white text-balance">
+      <h2 id={titleId} className="text-base font-semibold text-white text-balance">
         {step.title}
       </h2>
       <p id={bodyId} className="mt-1.5 text-sm leading-relaxed text-white/80">

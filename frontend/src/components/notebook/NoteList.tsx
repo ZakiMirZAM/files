@@ -146,7 +146,7 @@ function NoteRow({ note, onOpen }: NoteRowProps) {
               setRenaming(false);
             }
           }}
-          className="w-full bg-transparent border-0 outline-none text-sm text-white placeholder-white/25"
+          className="w-full bg-transparent border-0 outline-none rounded-sm focus-visible:ring-1 focus-visible:ring-gold/60 text-sm text-white placeholder-white/25"
           placeholder="Note title"
           aria-label="Rename note"
         />
@@ -164,7 +164,7 @@ function NoteRow({ note, onOpen }: NoteRowProps) {
         <span className="block text-sm text-white/80 font-medium truncate pr-14 group-hover:text-white">
           {note.title}
         </span>
-        <span className="block font-mono text-[0.65rem] text-white/55 mt-0.5">
+        <span className="block font-mono text-[0.6875rem] text-white/55 mt-0.5">
           {relativeTime(note.updatedAt)}
         </span>
       </button>
@@ -191,7 +191,7 @@ function NoteRow({ note, onOpen }: NoteRowProps) {
             armedDelete ? "text-loss bg-loss/10" : "text-white/55 hover:text-loss",
           )}
         >
-          {armedDelete ? <span className="text-[0.65rem] font-mono px-0.5">Sure?</span> : <Trash2 className="w-3.5 h-3.5" />}
+          {armedDelete ? <span className="text-[0.6875rem] font-mono px-0.5">Sure?</span> : <Trash2 className="w-3.5 h-3.5" />}
         </button>
       </div>
     </div>

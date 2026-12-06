@@ -82,7 +82,7 @@ export function MetricQuestions({ metricNumber, questions, dataContext, metric, 
   return (
     <section className="mt-6 pt-5 border-t border-gold/10">
       <div className="flex items-center justify-between gap-3 mb-3">
-        <h4 className="font-display text-base font-semibold text-gold leading-tight">
+        <h4 className="text-sm font-semibold text-gold leading-tight">
           Precise Qualitative Questions
         </h4>
         <span className="font-mono text-[0.7rem] text-white/55 shrink-0">

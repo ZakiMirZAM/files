@@ -21,12 +21,12 @@ export function ValuationCard({ analysis }: ValuationCardProps) {
     "text-loss-strong border-loss/40 bg-loss-ghost";
 
   return (
-    <article className="panel p-6 md:p-8 mb-6 animate-fade-up">
+    <article className="panel p-4 mb-4">
       {/* Header */}
-      <header className="flex flex-wrap items-start justify-between gap-4 mb-6 pb-5 border-b border-gold/10">
-        <div>
-          <p className="eyebrow mb-2">Valuation + Verdict</p>
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+      <header className="flex flex-wrap items-start justify-between gap-3 mb-3 pb-3 border-b border-gold/10">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <p className="eyebrow">Valuation + Verdict</p>
+          <h2 className="section-h">
             {analysis.ticker}{" "}
             <span className="text-white/55 font-normal">
              , <MetricTerm metric="Quality Score" scope="valuation">Quality Score</MetricTerm>
@@ -41,8 +41,8 @@ export function ValuationCard({ analysis }: ValuationCardProps) {
               verdictColor,
             )}
           >
-            <p className="text-[0.65rem] uppercase tracking-wider opacity-80 mb-1">Verdict</p>
-            <p className="font-display text-sm leading-snug">{verdict.label}</p>
+            <p className="text-[0.6875rem] uppercase tracking-wider opacity-80 mb-1">Verdict</p>
+            <p className="text-sm leading-snug">{verdict.label}</p>
           </div>
         </div>
       </header>
@@ -56,7 +56,7 @@ export function ValuationCard({ analysis }: ValuationCardProps) {
 
       {/* Strengths + Weaknesses */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="panel-soft p-5">
+        <div className="border-t border-white/[0.06] pt-3">
           <p className="eyebrow mb-3 inline-flex items-center gap-2">
             <Check className="w-4 h-4 text-gain-strong" /> Strengths ({verdict.strengths.length})
           </p>
@@ -73,7 +73,7 @@ export function ValuationCard({ analysis }: ValuationCardProps) {
             )}
           </ul>
         </div>
-        <div className="panel-soft p-5">
+        <div className="border-t border-white/[0.06] pt-3">
           <p className="eyebrow mb-3 inline-flex items-center gap-2">
             <X className="w-4 h-4 text-loss-strong" /> Weaknesses ({verdict.weaknesses.length})
           </p>
@@ -122,8 +122,8 @@ function QualityGauge({ score }: { score: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-xl font-semibold text-white">{score.toFixed(0)}</span>
-        <span className="text-[0.65rem] uppercase tracking-wider text-white/55">/ 100</span>
+        <span className="font-mono text-xl font-semibold text-white">{score.toFixed(0)}</span>
+        <span className="text-[0.6875rem] uppercase tracking-wider text-white/55">/ 100</span>
       </div>
     </div>
   );
@@ -176,7 +176,7 @@ function IntrinsicPanel({
     : valuation.projectionYears;
 
   return (
-    <div className="panel-soft p-5">
+    <div className="border-t border-white/[0.06] pt-3">
       <p className="eyebrow mb-2 inline-flex items-center gap-2">
         <Calculator className="w-4 h-4" /> Intrinsic Valuation
       </p>
@@ -263,7 +263,7 @@ function RatiosPanel({ ratios }: { ratios: Record<string, number | null> }) {
     { key: "SBC To Revenue", label: "SBC/Revenue", pct: true },
   ];
   return (
-    <div className="panel-soft p-5">
+    <div className="border-t border-white/[0.06] pt-3">
       <p className="eyebrow mb-3 inline-flex items-center gap-2">
         <TrendingUp className="w-4 h-4" /> Latest Ratios
       </p>
@@ -289,27 +289,27 @@ function RatiosPanel({ ratios }: { ratios: Record<string, number | null> }) {
 function CashRow({ rows }: { rows: IndividualAnalysis["cashGeneration"] }) {
   const recent = rows.slice(-5);
   return (
-    <div className="panel-soft p-5">
+    <div className="border-t border-white/[0.06] pt-3">
       <p className="eyebrow mb-3 inline-flex items-center gap-2">
         <Award className="w-4 h-4" /> Cash Generation (last 5y)
       </p>
-      <div className="overflow-x-auto">
-        <table className="w-full text-xs">
+      <div className="tbl-wrap">
+        <table className="tbl">
           <thead>
-            <tr className="text-white/55 text-[0.65rem] uppercase tracking-wider">
-              <th className="text-left font-medium pb-2">Year</th>
-              <th className="text-right font-medium pb-2"><MetricTerm metric="NOPAT" scope="valuation" /></th>
-              <th className="text-right font-medium pb-2"><MetricTerm metric="OCF" scope="valuation" /></th>
-              <th className="text-right font-medium pb-2"><MetricTerm metric="FCF" scope="valuation" /></th>
+            <tr>
+              <th scope="col">Year</th>
+              <th scope="col" className="num"><MetricTerm metric="NOPAT" scope="valuation" /></th>
+              <th scope="col" className="num"><MetricTerm metric="OCF" scope="valuation" /></th>
+              <th scope="col" className="num"><MetricTerm metric="FCF" scope="valuation" /></th>
             </tr>
           </thead>
           <tbody>
             {recent.map((r) => (
-              <tr key={r.year} className="border-t border-gold/5">
-                <td className="py-1.5 font-mono text-white/70">{r.year}</td>
-                <td className="py-1.5 text-right font-mono text-white/80">{r.nopat !== null ? formatCurrency(r.nopat, { compact: true }) : "n/a"}</td>
-                <td className="py-1.5 text-right font-mono text-white/80">{r.ocf !== null ? formatCurrency(r.ocf, { compact: true }) : "n/a"}</td>
-                <td className="py-1.5 text-right font-mono text-gold">{r.fcf !== null ? formatCurrency(r.fcf, { compact: true }) : "n/a"}</td>
+              <tr key={r.year}>
+                <td className="font-mono text-white/70">{r.year}</td>
+                <td className="num text-white/80">{r.nopat !== null ? formatCurrency(r.nopat, { compact: true }) : "n/a"}</td>
+                <td className="num text-white/80">{r.ocf !== null ? formatCurrency(r.ocf, { compact: true }) : "n/a"}</td>
+                <td className="num text-gold">{r.fcf !== null ? formatCurrency(r.fcf, { compact: true }) : "n/a"}</td>
               </tr>
             ))}
           </tbody>

@@ -92,11 +92,11 @@ export function EconomicPage() {
         <PrinciplesBlock topic="economic" />
 
         <div>
-          <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-            <span className="text-gold font-mono text-sm">Understand the Economy First</span>
+          <h2 className="section-h mb-2 flex items-center gap-3">
+            <span>Understand the Economy First</span>
             <span className="flex-1 h-px bg-gold/15" />
           </h2>
-          <p className="text-sm text-white/55 leading-6 mb-4 max-w-3xl">
+          <p className="text-sm text-white/55 leading-6 mb-3 max-w-3xl">
             Before reading any single metric, build the working model a professional analyst
             carries: how the economy generates growth, what regime it is in, and how the
             big-player economies transmit into US sectors. Answer these first; every metric
@@ -105,7 +105,7 @@ export function EconomicPage() {
           <DefinitionLink number={ECON_PANEL_OFFSET + 70} prominent>
             How the economy works
           </DefinitionLink>
-          <div className="mt-4">
+          <div className="mt-3">
             <QualitativeBlock
               section="economic"
               scopeKey="global"
@@ -134,16 +134,16 @@ export function EconomicPage() {
         </div>
 
         <div data-tour="econ-metrics">
-          <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-            <span className="text-gold font-mono text-sm">Metrics</span>
+          <h2 className="section-h mb-2 flex items-center gap-3">
+            <span>Metrics</span>
             <span className="flex-1 h-px bg-gold/15" />
           </h2>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {ECON_METRIC_GROUPS.map((group) => (
               <div key={group.title}>
-                <h3 className="font-display text-base font-semibold text-white mb-3">{group.title}</h3>
-                <div className="space-y-4">
+                <h3 className="section-h text-white/85 mb-2">{group.title}</h3>
+                <div className="space-y-3">
                   {group.numbers.map((n) => {
                     if (n === 13) {
                       return (
@@ -181,12 +181,12 @@ export function EconomicPage() {
           </div>
         )}
 
-        <div className="mt-16" data-tour="econ-verdict">
-          <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-            <span className="text-gold font-mono text-sm">Verdict</span>
+        <div data-tour="econ-verdict">
+          <h2 className="section-h mb-2 flex items-center gap-3">
+            <span>Verdict</span>
             <span className="flex-1 h-px bg-gold/15" />
           </h2>
-          <p className="text-sm text-white/55 leading-6 mb-4 max-w-3xl">
+          <p className="text-sm text-white/55 leading-6 mb-3 max-w-3xl">
             Answer these ten and you have the sector call. Each one compresses a block of the
             metrics and question bank on this page; open those only where your answer feels thin.
           </p>
@@ -198,7 +198,7 @@ export function EconomicPage() {
             hideHeader
             dataContext={verdictContext}
           />
-          <p className="text-sm text-white/55 leading-6 mt-8 mb-4 max-w-3xl">
+          <p className="text-sm text-white/55 leading-6 mt-6 mb-3 max-w-3xl">
             The verdict names the sectors to pursue. This deck forces the other half of the
             call: the sectors that are out, and the converging evidence that rules each one out.
           </p>
@@ -212,7 +212,7 @@ export function EconomicPage() {
           />
         </div>
 
-        <div className="mt-10">
+        <div>
           <QualitativeBlock
             section="economic"
             scopeKey="global"

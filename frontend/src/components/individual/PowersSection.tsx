@@ -38,9 +38,9 @@ export function PowersSection({ analysis, ticker, companyName }: PowersSectionPr
   });
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">The 7 Powers</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">The 7 Powers</h2>
         <DefinitionLink number={567} prominent className="mt-3">How the 7 Powers work</DefinitionLink>
       </header>
 
@@ -48,7 +48,7 @@ export function PowersSection({ analysis, ticker, companyName }: PowersSectionPr
         {SEVEN_POWERS.map((p) => (
           <span
             key={p}
-            className="font-mono text-[0.68rem] px-2 py-0.5 rounded-sm border border-white/10 text-white/55"
+            className="font-mono text-[0.6875rem] px-2 py-0.5 rounded-sm border border-white/10 text-white/55"
           >
             <MetricTerm metric={p} asSpan />
           </span>

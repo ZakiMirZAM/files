@@ -18,6 +18,7 @@ import {
 } from "../../lib/industryDecksB";
 import { QualitativeBlock } from "../QualitativeBlock";
 import { NotApplicable } from "../NotApplicable";
+import { CHART } from "../../lib/chartTheme";
 
 interface ShareReturnCurveProps {
   shareReturn: ShareReturn | null;
@@ -68,7 +69,7 @@ function CurveTooltip({ active, payload }: TooltipContentProps) {
   const p = payload[0].payload;
   if (!p.ticker) return null; // skip the fitted-curve series
   return (
-    <div className="rounded-md border border-gold/25 bg-[#10131f] px-3 py-2 text-xs shadow-lg space-y-0.5">
+    <div className="rounded-sm border border-gold/25 bg-[#10131f] px-3 py-2 text-xs space-y-0.5">
       <p className="font-mono font-semibold text-white/90">{p.ticker}</p>
       <p className="text-white/60">Revenue share: {p.x.toFixed(2)}%</p>
       <p className="text-white/60">Pre-tax return on capital: {p.y.toFixed(2)}%</p>
@@ -105,13 +106,13 @@ export function ShareReturnCurve({ shareReturn, deck, industry }: ShareReturnCur
 
   if (!shareReturn || shareReturn.applicable === false || shareReturn.points.length === 0) {
     return (
-      <section className="animate-fade-up">
-        <div className="panel-soft p-5">
+      <section>
+        <div className="panel-soft p-4">
           <p className="eyebrow inline-flex items-center gap-2 mb-2">
             <TrendingUp className="w-4 h-4" /> {SHARE_RETURN_COPY.title}
           </p>
           <NotApplicable reason={shareReturn?.reason} fallback={SHARE_RETURN_COPY.empty} />
-          <div className="mt-6">{deckBlock}</div>
+          <div className="mt-4">{deckBlock}</div>
         </div>
       </section>
     );
@@ -131,8 +132,8 @@ export function ShareReturnCurve({ shareReturn, deck, industry }: ShareReturnCur
     shareReturn.topQuarterMedianPreTaxRoic != null && shareReturn.restMedianPreTaxRoic != null;
 
   return (
-    <section className="animate-fade-up" data-tour="share-return-curve">
-      <div className="panel-soft p-5">
+    <section data-tour="share-return-curve">
+      <div className="panel-soft p-4">
         <p className="eyebrow inline-flex items-center gap-2 mb-3">
           <TrendingUp className="w-4 h-4" /> {SHARE_RETURN_COPY.title}
         </p>
@@ -140,45 +141,45 @@ export function ShareReturnCurve({ shareReturn, deck, industry }: ShareReturnCur
         <div className="h-72 w-full min-w-[320px] overflow-x-auto">
           <ResponsiveContainer width="100%" height="100%" minWidth={320}>
             <ComposedChart margin={{ top: 8, right: 24, bottom: 28, left: 8 }}>
-              <CartesianGrid strokeDasharray="2 4" stroke="rgba(255,255,255,0.06)" />
+              <CartesianGrid strokeDasharray="2 4" stroke={CHART.grid} />
               <XAxis
                 type="number"
                 dataKey="x"
                 scale="log"
                 domain={["auto", "auto"]}
-                tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }}
+                tick={{ fill: CHART.axis, fontSize: 11 }}
                 tickFormatter={(v: number) => `${v}%`}
                 label={{
                   value: "Revenue share (percent, log scale)",
                   position: "insideBottom",
                   dy: 18,
-                  fill: "rgba(255,255,255,0.35)",
+                  fill: CHART.axis,
                   fontSize: 11,
                 }}
               />
               <YAxis
                 type="number"
                 dataKey="y"
-                tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }}
+                tick={{ fill: CHART.axis, fontSize: 11 }}
                 tickFormatter={(v: number) => `${v}%`}
                 width={50}
                 label={{
                   value: "Pre-tax return on capital",
                   angle: -90,
                   position: "insideLeft",
-                  fill: "rgba(255,255,255,0.35)",
+                  fill: CHART.axis,
                   fontSize: 11,
                 }}
               />
               <Tooltip content={<CurveTooltip />} cursor={{ strokeDasharray: "3 3" }} />
-              <Scatter data={scatterPoints} dataKey="y" name="Companies" fill="#c9a84c" fillOpacity={0.75} isAnimationActive={false} />
+              <Scatter data={scatterPoints} dataKey="y" name="Companies" fill={CHART.gold} fillOpacity={0.75} isAnimationActive={false} />
               {fitPoints.length > 0 && (
                 <Line
                   data={fitPoints}
                   dataKey="y"
                   type="monotone"
-                  stroke="rgba(255,255,255,0.55)"
-                  strokeWidth={1.5}
+                  stroke={CHART.axis}
+                  strokeWidth={CHART.line}
                   dot={false}
                   legendType="none"
                   isAnimationActive={false}
@@ -194,7 +195,7 @@ export function ShareReturnCurve({ shareReturn, deck, industry }: ShareReturnCur
         )}
 
         {hasQuartiles && (
-          <p className="text-sm text-white/70 mt-3">
+          <p className="text-sm text-white/70 mt-2">
             {shareReturnQuartileSentence(
               shareReturn.topQuarterMedianPreTaxRoic,
               shareReturn.restMedianPreTaxRoic,
@@ -202,11 +203,11 @@ export function ShareReturnCurve({ shareReturn, deck, industry }: ShareReturnCur
           </p>
         )}
 
-        <p className="text-[0.72rem] leading-6 text-white/55 mt-3 pt-3 border-t border-gold/10">
+        <p className="text-[0.72rem] leading-6 text-white/55 mt-2 pt-2 border-t border-gold/10">
           {SHARE_RETURN_COPY.caveat}
         </p>
 
-        <div className="mt-6 pt-5 border-t border-gold/10">{deckBlock}</div>
+        <div className="mt-4 pt-3 border-t border-gold/10">{deckBlock}</div>
       </div>
     </section>
   );

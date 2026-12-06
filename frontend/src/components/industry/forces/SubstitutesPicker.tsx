@@ -90,7 +90,7 @@ export function SubstitutesPicker({
       <select
         value={pick}
         onChange={(e) => handleChange(e.target.value)}
-        className="w-full rounded-md border border-gold/20 bg-ink-900 px-3 py-2 text-sm text-white/90 focus:outline-none focus:ring-1 focus:ring-gold/40"
+        className="w-full rounded-sm border border-gold/20 bg-ink-900 px-3 py-2 text-sm text-white/90 focus:outline-none focus:ring-1 focus:ring-gold/40"
       >
         <option value="">{VALUE_SYSTEM_COPY.placeholder}</option>
         {filteredIndustries.map((e) => (
@@ -131,11 +131,11 @@ export function SubstitutesPicker({
 
           {/* Gross margin over ten years from evolution */}
           {hasGrossMarginHistory && (
-            <div className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-2">
+            <div className="border-t border-white/[0.06] px-1 pt-2 pb-1">
               <p className="text-xs text-white/60 mb-1">
                 Gross margin spread between companies, {industry}, year by year
               </p>
-              <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[0.65rem] font-mono text-white/50">
+              <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[0.6875rem] font-mono text-white/50">
                 {focalGrossMarginSeries.map((yv) => (
                   <span key={yv.year}>
                     {yv.year}: {pctFromFraction(yv.value, 1)} pp
@@ -145,7 +145,7 @@ export function SubstitutesPicker({
             </div>
           )}
           {!hasGrossMarginHistory && (
-            <p className="text-[0.65rem] text-white/55 italic">
+            <p className="text-[0.6875rem] text-white/55 italic">
               Fewer than five years of gross margin spread data available for {industry}.
             </p>
           )}

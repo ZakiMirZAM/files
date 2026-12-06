@@ -12,6 +12,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { FIVE_YEARS_OUT } from "../../../lib/forceForecastCopy";
+import { CHART } from "../../../lib/chartTheme";
 
 type ForceKey = "entry" | "rivalry" | "substitutes" | "buyers" | "suppliers";
 
@@ -48,31 +49,33 @@ export function ForcesRadar({ ratings, futureRatings = {} }: ForcesRadarProps) {
   }));
 
   return (
-    <div className="mt-6">
+    <div className="mt-4">
       <p className="eyebrow mb-2">Your Ratings</p>
       <div className="w-full max-w-sm mx-auto" style={{ height: 260 }}>
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={data} cx="50%" cy="50%" outerRadius="75%">
-            <PolarGrid stroke="rgba(255,255,255,0.1)" />
+            <PolarGrid stroke={CHART.grid} />
             <PolarAngleAxis
               dataKey="axis"
-              tick={{ fill: "rgba(255,255,255,0.55)", fontSize: 11 }}
+              tick={{ fill: CHART.axis, fontSize: 11 }}
             />
             {hasNow && (
               <Radar
                 dataKey="value"
-                stroke="rgba(212,175,55,0.7)"
-                fill="rgba(212,175,55,0.08)"
-                strokeWidth={1.5}
-                dot={{ r: 3, fill: "rgba(212,175,55,0.9)" }}
+                stroke={CHART.gold}
+                strokeOpacity={0.7}
+                fill={CHART.gold}
+                fillOpacity={0.08}
+                strokeWidth={CHART.line}
+                dot={{ r: 3, fill: CHART.gold, fillOpacity: 0.9 }}
               />
             )}
             {futureComplete && (
               <Radar
                 dataKey="future"
-                stroke="rgba(255,255,255,0.55)"
+                stroke={CHART.axis}
                 fill="none"
-                strokeWidth={1.5}
+                strokeWidth={CHART.line}
                 strokeDasharray="4 3"
                 dot={{ r: 2.5, fill: "rgba(255,255,255,0.7)" }}
               />
@@ -81,14 +84,14 @@ export function ForcesRadar({ ratings, futureRatings = {} }: ForcesRadarProps) {
         </ResponsiveContainer>
       </div>
       {futureComplete && (
-        <p className="text-[0.7rem] text-white/50 text-center mt-1">
+        <p className="text-[0.7rem] text-white/55 text-center mt-1">
           <span className="text-gold">Solid: today</span>
           <span className="mx-2">·</span>
           <span>Dashed: {FIVE_YEARS_OUT.toLowerCase()}</span>
         </p>
       )}
       {hasFuture && !futureComplete && (
-        <p className="text-[0.7rem] text-white/50 text-center mt-1">
+        <p className="text-[0.7rem] text-white/55 text-center mt-1">
           {FIVE_YEARS_OUT}: {listed(futureRatings)}. The dashed outline appears once all five are rated.
         </p>
       )}

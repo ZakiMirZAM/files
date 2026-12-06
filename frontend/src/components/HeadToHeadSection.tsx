@@ -9,6 +9,7 @@ import { ValueChainTable } from "./ValueChainTable";
 import { mapRivalOptions, mapStamp, type RelationshipMapResponse } from "../lib/relationshipMap";
 import { MetricTerm } from "./individual/DefinitionsBlock";
 import { MatrixSkeleton } from "./Skeletons";
+import { cn } from "../lib/cn";
 import { PanelLoadError } from "./DataStatusBanner";
 import { rivalsCacheKey } from "../lib/api";
 import { API_BASE, SLOW_ROUTE_TIMEOUT_MS, getJson, useResource } from "../lib/useResource";
@@ -134,12 +135,12 @@ export function HeadToHeadSection({ industry, companies, dataContext }: HeadToHe
   if (companies.length === 0) return null;
 
   const selectCls =
-    "bg-ink-900 border border-white/15 rounded px-2 py-1.5 text-sm text-white focus:border-gold/60 focus:outline-none";
+    "bg-ink-900 border border-white/15 rounded-sm px-2 py-1.5 text-sm text-white focus:border-gold/60 focus:outline-none focus-visible:ring-1 focus-visible:ring-gold";
 
   return (
     <div>
-      <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-        <span className="text-gold font-mono text-sm">{HEAD_TO_HEAD_TITLE}</span>
+      <h2 className="section-h mb-1 flex items-center gap-3">
+        <span>{HEAD_TO_HEAD_TITLE}</span>
         <span className="flex-1 h-px bg-gold/15" />
       </h2>
       <p className="text-sm text-white/55 leading-6 mb-4 max-w-3xl">
@@ -147,7 +148,7 @@ export function HeadToHeadSection({ industry, companies, dataContext }: HeadToHe
         before you look at the figures.
       </p>
 
-      <div className="flex flex-wrap items-end gap-4 mb-5">
+      <div className="flex flex-wrap items-end gap-3 mb-4">
         <label className="flex flex-col gap-1 text-xs font-mono uppercase tracking-wider text-white/50">
           Base company
           <select className={selectCls} value={base} onChange={(e) => pickBase(e.target.value)}>
@@ -196,10 +197,10 @@ export function HeadToHeadSection({ industry, companies, dataContext }: HeadToHe
         reasonsCheck={reasonsCheckQuestion}
       />
 
-      <div className="my-5 flex flex-wrap items-center gap-3">
+      <div className="my-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className="btn-outline text-sm"
+          className="btn-outline px-3 py-1.5 text-xs"
           onClick={() => setShowTable((v) => !v)}
           disabled={!canShow}
         >
@@ -232,7 +233,7 @@ export function HeadToHeadSection({ industry, companies, dataContext }: HeadToHe
       {showTable && baseMap && <ValueChainTable key={base} ticker={base} mapStamp={stamp} />}
 
       {showTable && tableRes.data?.applicable && (
-        <div className="mt-6">
+        <div className="mt-4">
           <QualitativeBlock
             section="comparative"
             scopeKey={industry}
@@ -263,28 +264,28 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
   const tickers = firms.map((f) => f.ticker);
   const gs = payload.groupShares;
 
-  const cell = "px-3 py-2 text-right font-mono tabular-nums whitespace-nowrap";
+  const cell = "num tabular-nums";
   const gapRow = "text-xs text-white/55";
 
   return (
     <div className="panel p-4">
-      <p className="text-xs text-white/50 mb-3">
+      <p className="text-xs text-white/55 mb-2">
         {payload.fiscalYear != null && <>Fiscal year {payload.fiscalYear}. </>}
         {payload.dataNote}
         {payload.crossIndustry && (
           <> A rival from another industry shows its own fiscal year and industry under its ticker.</>
         )}
       </p>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div className="tbl-wrap">
+        <table className="tbl">
           <thead>
-            <tr className="border-b border-white/10 text-white/60">
-              <th className="px-3 py-2 text-left font-normal">Figure</th>
+            <tr>
+              <th scope="col" className="tbl-pin">Figure</th>
               {firms.map((f) => (
-                <th key={f.ticker} className="px-3 py-2 text-right font-mono font-normal" title={f.name ?? undefined}>
+                <th key={f.ticker} scope="col" className="num" title={f.name ?? undefined}>
                   {f.ticker}
                   {f.fromRelationshipMap && (f.fiscalYear != null || f.industry) && (
-                    <span className="block text-[11px] font-sans text-white/55 whitespace-nowrap">
+                    <span className="block text-[0.6875rem] font-sans normal-case tracking-normal text-white/55 whitespace-nowrap">
                       {[f.fiscalYear != null ? `FY ${f.fiscalYear}` : null, f.industry].filter(Boolean).join(" · ")}
                     </span>
                   )}
@@ -295,8 +296,8 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
           <tbody>
             {HEAD_TO_HEAD_ROWS.map((row, i) => (
               <Fragment key={row.key}>
-                <tr className="border-t border-white/5">
-                  <td className="px-3 py-2 text-white/80">
+                <tr className={rivalFirms.length > 0 ? "[&>td]:border-b-0" : undefined}>
+                  <td className="tbl-pin text-white/80">
                     <MetricTerm metric={row.label} resolve={resolveComparativeDef} asSpan />
                   </td>
                   {firms.map((f) => (
@@ -307,7 +308,7 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
                 </tr>
                 {rivalFirms.length > 0 && (
                   <tr className={gapRow}>
-                    <td className="px-3 pb-2">gap to {baseFirm.ticker}</td>
+                    <td className="tbl-pin pt-0">gap to {baseFirm.ticker}</td>
                     <td className={cell} />
                     {rivalFirms.map((f) => (
                       <td key={f.ticker} className={cell}>
@@ -319,15 +320,15 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
                 {i === ROE_ROW_COUNT - 1 && (
                   <>
                     <tr className={gapRow}>
-                      <td className="px-3 pb-2">ROE as margin × turnover × multiplier</td>
+                      <td className="tbl-pin">ROE as margin × turnover × multiplier</td>
                       {firms.map((f) => (
-                        <td key={f.ticker} className={cell}>
+                        <td key={f.ticker} className={cn(cell, roeBreakdown(f) == null && "na")}>
                           {roeBreakdown(f) ?? "not available"}
                         </td>
                       ))}
                     </tr>
                     <tr>
-                      <td colSpan={firms.length + 1} className="px-3 pb-3 text-xs text-white/55 leading-5">
+                      <td colSpan={firms.length + 1} className="text-xs text-white/55 leading-5">
                         {ROE_TEACHING}
                       </td>
                     </tr>
@@ -340,8 +341,8 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
                 const shares = sharesForYear(gs, yi, tickers);
                 return (
                   <Fragment key={year}>
-                    <tr className="border-t border-white/5">
-                      <td className="px-3 py-2 text-white/80">
+                    <tr className={shares && rivalFirms.length > 0 ? "[&>td]:border-b-0" : undefined}>
+                      <td className="tbl-pin text-white/80">
                         Share of group revenue, {YEAR_LABELS[yi] ?? ""} ({year})
                       </td>
                       {shares ? (
@@ -351,14 +352,14 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
                           </td>
                         ))
                       ) : (
-                        <td colSpan={firms.length} className="px-3 py-2 text-right text-white/50">
+                        <td colSpan={firms.length} className="num na">
                           {NOT_COMPARABLE}
                         </td>
                       )}
                     </tr>
                     {shares && rivalFirms.length > 0 && (
                       <tr className={gapRow}>
-                        <td className="px-3 pb-2">gap to {baseFirm.ticker}</td>
+                        <td className="tbl-pin pt-0">gap to {baseFirm.ticker}</td>
                         <td className={cell} />
                         {rivalFirms.map((f, ri) => (
                           <td key={f.ticker} className={cell}>
@@ -373,7 +374,7 @@ function HeadToHeadTable({ payload }: { payload: HeadToHeadPayload }) {
           </tbody>
         </table>
       </div>
-      {gs?.basis && <p className="text-xs text-white/55 mt-3">Share of group revenue uses {gs.basis}.</p>}
+      {gs?.basis && <p className="text-xs text-white/55 mt-2">Share of group revenue uses {gs.basis}.</p>}
     </div>
   );
 }

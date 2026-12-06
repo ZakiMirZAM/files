@@ -75,7 +75,7 @@ export function SynthesisReview({ sector, industry, ticker }: SynthesisReviewPro
   if (stages.length === 0) return null;
 
   return (
-    <div className="panel-soft p-4 mb-6 space-y-4">
+    <div className="panel-soft p-4 mb-4 space-y-3">
       <p className="eyebrow">{SYNTHESIS_REVIEW.eyebrow}</p>
       <p className="text-xs text-white/55 leading-relaxed max-w-3xl">
         {SYNTHESIS_REVIEW.intro}

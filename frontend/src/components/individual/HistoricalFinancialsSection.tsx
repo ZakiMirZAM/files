@@ -44,9 +44,9 @@ export function HistoricalFinancialsSection({ metrics, recessionBands = [] }: Hi
   const openMetric = metrics.find((m) => m.id === openId) ?? null;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">
           Statement Trends
         </h2>
       </header>
@@ -95,7 +95,7 @@ export function HistoricalFinancialsSection({ metrics, recessionBands = [] }: Hi
       </div>
 
       {openMetric && (
-        <div className="mt-4 panel p-1 animate-fade-up">
+        <div className="mt-4 panel p-1">
           <MetricBlock metric={openMetric} recessionBands={recessionBands} embedded />
           <div className="px-4 pb-4">
             <MetricTrendQuestion

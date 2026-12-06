@@ -37,7 +37,7 @@ export function ReverseDcfValuation({ data }: { data: ReverseBreakevenApplicable
 
   return (
     <div>
-      <h4 className="font-display text-lg font-semibold text-white mb-3">The valuation that justifies today's price</h4>
+      <h4 className="text-sm font-semibold text-white mb-3">The valuation that justifies today's price</h4>
       {driver?.valuation ? (
         <>
           <div role="group" aria-label="Driver" className="inline-flex flex-wrap rounded-sm border border-gold/15 overflow-hidden mb-4">
@@ -83,7 +83,7 @@ function Column({ title, v, rows, side, verdict }: {
 }) {
   return (
     <div className="rounded-sm border border-white/[0.06] p-4 space-y-4 min-w-0">
-      <h3 className="font-display text-lg font-semibold text-white">{title}</h3>
+      <h3 className="section-h">{title}</h3>
 
       <dl className="space-y-1 text-sm">
         {rows.map((r) => (
@@ -109,14 +109,14 @@ function Column({ title, v, rows, side, verdict }: {
         </div>
       </dl>
 
-      <div className="overflow-x-auto">
-        <table className="border-collapse text-sm w-full" style={{ minWidth: 640 }}>
+      <div className="tbl-wrap">
+        <table className="tbl" style={{ minWidth: 640 }}>
           <thead>
             <tr>
-              <th scope="col" className="text-left px-2 py-2 border-b border-gold/15"><span className="text-sm font-medium text-white">Year</span></th>
+              <th scope="col">Year</th>
               {COLUMNS.map(({ label, def }) => (
-                <th key={label} scope="col" className="text-right px-2 py-2 border-b border-gold/15 align-bottom">
-                  <span className="text-sm font-medium text-white"><MetricTerm metric={label} resolve={() => def} asSpan /></span>
+                <th key={label} scope="col" className="num">
+                  <MetricTerm metric={label} resolve={() => def} asSpan />
                 </th>
               ))}
             </tr>
@@ -124,12 +124,12 @@ function Column({ title, v, rows, side, verdict }: {
           <tbody>
             {v.rows.map((r) => (
               <tr key={r.year}>
-                <th scope="row" className="text-left px-2 py-1.5 border-b border-white/[0.06] font-mono text-[0.72rem] text-white/60 font-normal">
+                <th scope="row" className="est font-mono text-[0.8125rem] font-normal border-b-white/[0.06] text-white/60">
                   {r.year}
                 </th>
                 {[money(r.revenue), pct(r.operatingMargin), money(r.ebitAfterTax), money(r.reinvestment),
                   money(r.fcff), r.discountFactor.toFixed(4), money(r.pvFcff)].map((x, j) => (
-                  <td key={j} className="px-2 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.72rem] text-white/80">
+                  <td key={j} className="num est">
                     {x}
                   </td>
                 ))}
@@ -157,7 +157,7 @@ function Column({ title, v, rows, side, verdict }: {
           <span className="text-xs text-white/75">
             <MetricTerm metric="Intrinsic / share" resolve={() => D.valuePerShare} asSpan />
           </span>
-          <span className="font-display text-2xl font-semibold text-gold">{formatPerShare(v.valuePerShare)}</span>
+          <span className="font-mono text-2xl font-semibold text-gold">{formatPerShare(v.valuePerShare)}</span>
         </div>
         <p className="text-[0.95rem] leading-7 text-white/70">{verdict}</p>
       </div>

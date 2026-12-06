@@ -201,10 +201,10 @@ export function NextStagePanel({
   ticker,
 }: NextStagePanelProps) {
   return (
-    <section className="panel p-5 space-y-3">
-      <div className="border-b border-gold/15 pb-3">
+    <section className="panel p-4 space-y-3">
+      <div className="border-b border-gold/15 pb-2 flex items-baseline gap-2 flex-wrap">
         <p className="eyebrow">{PANEL.eyebrow}</p>
-        <h3 className="font-display text-sm font-semibold text-white mt-0.5">
+        <h3 className="section-h">
           {HEADINGS[page]}
         </h3>
       </div>

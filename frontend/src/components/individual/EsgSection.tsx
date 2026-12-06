@@ -36,9 +36,9 @@ export function EsgSection({ data, ticker, companyName, sector, industry }: EsgS
   if (!data) return null;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">ESG Analysis</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">ESG Analysis</h2>
         <DefinitionLink number={578} prominent className="mt-3">How ESG analysis works</DefinitionLink>
       </header>
 

@@ -118,24 +118,24 @@ function ComparisonTable({ p, company }: { p: SpreadsData; company: string }) {
     });
   };
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+    <div className="tbl-wrap">
+      <table className="tbl">
         <thead>
-          <tr className="text-left text-[0.7rem] font-mono uppercase tracking-wider text-white/55">
-            <th className="py-2 pr-3">Metric</th>
-            <th className="py-2 px-3 text-right">{company}</th>
-            <th className="py-2 px-3 text-right">Industry median</th>
-            <th className="py-2 px-3 text-right">Group median</th>
-            <th className="py-2 px-3 text-right">Gap to industry</th>
-            <th className="py-2 px-3 text-right">Gap to group</th>
-            <th className="py-2 pl-3 text-right">Rank (highest first)</th>
+          <tr>
+            <th scope="col">Metric</th>
+            <th scope="col" className="num">{company}</th>
+            <th scope="col" className="num">Industry median</th>
+            <th scope="col" className="num">Group median</th>
+            <th scope="col" className="num">Gap to industry</th>
+            <th scope="col" className="num">Gap to group</th>
+            <th scope="col" className="num">Rank (highest first)</th>
           </tr>
         </thead>
         <tbody>
           {groupedRows(p).map((g) => (
             <Fragment key={g.heading}>
               <tr>
-                <td colSpan={7} className="pt-4 pb-1 text-[0.7rem] font-mono uppercase tracking-wider text-gold/70">
+                <td colSpan={7} className="pt-3 pb-1 text-[0.6875rem] font-mono uppercase tracking-wider text-gold/70">
                   {g.heading}
                 </td>
               </tr>
@@ -143,8 +143,8 @@ function ComparisonTable({ p, company }: { p: SpreadsData; company: string }) {
                 const m = p.metrics![k];
                 const u = unitOf(m.unit);
                 return (
-                  <tr key={k} className="border-t border-white/[0.05]">
-                    <td className="py-1.5 pr-3">
+                  <tr key={k}>
+                    <td>
                       <button
                         type="button"
                         onClick={() => open(k)}
@@ -153,15 +153,15 @@ function ComparisonTable({ p, company }: { p: SpreadsData; company: string }) {
                         {m.label}
                       </button>
                       {CONTEXT_MARKER_KEYS.has(k) && (
-                        <span className="block text-[0.65rem] text-white/55">direction depends on context</span>
+                        <span className="block text-[0.6875rem] text-white/55">direction depends on context</span>
                       )}
                     </td>
-                    <td className="py-1.5 px-3 text-right font-mono tabular-nums text-white/90">{formatSectorValue(m.company, u)}</td>
-                    <td className="py-1.5 px-3 text-right font-mono tabular-nums text-white/65">{formatSectorValue(m.industryMedian, u)}</td>
-                    <td className="py-1.5 px-3 text-right font-mono tabular-nums text-white/65">{formatSectorValue(m.groupMedian, u)}</td>
-                    <td className="py-1.5 px-3 text-right font-mono tabular-nums text-white/65">{formatSectorValue(m.gapIndustry, gapUnitOf(m.unit))}</td>
-                    <td className="py-1.5 px-3 text-right font-mono tabular-nums text-white/65">{formatSectorValue(m.gapGroup, gapUnitOf(m.unit))}</td>
-                    <td className="py-1.5 pl-3 text-right font-mono tabular-nums text-white/65">
+                    <td className="num text-white/90">{formatSectorValue(m.company, u)}</td>
+                    <td className="num text-white/65">{formatSectorValue(m.industryMedian, u)}</td>
+                    <td className="num text-white/65">{formatSectorValue(m.groupMedian, u)}</td>
+                    <td className="num text-white/65">{formatSectorValue(m.gapIndustry, gapUnitOf(m.unit))}</td>
+                    <td className="num text-white/65">{formatSectorValue(m.gapGroup, gapUnitOf(m.unit))}</td>
+                    <td className="num text-white/65">
                       {m.rank != null ? `${m.rank} of ${m.count ?? "n/a"}` : "n/a"}
                     </td>
                   </tr>
@@ -279,7 +279,7 @@ function DeckQuestionField({
   };
 
   return (
-    <div className="panel-soft p-5">
+    <div className="panel-soft p-4">
       <p className="text-xs text-white/55 mb-1.5">Look at: {q.lookAt}</p>
       <label htmlFor={`${ticker}-${q.id}`} className="block text-[0.95rem] text-white/85 leading-snug mb-2">
         {q.boundText}
@@ -344,7 +344,7 @@ function DeckBlock({
   if (!questions.length) return null;
   return (
     <div className="space-y-3">
-      <h3 className="font-display text-xl font-semibold text-white">{fillCompany(deck.title, company)}</h3>
+      <h3 className="section-h">{fillCompany(deck.title, company)}</h3>
       {questions.map((q) => (
         <DeckQuestionField
           key={`${ticker}:${q.id}`}
@@ -444,9 +444,9 @@ export function ComparisonSection({ ticker, resolvedTicker, companyName, events,
   };
 
   return (
-    <section className="space-y-5 animate-fade-up">
+    <section className="space-y-5">
       <header>
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+        <h2 className="section-h">
           How {companyName} differs
         </h2>
         {p && (
@@ -483,7 +483,7 @@ export function ComparisonSection({ ticker, resolvedTicker, companyName, events,
           </div>
 
           <div>
-            <h3 className="font-display text-xl font-semibold text-white mb-3">Question the comparison</h3>
+            <h3 className="section-h mb-3">Question the comparison</h3>
             {!allowed && <p className="mb-2 text-[0.7rem] text-white/55">{budgetWaitMessage(seconds)}</p>}
             {gatherFailed && <p className="mb-2 text-[0.7rem] text-white/55">{CONNECT_AI.gatherFailed}</p>}
             <QuestionBox

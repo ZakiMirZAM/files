@@ -15,15 +15,14 @@ import { cn } from "../lib/cn";
 import { openDefinition } from "../lib/definitionPanelStore";
 import { ECON_PANEL_OFFSET } from "../lib/economicDefinitions";
 import { buildRecessionAreas, visibleRecessions, RecessionLegend } from "./RecessionOverlay";
+import { CHART, CHART_SERIES } from "../lib/chartTheme";
 
 interface FedModelSectionProps {
   fedModel?: FedModel | null;
   recessionBands?: RecessionBand[];
 }
 
-const GOLD = "#c9a84c";
-const GOLD_SOFT = "#d9b85c";
-const TREASURY = "#7c9fd6";
+const TREASURY = CHART_SERIES[1];
 
 const pct = (v: number | null | undefined, d = 3): string =>
   v == null || !Number.isFinite(v) ? "n/a" : `${v.toFixed(d)}%`;
@@ -85,17 +84,17 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
     spread == null ? null : `${spread >= 0 ? "+" : ""}${spread.toFixed(3)}pp spread`;
 
   return (
-    <article className="panel overflow-hidden animate-fade-up">
-      <div className="w-full flex items-center gap-3 px-6 md:px-8 py-4">
+    <article className="panel overflow-hidden">
+      <div className="w-full flex items-center gap-3 px-4 py-3">
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
           className="flex-1 min-w-0 flex items-center gap-4 text-left group"
         >
-          <div className="flex-1 min-w-0">
-            <p className="eyebrow mb-1">Equities vs bonds · Fed model</p>
-            <h2 className="font-display text-xl md:text-2xl font-semibold text-white leading-tight">
+          <div className="flex-1 min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <p className="eyebrow text-white/55">Equities vs bonds · Fed model</p>
+            <h2 className="section-h">
               Earnings Yield vs 1-Year Treasury
             </h2>
           </div>
@@ -106,7 +105,7 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
           )}
           <ChevronDown
             className={cn(
-              "w-5 h-5 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
+              "w-4 h-4 text-white/55 shrink-0 transition-transform duration-200 group-hover:text-gold",
               open && "rotate-180",
             )}
           />
@@ -116,7 +115,7 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
           onClick={() => openDefinition(ECON_PANEL_OFFSET + 64)}
           aria-label="Read the Earnings Yield vs 1-Year Treasury definition"
           title="Definition"
-          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
+          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.6875rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
         >
           <BookOpen className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Define</span>
@@ -124,9 +123,9 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
       </div>
 
       {open && (
-      <div className="px-6 md:px-8 pb-8 pt-1 border-t border-gold/10">
+      <div className="px-4 pb-4 pt-3 border-t border-white/[0.06]">
       {snap ? (
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-2 mb-4">
           <Stat label="Earnings yield (trailing)" value={pct(snap.earningsYield)} accent />
           <Stat label="Earnings yield (forward)" value={pct(snap.forwardEarningsYield)} accent />
           <Stat label="1Y Treasury (DGS1)" value={pct(snap.treasuryYield)} />
@@ -146,7 +145,7 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
           />
         </div>
       ) : (
-        <div className="rounded-sm border border-gold/20 bg-gold/[0.06] px-4 py-3 mb-6 text-sm text-white/55">
+        <div className="rounded-sm border border-gold/20 bg-gold/[0.06] px-3 py-2 mb-4 text-[0.8125rem] text-white/55">
           The earnings-yield snapshot draws on published S&P 500 earnings and the live Yahoo
           Finance price; it populates once the market-data sources have loaded. The 1-Year Treasury
           history is shown below in the meantime.
@@ -165,18 +164,18 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
               tickFormatter={(v: number) => `${v.toFixed(0)}%`}
             />
             <Tooltip
-              contentStyle={{ background: "#15161a", border: "1px solid rgba(201,168,76,0.25)", borderRadius: 4, fontSize: 12 }}
               formatter={(value, name) => [`${Number(value).toFixed(3)}%`, String(name)]}
             />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
+            <Legend wrapperStyle={{ fontSize: 11 }} />
             {recessionEls}
             <Line
               type="monotone"
               dataKey="treasury"
               name="1Y Treasury"
               stroke={TREASURY}
-              strokeWidth={1.6}
+              strokeWidth={CHART.line}
               dot={false}
+              activeDot={{ r: 3, fill: TREASURY }}
               connectNulls
               isAnimationActive={false}
             />
@@ -184,10 +183,10 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
               type="monotone"
               dataKey="ey"
               name="Earnings yield (trailing)"
-              stroke={GOLD}
-              strokeWidth={2}
+              stroke={CHART.gold}
+              strokeWidth={CHART.line}
               dot={false}
-              activeDot={{ r: 4, fill: GOLD }}
+              activeDot={{ r: 3, fill: CHART.gold }}
               connectNulls
               isAnimationActive={false}
             />
@@ -195,10 +194,11 @@ export function FedModelSection({ fedModel, recessionBands = [] }: FedModelSecti
               type="monotone"
               dataKey="fey"
               name="Earnings yield (forward)"
-              stroke={GOLD_SOFT}
-              strokeWidth={1.6}
+              stroke={CHART.gold}
+              strokeWidth={CHART.line}
               strokeDasharray="5 3"
               dot={false}
+              activeDot={{ r: 3, fill: CHART.gold }}
               connectNulls
               isAnimationActive={false}
             />
@@ -224,9 +224,9 @@ function Stat({
   className?: string;
 }) {
   return (
-    <div className="panel-soft px-3 py-2.5">
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/55 leading-tight">{label}</p>
-      <p className={cn("font-mono text-[0.95rem] mt-1", accent ? "text-gold" : "text-white/85", className)}>{value}</p>
+    <div className="border-t border-white/[0.06] pt-1.5">
+      <p className="text-[0.6875rem] uppercase tracking-wider text-white/55 leading-tight">{label}</p>
+      <p className={cn("font-mono text-sm mt-0.5", accent ? "text-gold" : "text-white/85", className)}>{value}</p>
     </div>
   );
 }

@@ -13,12 +13,12 @@ import { fetchSectorEtf } from "../lib/api";
 import type { SectorEtfData } from "../lib/types";
 import { cn } from "../lib/cn";
 import { ChartSkeleton } from "./Skeletons";
+import { CHART } from "../lib/chartTheme";
 
 interface SectorPriceChartProps {
   sector: string;
 }
 
-const GOLD = "#c9a84c";
 const yr = (period: string): string => (period.length >= 4 ? period.slice(0, 4) : period);
 const usd = (v: number): string =>
   `$${v.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
@@ -62,18 +62,18 @@ export function SectorPriceChart({ sector }: SectorPriceChartProps) {
     <article className="panel overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left hover:bg-white/[0.02] transition-colors"
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-white/[0.02] transition-colors"
       >
         <div className="flex items-center gap-3 min-w-0">
           <span className="eyebrow">Index fund</span>
-          <span className="font-display text-base text-white truncate">
+          <span className="text-sm font-semibold text-white truncate">
             {sector} price chart
             {data?.ticker ? <span className="text-gold font-mono text-sm ml-2">{data.ticker}</span> : null}
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           {data?.latest != null && (
-            <span className="font-mono text-sm text-white/80">{usd(data.latest)}</span>
+            <span className="font-mono tabular-nums text-sm text-white/80">{usd(data.latest)}</span>
           )}
           <ChevronDown
             className={cn("w-4 h-4 text-white/55 transition-transform", open && "rotate-180")}
@@ -82,7 +82,7 @@ export function SectorPriceChart({ sector }: SectorPriceChartProps) {
       </button>
 
       {open && (
-        <div className="px-5 pb-5">
+        <div className="px-4 pb-4">
           {!loaded ? (
             <div className="pt-4">
               <ChartSkeleton heightClass="h-80" bars={16} label="Loading price history…" />
@@ -92,7 +92,7 @@ export function SectorPriceChart({ sector }: SectorPriceChartProps) {
               <div className="h-80 -mx-2">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data!.history} margin={{ top: 12, right: 24, left: 8, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="2 4" vertical={false} />
+                    <CartesianGrid strokeDasharray="2 4" vertical={false} stroke={CHART.grid} />
                     <XAxis
                       dataKey="period"
                       axisLine={false}
@@ -111,7 +111,7 @@ export function SectorPriceChart({ sector }: SectorPriceChartProps) {
                       contentStyle={{
                         background: "#15161a",
                         border: "1px solid rgba(201,168,76,0.25)",
-                        borderRadius: 4,
+                        borderRadius: 2,
                         fontSize: 12,
                       }}
                       formatter={(value) => [usd(Number(value)), data!.ticker ?? "Price"]}
@@ -120,9 +120,10 @@ export function SectorPriceChart({ sector }: SectorPriceChartProps) {
                       type="monotone"
                       dataKey="value"
                       name={data!.ticker ?? "Price"}
-                      stroke={GOLD}
-                      strokeWidth={1.8}
+                      stroke={CHART.gold}
+                      strokeWidth={CHART.line}
                       dot={false}
+                      activeDot={{ r: 3, fill: CHART.gold }}
                       isAnimationActive={false}
                     />
                   </LineChart>

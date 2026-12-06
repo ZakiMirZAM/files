@@ -37,34 +37,34 @@ export function DupontSection({ dupont: d }: DupontSectionProps) {
   const recent = d.rows.slice(-8);
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">
           5-Factor ROE Decomposition
         </h2>
       </header>
 
       {/* The multiplicative chain */}
-      <div className="panel-soft p-5 mb-4">
+      <div className="panel-soft p-4 mb-4">
         <div className="flex flex-wrap items-stretch gap-2">
           {FACTORS.map((f, i) => (
             <div key={f.key} className="flex items-center gap-2">
               <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5 min-w-[112px]">
-                <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
+                <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">
                   <MetricTerm metric={f.label} scope="dupont" />
                 </p>
                 <p className="font-mono text-lg text-white/90 leading-tight mt-0.5">{fmt(f.key, f.kind)}</p>
-                <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">{f.sub}</p>
+                <p className="text-[0.6875rem] font-mono text-white/55 mt-0.5">{f.sub}</p>
               </div>
               <span className="text-gold/70 font-mono text-lg">{i < FACTORS.length - 1 ? "×" : "="}</span>
             </div>
           ))}
           <div className="rounded-sm border border-gold/40 bg-gold/10 px-3 py-2.5 min-w-[112px]">
-            <p className="text-[0.65rem] uppercase tracking-wider text-gold/70">
+            <p className="text-[0.6875rem] uppercase tracking-wider text-gold/70">
               <MetricTerm metric="ROE" scope="dupont" />
             </p>
             <p className="font-mono text-lg text-gold leading-tight mt-0.5">{pct(d.roe)}</p>
-            <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">NI / Avg Equity</p>
+            <p className="text-[0.6875rem] font-mono text-white/55 mt-0.5">NI / Avg Equity</p>
           </div>
         </div>
 
@@ -87,18 +87,18 @@ export function DupontSection({ dupont: d }: DupontSectionProps) {
 
       {/* Per-year history */}
       {recent.length > 1 && (
-        <div className="panel-soft p-5">
-          <p className="eyebrow mb-4">History · FY{recent[0].year}–{recent[recent.length - 1].year}</p>
-          <div className="overflow-x-auto">
-            <table className="border-collapse text-sm w-full" style={{ minWidth: 480 }}>
+        <div className="panel-soft p-4">
+          <p className="eyebrow mb-3">History · FY{recent[0].year}–{recent[recent.length - 1].year}</p>
+          <div className="tbl-wrap">
+            <table className="tbl" style={{ minWidth: 480 }}>
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[150px]">
-                    <span className="label">Lever</span>
+                  <th scope="col" className="tbl-pin min-w-[150px]">
+                    Lever
                   </th>
                   {recent.map((r) => (
-                    <th key={r.year} className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[64px]">
-                      <span className="text-[0.7rem] font-mono text-white/55">{r.year}</span>
+                    <th key={r.year} scope="col" className="num min-w-[64px]">
+                      {r.year}
                     </th>
                   ))}
                 </tr>
@@ -113,15 +113,15 @@ export function DupontSection({ dupont: d }: DupontSectionProps) {
                   { label: "= ROE", get: (r: Dupont["rows"][number]) => pct(r.roe) },
                 ].map((sr) => (
                   <tr key={sr.label}>
-                    <th className={cn(
-                      "sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal",
+                    <th scope="row" className={cn(
+                      "tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]",
                       sr.label === "= ROE" && "text-gold",
                     )}>
-                      <span className="text-[0.8rem] text-white/75">{sr.label}</span>
+                      <span className="text-[0.8125rem] text-white/75">{sr.label}</span>
                     </th>
                     {recent.map((r, i) => (
                       <td key={i} className={cn(
-                        "px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem]",
+                        "num",
                         sr.label === "= ROE" ? "text-gold" : "text-white/80",
                       )}>
                         {sr.get(r)}

@@ -8,7 +8,7 @@ import { GUIDE_SECTIONS } from "../../lib/guideContent";
 
 export function GuideContent() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-6">
       {GUIDE_SECTIONS.map((section) => (
         <section key={section.id} id={section.id} className="scroll-mt-24">
           <Markdown content={section.body} />

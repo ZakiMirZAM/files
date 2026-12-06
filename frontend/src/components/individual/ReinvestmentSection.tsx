@@ -113,9 +113,9 @@ export function ReinvestmentSection({
   const currency = capexSplit?.currency;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Reinvestment and Value</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Reinvestment and Value</h2>
         <div className="flex flex-wrap gap-2 mt-3">
           <DefinitionLink number={196} prominent>How owner earnings work</DefinitionLink>
           <DefinitionLink number={76} prominent>How R&amp;D capitalization works</DefinitionLink>
@@ -124,7 +124,7 @@ export function ReinvestmentSection({
 
       <div className="space-y-4">
         {capexSplit && (
-          <div className="panel-soft p-5">
+          <div className="panel-soft p-4">
             <p className="eyebrow mb-4">Capex split</p>
             {capexSplit.applicable ? (
               <>
@@ -148,7 +148,7 @@ export function ReinvestmentSection({
         )}
 
         {rnd?.applicable && (
-          <div className="panel-soft p-5">
+          <div className="panel-soft p-4">
             <p className="eyebrow mb-4">R&amp;D capitalization</p>
             <FigureTable
               columns={["As reported", "R&D treated as an investment"]}
@@ -162,7 +162,7 @@ export function ReinvestmentSection({
           </div>
         )}
 
-        <div className="panel-soft p-5">
+        <div className="panel-soft p-4">
           <QualitativeBlock section="individual" scopeKey={ticker} groups={deck} storageSuffix="reinvestment" defaultOpen hideHeader />
         </div>
       </div>
@@ -174,16 +174,16 @@ export function ReinvestmentSection({
 
 function FigureTable({ columns, rows }: { columns: string[]; rows: { label: string; metric?: string; cells: string[] }[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="border-collapse text-sm w-full" style={{ minWidth: 520 }}>
+    <div className="tbl-wrap">
+      <table className="tbl" style={{ minWidth: 520 }}>
         <thead>
           <tr>
-            <th scope="col" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[220px]">
-              <span className="label">Line</span>
+            <th scope="col" className="tbl-pin min-w-[220px]">
+              Line
             </th>
             {columns.map((c) => (
-              <th key={c} scope="col" className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[84px]">
-                <span className="text-[0.7rem] font-mono text-white/55">{c}</span>
+              <th key={c} scope="col" className="num min-w-[84px]">
+                {c}
               </th>
             ))}
           </tr>
@@ -191,8 +191,8 @@ function FigureTable({ columns, rows }: { columns: string[]; rows: { label: stri
         <tbody>
           {rows.map((r) => (
             <tr key={r.label}>
-              <th scope="row" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal max-w-[320px]">
-                <span className="text-[0.8rem] text-white/75">
+              <th scope="row" className="tbl-pin normal-case tracking-normal font-normal whitespace-normal border-b-white/[0.06] max-w-[320px]">
+                <span className="text-[0.8125rem] text-white/75">
                   {r.metric ? (
                     <MetricTerm metric={r.metric} asSpan>
                       {r.label}
@@ -205,7 +205,7 @@ function FigureTable({ columns, rows }: { columns: string[]; rows: { label: stri
               {r.cells.map((v, i) => (
                 <td
                   key={i}
-                  className="px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem] text-white/80 whitespace-nowrap"
+                  className="num text-white/80"
                 >
                   {v}
                 </td>

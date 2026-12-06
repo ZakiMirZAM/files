@@ -132,14 +132,14 @@ export function QualitativeBlock({ section, scopeKey, hideHeader = false, dataCo
         <button
           type="button"
           onClick={() => setOpenGroups(new Set(groups.map((g) => g.title)))}
-          className="px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider text-white/50 hover:text-gold transition-colors"
+          className="px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider text-white/50 hover:text-gold transition-colors"
         >
           Expand all
         </button>
         <button
           type="button"
           onClick={() => setOpenGroups(new Set())}
-          className="px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider text-white/50 hover:text-gold transition-colors border-l border-gold/15"
+          className="px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider text-white/50 hover:text-gold transition-colors border-l border-gold/15"
         >
           Collapse all
         </button>
@@ -153,9 +153,9 @@ export function QualitativeBlock({ section, scopeKey, hideHeader = false, dataCo
         <div className="flex justify-end border-b border-gold/15 pb-4">{controls}</div>
       ) : (
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-gold/15 pb-4">
-          <div>
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <p className="eyebrow">Qualitative</p>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">
+            <h2 className="section-h">
               Frameworks & Open Questions
             </h2>
           </div>
@@ -176,7 +176,7 @@ export function QualitativeBlock({ section, scopeKey, hideHeader = false, dataCo
                 aria-expanded={isOpen}
                 aria-controls={bodyId}
                 onClick={() => toggle(group.title)}
-                className="w-full flex items-center gap-3 px-5 py-4 text-left group"
+                className="w-full flex items-center gap-3 px-4 py-3 text-left group"
               >
                 <ChevronDown
                   className={cn(
@@ -184,7 +184,7 @@ export function QualitativeBlock({ section, scopeKey, hideHeader = false, dataCo
                     isOpen && "rotate-180 text-gold",
                   )}
                 />
-                <h3 className="flex-1 min-w-0 font-display text-base md:text-lg font-semibold text-gold leading-tight">
+                <h3 className="flex-1 min-w-0 section-h leading-tight">
                   {group.title}
                 </h3>
                 <span
@@ -197,7 +197,7 @@ export function QualitativeBlock({ section, scopeKey, hideHeader = false, dataCo
                 </span>
               </button>
               {isOpen && (
-                <div id={bodyId} className="px-5 pb-5 pt-1 border-t border-gold/10 space-y-4">
+                <div id={bodyId} className="px-4 pb-4 pt-1 border-t border-gold/10 space-y-4">
                   {group.questions.map((q) => (
                     // Keyed by the scope too: the page decks stay mounted while
                     // the route's subject changes (one company to the next), and
@@ -291,7 +291,7 @@ function ReasonsCheck({
       </button>
       {error && <p className="mt-1 text-xs text-white/50">{error}</p>}
       {reply && (
-        <div className="mt-2 panel-soft p-4 text-sm text-white/75 leading-relaxed">
+        <div className="mt-2 border-t border-white/[0.06] pt-3 text-sm text-white/75 leading-relaxed">
           <p className="text-[0.7rem] font-mono uppercase tracking-wider text-white/55 mb-2">
             Ask AI on your reasons (your answer is unchanged)
           </p>

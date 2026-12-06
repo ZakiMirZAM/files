@@ -674,7 +674,7 @@ export function AiChat({ active, companion = false, tutorSeed, persist }: AiChat
                   : "Ask a question"
             }
             aria-label="Your question"
-            className="flex-1 resize-none rounded-sm bg-ink-800 border border-gold/15 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold/40"
+            className="flex-1 resize-none rounded-sm bg-ink-800 border border-gold/15 px-3 py-2 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-gold/40 focus:ring-1 focus:ring-gold/60"
           />
           <button
             type="submit"

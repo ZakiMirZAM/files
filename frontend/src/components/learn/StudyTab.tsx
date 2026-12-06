@@ -104,15 +104,15 @@ function StudySetup({ onStart }: { onStart: (queue: Card[], source: Source) => v
 
   if (decks !== undefined && decks.length === 0) {
     return (
-      <div className="panel-soft py-10 text-center">
-        <GraduationCap className="w-8 h-8 mx-auto text-white/15 mb-3" strokeWidth={1.5} />
+      <div className="panel-soft py-6 text-center">
+        <GraduationCap className="w-6 h-6 mx-auto text-white/15 mb-2" strokeWidth={1.5} />
         <p className="text-sm text-white/55">Make or import a deck in the Decks tab first.</p>
       </div>
     );
   }
 
   return (
-    <div className="panel p-4 md:p-5 space-y-5 max-w-xl">
+    <div className="panel p-4 space-y-4 max-w-xl">
       <label className="block space-y-1.5">
         <span className="label">Deck</span>
         <select
@@ -139,7 +139,7 @@ function StudySetup({ onStart }: { onStart: (queue: Card[], source: Source) => v
           " "
         ) : (
           <>
-            <span className="text-gold font-semibold">{countText(due.count, due.capped)}</span>{" "}
+            <span className="font-mono text-gold font-semibold">{countText(due.count, due.capped)}</span>{" "}
             {due.count === 1 && !due.capped ? "card is" : "cards are"} due
             now.
           </>
@@ -152,7 +152,7 @@ function StudySetup({ onStart }: { onStart: (queue: Card[], source: Source) => v
           <input
             type="radio"
             name="study-count"
-            className="accent-gold w-5 h-5"
+            className="accent-gold w-4 h-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:ring-offset-1 focus-visible:ring-offset-ink-800"
             checked={mode === "all"}
             onChange={() => setMode("all")}
           />
@@ -162,7 +162,7 @@ function StudySetup({ onStart }: { onStart: (queue: Card[], source: Source) => v
           <input
             type="radio"
             name="study-count"
-            className="accent-gold w-5 h-5"
+            className="accent-gold w-4 h-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:ring-offset-1 focus-visible:ring-offset-ink-800"
             checked={mode === "number"}
             onChange={() => setMode("number")}
           />
@@ -172,7 +172,7 @@ function StudySetup({ onStart }: { onStart: (queue: Card[], source: Source) => v
             inputMode="numeric"
             min={1}
             step={1}
-            className="field w-28 py-2"
+            className="field w-28 py-2 font-mono"
             value={number}
             onFocus={() => setMode("number")}
             onChange={(e) => setNumber(e.target.value)}
@@ -302,7 +302,7 @@ function StudySession({
 
   if (!card && more) {
     return (
-      <div className="panel p-5 space-y-4 max-w-xl">
+      <div className="panel p-4 space-y-3 max-w-xl">
         {fetchFailed ? (
           <>
             <p className="text-sm text-white/70">The next cards could not be loaded.</p>
@@ -329,8 +329,8 @@ function StudySession({
   if (!card) {
     const c = session.counts;
     return (
-      <div className="panel p-5 space-y-4 max-w-xl">
-        <h2 className="font-display text-xl font-semibold text-white">Session done</h2>
+      <div className="panel p-4 space-y-3 max-w-xl">
+        <h2 className="section-h">Session done</h2>
         <p className="text-sm text-white/70">
           You rated {session.reviewed.toLocaleString()} {session.reviewed === 1 ? "card" : "cards"}: {c[1]} Again ·{" "}
           {c[2]} Hard · {c[3]} Good · {c[4]} Easy.
@@ -346,9 +346,9 @@ function StudySession({
   const preview = revealed ? previewDue(card.srs) : null;
 
   return (
-    <div className="space-y-4 max-w-2xl">
+    <div className="space-y-3 max-w-2xl">
       <div className="flex items-center justify-between gap-3 text-xs text-white/55">
-        <span>
+        <span className="font-mono">
           {countText(session.queue.length, more)} left · {session.reviewed.toLocaleString()} done
         </span>
         <button
@@ -360,13 +360,13 @@ function StudySession({
         </button>
       </div>
 
-      <div className="panel p-5 md:p-6 space-y-4 min-h-[14rem]">
+      <div className="panel p-4 space-y-3 min-h-[12rem]">
         <p className="eyebrow">{card.srs ? "Review" : "New card"}</p>
-        <p className="text-lg text-white whitespace-pre-wrap break-words leading-relaxed">{card.front || " "}</p>
+        <p className="text-base text-white whitespace-pre-wrap break-words leading-relaxed">{card.front || " "}</p>
         {revealed && (
           <>
             <div className="divider-gold" />
-            <p className="text-base text-white/80 whitespace-pre-wrap break-words leading-relaxed">{card.back || " "}</p>
+            <p className="text-[0.9375rem] text-white/80 whitespace-pre-wrap break-words leading-relaxed">{card.back || " "}</p>
             {/* Puts the card in the chat box; the reader may pick a book there and sends it. */}
             <button
               type="button"
@@ -386,7 +386,7 @@ function StudySession({
       </div>
 
       {!revealed ? (
-        <button type="button" className="btn-gold min-h-[52px] w-full" onClick={() => setRevealed(true)}>
+        <button type="button" className="btn-gold min-h-[44px] w-full" onClick={() => setRevealed(true)}>
           Show answer
         </button>
       ) : (
@@ -398,15 +398,15 @@ function StudySession({
               disabled={saving}
               onClick={() => void answer(r.value)}
               className={cn(
-                "min-h-[56px] rounded-sm border px-3 py-2 flex flex-col items-center justify-center transition-colors disabled:opacity-50",
-                r.value === 1 && "border-loss/40 text-loss hover:bg-loss/10",
+                "min-h-[48px] rounded-sm border px-3 py-1.5 flex flex-col items-center justify-center transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
+                r.value === 1 && "border-loss/40 text-loss-strong hover:bg-loss/10",
                 r.value === 2 && "border-white/15 text-white/80 hover:bg-white/5",
                 r.value === 3 && "border-gold/40 text-gold hover:bg-gold/10",
-                r.value === 4 && "border-gain/40 text-gain hover:bg-gain/10",
+                r.value === 4 && "border-gain/40 text-gain-strong hover:bg-gain/10",
               )}
             >
               <span className="text-sm font-semibold">{r.label}</span>
-              {preview && <span className="text-[0.7rem] opacity-70">{formatWait(preview[r.value])}</span>}
+              {preview && <span className="font-mono text-[0.7rem] opacity-70">{formatWait(preview[r.value])}</span>}
             </button>
           ))}
         </div>

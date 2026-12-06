@@ -38,7 +38,7 @@ export function NotebookPanel({ open, onClose }: NotebookPanelProps) {
         inert={!open}
         aria-label="Notebook"
         className={cn(
-          "notebook-panel bg-ink-900/95 backdrop-blur-md",
+          "notebook-panel bg-ink-900",
           // mobile/tablet: fixed overlay sliding from the right
           "fixed inset-y-0 right-0 z-50 w-full sm:w-[420px]",
           "transform transition-[width,transform] duration-300",

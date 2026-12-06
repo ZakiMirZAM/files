@@ -12,7 +12,7 @@ interface EvidenceTileProps {
 export function EvidenceTile({ tile }: EvidenceTileProps) {
   const isUnavailable = tile.rawValue == null;
   return (
-    <div className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-2">
+    <div className="border-t border-white/[0.06] px-1 pt-2 pb-1">
       <MetricTerm metric={tile.label} resolve={resolveIndustryDef} asSpan className="text-xs text-white/60 block mb-0.5">
         {tile.label}
       </MetricTerm>
@@ -21,7 +21,7 @@ export function EvidenceTile({ tile }: EvidenceTileProps) {
         {!isUnavailable && tile.suffix ? ` ${tile.suffix}` : ""}
       </span>
       {tile.percentile && (
-        <span className="block text-[0.65rem] text-white/55 mt-0.5">
+        <span className="block text-[0.6875rem] text-white/55 mt-0.5">
           {tile.percentile}
         </span>
       )}

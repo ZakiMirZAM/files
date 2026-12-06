@@ -49,8 +49,8 @@ export function InvestorQuestions() {
   }
 
   return (
-    <div className="space-y-5">
-      <div className="panel-soft px-5 py-4">
+    <div className="space-y-3">
+      <div className="panel-soft px-4 py-3">
         <p className="text-sm text-white/65 leading-relaxed">
           These are the exact questions this software asks at each stage of the analysis workflow, surfaced here
           unchanged. Treat them as a standing checklist while you manage the simulated portfolio. Tick the ones
@@ -68,11 +68,11 @@ export function InvestorQuestions() {
           <section key={key} className="panel overflow-hidden">
             <button
               onClick={() => toggleStage(key)}
-              className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left hover:bg-white/[0.02] transition-colors"
+              className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-white/[0.02] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold/60"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-baseline gap-2">
                 <span className="eyebrow">Stage</span>
-                <span className="font-display text-lg text-white">{label}</span>
+                <span className="text-sm font-semibold text-white">{label}</span>
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 <span className="font-mono text-xs text-white/55">
@@ -83,28 +83,28 @@ export function InvestorQuestions() {
             </button>
 
             {isOpen && (
-              <div className="px-5 pb-5 space-y-6">
+              <div className="px-4 pb-4 space-y-4 border-t border-white/[0.06]">
                 {groups.map((group) => (
                   <div key={group.title}>
-                    <h4 className="font-display text-sm font-semibold text-gold mt-2 mb-2.5 flex items-center gap-2.5">
+                    <h4 className="section-h mt-3 mb-1.5 flex items-center gap-2.5">
                       <span className="block w-4 h-px bg-gold/50" />
                       {group.title}
                     </h4>
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-0.5">
                       {group.questions.map((q) => {
                         const isChecked = checked.has(q.id);
                         return (
                           <li key={q.id}>
-                            <label className="flex items-start gap-3 px-3 py-2 rounded-sm hover:bg-white/[0.02] cursor-pointer">
+                            <label className="flex items-start gap-3 px-2 py-1.5 rounded-sm hover:bg-white/[0.02] cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={isChecked}
                                 onChange={() => toggleQuestion(q.id)}
-                                className="mt-1 accent-gold w-4 h-4 shrink-0"
+                                className="mt-1 accent-gold w-4 h-4 shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60"
                               />
                               <span
                                 className={cn(
-                                  "text-sm leading-7 text-white/80",
+                                  "text-sm leading-6 text-white/80",
                                   isChecked && "text-white/55 line-through decoration-gold/40",
                                 )}
                               >

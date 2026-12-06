@@ -266,7 +266,7 @@ export function IndividualPage() {
 
         <section className="space-y-4">
           <header>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+            <h2 className="section-h">
               Business Overview &amp; SWOT
             </h2>
           </header>
@@ -337,10 +337,10 @@ export function IndividualPage() {
 
         {/* Is that growth genuine and sustainable? A standing deck the user answers. */}
         {growthDeck.length > 0 && (
-          <section className="animate-fade-up" data-tour="growth-viability">
-            <header className="mb-5">
+          <section data-tour="growth-viability">
+            <header className="mb-3">
               <div className="flex flex-wrap items-end justify-between gap-3">
-                <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+                <h2 className="section-h">
                   Is This Growth Real?
                 </h2>
                 {growthFlagged > 0 && (

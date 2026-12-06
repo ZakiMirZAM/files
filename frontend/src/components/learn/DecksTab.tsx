@@ -58,7 +58,7 @@ export function DecksTab({ onStudy }: DecksTabProps) {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -113,7 +113,7 @@ export function DecksTab({ onStudy }: DecksTabProps) {
           type="button"
           aria-expanded={aiOpen}
           onClick={() => setAiOpen((o) => !o)}
-          className="w-full flex items-center justify-between gap-3 px-4 py-3 min-h-[44px] text-left"
+          className="w-full flex items-center justify-between gap-3 px-3 py-2 min-h-[44px] text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold/60"
         >
           <span className="inline-flex items-center gap-2 text-sm font-medium text-white">
             <Sparkles className="w-4 h-4 text-gold" /> Make a deck with AI
@@ -121,13 +121,13 @@ export function DecksTab({ onStudy }: DecksTabProps) {
           <ChevronDown className={cn("w-4 h-4 text-white/55 transition-transform", aiOpen && "rotate-180")} />
         </button>
         {aiOpen && (
-          <div className="px-4 pb-4">
+          <div className="px-3 pb-3 pt-3 border-t border-white/[0.06]">
             <AiDeckGenerator onCreated={(id) => setOpenDeck(id)} />
           </div>
         )}
       </section>
 
-      <section className="space-y-2" aria-label="Your decks">
+      <section className="space-y-1.5" aria-label="Your decks">
         <p className="label">Your decks</p>
 
         {decks === undefined && (
@@ -139,8 +139,8 @@ export function DecksTab({ onStudy }: DecksTabProps) {
         )}
 
         {decks !== undefined && decks.length === 0 && (
-          <div className="panel-soft py-10 text-center">
-            <Layers className="w-8 h-8 mx-auto text-white/15 mb-3" strokeWidth={1.5} />
+          <div className="panel-soft py-6 text-center">
+            <Layers className="w-6 h-6 mx-auto text-white/15 mb-2" strokeWidth={1.5} />
             <p className="text-sm text-white/55">No decks yet. Create one, import a file, or make one with AI.</p>
           </div>
         )}
@@ -200,7 +200,7 @@ function DeckRow({ deck, onOpen, onStudy }: { deck: Doc<"learnDecks">; onOpen: (
   };
 
   return (
-    <div className="panel-soft p-3 flex flex-wrap sm:flex-nowrap items-center gap-3">
+    <div className="panel-soft px-3 py-1.5 flex flex-wrap sm:flex-nowrap items-center gap-3">
       <div className="min-w-0 flex-1">
         {renaming ? (
           <input
@@ -220,8 +220,8 @@ function DeckRow({ deck, onOpen, onStudy }: { deck: Doc<"learnDecks">; onOpen: (
           />
         ) : (
           <button type="button" onClick={onOpen} className="text-left w-full min-h-[44px]">
-            <span className="block text-white font-medium break-words hover:text-gold transition-colors">{deck.name}</span>
-            <span className="block text-xs text-white/55 mt-0.5">
+            <span className="block text-sm text-white font-medium break-words hover:text-gold transition-colors">{deck.name}</span>
+            <span className="block font-mono text-[0.6875rem] text-white/55 mt-0.5">
               {stats ? `${countText(stats.cards, stats.cardsCapped)} ${stats.cards === 1 && !stats.cardsCapped ? "card" : "cards"} · ` : ""}
               {stats && stats.due > 0 ? (
                 <span className="text-gold">{countText(stats.due, stats.dueCapped)} due</span>

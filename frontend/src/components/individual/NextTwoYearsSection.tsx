@@ -45,9 +45,11 @@ function fmt(v: number | null | undefined, unit: Unit, currency?: string | null)
 
 const NOT_SAVED = "Not a number, so it was not saved";
 
-const TH = "px-2.5 py-2 border-b border-gold/10 text-right min-w-[72px]";
-const TH_TEXT = "text-[0.7rem] font-mono text-white/55";
-const TD = "px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem] text-white/80";
+const TH = "num min-w-[72px]";
+/** A model, consensus or your-estimate period: projected, so marked `est`. */
+const TH_EST = "num est min-w-[72px]";
+const TD = "num text-white/80";
+const TD_EST = "num est text-white/80";
 
 interface NextTwoYearsSectionProps {
   data: NextTwoYearsBlock;
@@ -123,52 +125,52 @@ export function NextTwoYearsSection({ data, scopeKey, company, forecast, variant
   const consensusCells = (key: NextTwoYearsKey) =>
     years.flatMap((y, i) => {
       if (key !== "revenue" && key !== "eps") {
-        return [0, 1, 2].map((j) => <td key={`${i}-${j}`} className={TD} />);
+        return [0, 1, 2].map((j) => <td key={`${i}-${j}`} className={TD_EST} />);
       }
       const unit = ROWS[key].unit;
       const fig: ConsensusFigure | null = key === "revenue" ? y.revenue : y.eps;
       // Consensus is shown only when it ties to the accounts, so it shares their currency.
       const range = fig && fig.low != null && fig.high != null ? `${fmt(fig.low, unit, currency)} to ${fmt(fig.high, unit, currency)}` : "n/a";
       return [
-        <td key={`${i}-avg`} className={TD}>{fig ? fmt(fig.avg, unit, currency) : "n/a"}</td>,
-        <td key={`${i}-range`} className={TD}>{fig ? range : "n/a"}</td>,
-        <td key={`${i}-n`} className={TD}>{fig?.analysts ?? "n/a"}</td>,
+        <td key={`${i}-avg`} className={TD_EST}>{fig ? fmt(fig.avg, unit, currency) : "n/a"}</td>,
+        <td key={`${i}-range`} className={TD_EST}>{fig ? range : "n/a"}</td>,
+        <td key={`${i}-n`} className={TD_EST}>{fig?.analysts ?? "n/a"}</td>,
       ];
     });
 
   return (
-    <div className="panel-soft p-5 mt-6">
-      <h4 className="font-display text-lg font-semibold text-white mb-4">Next two years</h4>
-      <div className="overflow-x-auto">
-        <table className="border-collapse text-sm w-full" style={{ minWidth: 520 }}>
+    <div className="panel-soft p-4 mt-4">
+      <h4 className="text-sm font-semibold text-white mb-3">Next two years</h4>
+      <div className="tbl-wrap">
+        <table className="tbl" style={{ minWidth: 520 }}>
           <thead>
             <tr>
-              <th scope="col" rowSpan={hasConsensus ? 3 : 2} className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[150px]">
-                <span className="text-sm font-medium text-white">Line</span>
+              <th scope="col" rowSpan={hasConsensus ? 3 : 2} className="tbl-pin min-w-[150px]">
+                Line
               </th>
-              {[`Last reported (FY${lastFiscalYear})`, `Model year 1 (FY${modelYears[0]})`, `Model year 2 (FY${modelYears[1]})`].map((h) => (
-                <th key={h} scope="col" rowSpan={hasConsensus ? 3 : 2} className={TH}>
-                  <span className={TH_TEXT}>{h}</span>
+              {[`Last reported (FY${lastFiscalYear})`, `Model year 1 (FY${modelYears[0]})`, `Model year 2 (FY${modelYears[1]})`].map((h, i) => (
+                <th key={h} scope="col" rowSpan={hasConsensus ? 3 : 2} className={i === 0 ? TH : TH_EST}>
+                  {h}
                 </th>
               ))}
               {hasConsensus && (
-                <th scope="colgroup" colSpan={years.length * 3} className={TH}>
-                  <span className={TH_TEXT}>Consensus (Yahoo Finance)</span>
+                <th scope="colgroup" colSpan={years.length * 3} className={TH_EST}>
+                  Consensus (Yahoo Finance)
                 </th>
               )}
-              <th scope="colgroup" colSpan={2} className={TH}>
-                <span className={TH_TEXT}>Your estimate</span>
+              <th scope="colgroup" colSpan={2} className={TH_EST}>
+                Your estimate
               </th>
             </tr>
             <tr>
               {years.map((y, i) => (
-                <th key={i} scope="colgroup" colSpan={3} className={TH}>
-                  <span className={TH_TEXT}>{y.fiscalYear != null ? `FY${y.fiscalYear}` : y.label === "current" ? "Current year" : "Next year"}</span>
+                <th key={i} scope="colgroup" colSpan={3} className={TH_EST}>
+                  {y.fiscalYear != null ? `FY${y.fiscalYear}` : y.label === "current" ? "Current year" : "Next year"}
                 </th>
               ))}
               {modelYears.map((y) => (
-                <th key={y} scope="col" rowSpan={hasConsensus ? 2 : 1} className={TH}>
-                  <span className={TH_TEXT}>FY{y}</span>
+                <th key={y} scope="col" rowSpan={hasConsensus ? 2 : 1} className={TH_EST}>
+                  FY{y}
                 </th>
               ))}
             </tr>
@@ -176,8 +178,8 @@ export function NextTwoYearsSection({ data, scopeKey, company, forecast, variant
               <tr>
                 {years.flatMap((_, i) =>
                   ["Average", "Low to high", "Analysts"].map((h) => (
-                    <th key={`${i}-${h}`} scope="col" className={TH}>
-                      <span className={TH_TEXT}>{h}</span>
+                    <th key={`${i}-${h}`} scope="col" className={TH_EST}>
+                      {h}
                     </th>
                   )),
                 )}
@@ -190,20 +192,20 @@ export function NextTwoYearsSection({ data, scopeKey, company, forecast, variant
               if (!meta) return null;
               return (
                 <tr key={r.key}>
-                  <th scope="row" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal">
-                    <span className="text-[0.8rem] text-white/75">
+                  <th scope="row" className="tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]">
+                    <span className="text-[0.8125rem] text-white/75">
                       <MetricTerm metric={meta.metric} asSpan>{meta.label}</MetricTerm>
                     </span>
                   </th>
                   <td className={TD}>{fmt(r.lastReported, meta.unit, currency)}</td>
-                  <td className={TD}>{fmt(r.model1, meta.unit, currency)}</td>
-                  <td className={TD}>{fmt(r.model2, meta.unit, currency)}</td>
+                  <td className={TD_EST}>{fmt(r.model1, meta.unit, currency)}</td>
+                  <td className={TD_EST}>{fmt(r.model2, meta.unit, currency)}</td>
                   {consensusCells(r.key)}
                   {(["y1", "y2"] as const).map((slot, i) => {
                     const typed = draft[r.key]?.[slot];
                     const rejected = isRejected(typed);
                     return (
-                      <td key={slot} className="px-1.5 py-1 border-b border-white/[0.05]">
+                      <td key={slot} className="num est px-1.5 py-1">
                         <input
                           type="text"
                           inputMode="decimal"
@@ -214,7 +216,7 @@ export function NextTwoYearsSection({ data, scopeKey, company, forecast, variant
                           value={typed ?? ""}
                           onChange={(e) => setCell(r.key, slot, e.target.value)}
                           className={cn(
-                            "w-[88px] rounded-sm border bg-ink-900 px-2 py-1 text-right font-mono text-[0.76rem] text-white/90 placeholder:text-white/30 focus:outline-none focus:ring-1",
+                            "w-[88px] rounded-sm border bg-ink-900 px-2 py-1 text-right font-mono not-italic text-[0.76rem] text-white/90 placeholder:text-white/30 focus:outline-none focus:ring-1",
                             rejected ? "border-loss focus:ring-loss/60" : "border-gold/20 focus:ring-gold/40",
                           )}
                         />

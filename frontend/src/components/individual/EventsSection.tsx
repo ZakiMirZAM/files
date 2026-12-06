@@ -90,7 +90,7 @@ function PastReports({ ticker, onRead }: { ticker: string; onRead: (ev: CompanyE
                       className="flex items-center justify-between gap-3 rounded-sm border border-gold/10 bg-white/[0.015] px-3 py-1.5"
                     >
                       <div className="flex items-center gap-2.5 flex-wrap min-w-0">
-                        <span className="font-mono text-[0.68rem] font-semibold px-2 py-0.5 rounded-sm border border-gold/30 text-gold whitespace-nowrap">
+                        <span className="font-mono text-[0.6875rem] font-semibold px-2 py-0.5 rounded-sm border border-gold/30 text-gold whitespace-nowrap">
                           {r.form}
                         </span>
                         {r.reportDate && (
@@ -179,20 +179,20 @@ export function EventsSection({ events, ticker, companyName }: EventsSectionProp
   };
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Latest Filings</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Latest Filings</h2>
         <DefinitionLink number={596} prominent className="mt-3">What a 10-K and 10-Q are</DefinitionLink>
       </header>
 
-      <div className="panel-soft p-5">
+      <div className="panel-soft p-4">
         {error && <p className="text-sm text-loss-strong mb-3">{error}</p>}
         <ul className="space-y-2.5">
           {events.map((ev) => (
             <li key={ev.accession} className="rounded-sm border border-gold/10 bg-white/[0.015] px-3 py-2.5">
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-2.5 flex-wrap min-w-0">
-                  <span className="font-mono text-[0.68rem] font-semibold px-2 py-0.5 rounded-sm border border-gold/30 text-gold whitespace-nowrap">
+                  <span className="font-mono text-[0.6875rem] font-semibold px-2 py-0.5 rounded-sm border border-gold/30 text-gold whitespace-nowrap">
                     {ev.form}
                   </span>
                   <span className="font-mono text-[0.75rem] text-white/55 whitespace-nowrap">{ev.filingDate}</span>

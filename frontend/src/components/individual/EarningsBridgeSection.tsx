@@ -34,16 +34,16 @@ export function EarningsBridgeSection({ data, ticker, companyName }: EarningsBri
   });
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Earnings Bridge</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Earnings Bridge</h2>
         {data.periodEnd && (
           <p className="text-[0.7rem] font-mono text-white/55 mt-1.5">10-K period ending {data.periodEnd}</p>
         )}
         <DefinitionLink number={530} prominent className="mt-3">How earnings normalization works</DefinitionLink>
       </header>
 
-      <div className="panel-soft p-5 mb-5 max-w-xl">
+      <div className="panel-soft p-4 mb-5 max-w-xl">
         <p className="eyebrow mb-3 inline-flex items-center gap-2">
           <Receipt className="w-4 h-4" /> Income Statement Walk
         </p>

@@ -35,27 +35,27 @@ export function ManagementCompSection({ data, ticker, companyName }: ManagementC
   });
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Executive Compensation</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Executive Compensation</h2>
         <DefinitionLink number={583} prominent className="mt-3">What analyzing executive compensation means</DefinitionLink>
       </header>
 
-      <div className="panel-soft p-5 mb-5">
+      <div className="panel-soft p-4 mb-5">
         <p className="eyebrow mb-3 inline-flex items-center gap-2">
           <Users className="w-4 h-4" /> Pay Proxy &amp; Filing
         </p>
         <div className="grid grid-cols-3 gap-3 text-sm mb-3">
           <div>
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC" asSpan /></p>
+            <p className="text-[0.6875rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC" asSpan /></p>
             <p className="font-mono text-white/85 mt-0.5">{money(data.sbc)}</p>
           </div>
           <div>
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC / revenue" asSpan /></p>
+            <p className="text-[0.6875rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC / revenue" asSpan /></p>
             <p className="font-mono text-white/85 mt-0.5">{pct(data.sbcToRevenue)}</p>
           </div>
           <div>
-            <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC / net income" asSpan /></p>
+            <p className="text-[0.6875rem] uppercase tracking-wider text-white/55"><MetricTerm metric="SBC / net income" asSpan /></p>
             <p className="font-mono text-white/85 mt-0.5">{pct(data.sbcToNetIncome)}</p>
           </div>
         </div>
@@ -74,7 +74,7 @@ export function ManagementCompSection({ data, ticker, companyName }: ManagementC
         )}
       </div>
 
-      <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mb-4">Compensation</h2>
+      <h2 className="section-h mb-4">Compensation</h2>
       <QualitativeBlock
         section="individual"
         scopeKey={ticker}
@@ -84,8 +84,8 @@ export function ManagementCompSection({ data, ticker, companyName }: ManagementC
         hideHeader
       />
 
-      <div className="mt-8">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Board &amp; Governance</h2>
+      <div className="mt-4">
+        <h2 className="section-h">Board &amp; Governance</h2>
         <DefinitionLink number={584} prominent className="mt-3 mb-4">How board and governance analysis works</DefinitionLink>
         <QualitativeBlock
           section="individual"

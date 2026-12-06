@@ -28,21 +28,21 @@ export function GuidePage() {
         eyebrow="Help"
         title="How IntrinsicEd works"
         actions={
-          <button type="button" onClick={() => startWelcomeTour()} className="btn-outline">
+          <button type="button" onClick={() => startWelcomeTour()} className="btn-outline px-3 py-1.5 text-xs">
             <Compass className="w-4 h-4" aria-hidden="true" />
             Take the tour
           </button>
         }
       />
 
-      <nav aria-label="Guide contents" className="panel-soft p-5 mb-12">
-        <p className="label mb-3">On this page</p>
-        <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-2">
+      <nav aria-label="Guide contents" className="panel-soft rounded-sm p-4 mb-6">
+        <p className="label mb-2">On this page</p>
+        <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-1.5">
           {GUIDE_SECTIONS.map((section, i) => (
             <li key={section.id} className="text-sm">
               <a
                 href={`#${section.id}`}
-                className="flex gap-2 text-white/65 hover:text-gold transition-colors"
+                className="flex gap-2 text-white/65 hover:text-gold transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60"
               >
                 <span className="font-mono text-[0.7rem] text-white/55 pt-0.5">
                   {String(i + 1).padStart(2, "0")}

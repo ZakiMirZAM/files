@@ -105,12 +105,12 @@ function McCard({
   const revealed = Boolean(r.revealed);
   const correct = r.choice === q.answer;
   return (
-    <li className="panel-soft p-4 space-y-3">
+    <li className="panel-soft p-3 space-y-2.5">
       <p className="text-sm text-white leading-relaxed">
-        <span className="text-gold mr-2">{n}.</span>
+        <span className="font-mono text-gold mr-2">{n}.</span>
         {q.prompt}
       </p>
-      <div className="space-y-2" role="radiogroup" aria-label={`Question ${n} choices`}>
+      <div className="space-y-1.5" role="radiogroup" aria-label={`Question ${n} choices`}>
         {q.choices.map((c, i) => {
           const chosen = r.choice === i;
           const isAnswer = i === q.answer;
@@ -123,7 +123,7 @@ function McCard({
               disabled={revealed}
               onClick={() => onChange({ ...r, choice: i })}
               className={cn(
-                "w-full text-left flex items-start gap-2 rounded-sm border px-3 py-2.5 text-sm transition-colors",
+                "w-full text-left flex items-start gap-2 rounded-sm border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                 !revealed && (chosen ? "border-gold/60 bg-gold/10 text-white" : "border-white/10 text-white/75 hover:border-gold/30"),
                 revealed && isAnswer && "border-gain/60 bg-gain/10 text-white",
                 revealed && chosen && !isAnswer && "border-loss/60 bg-loss/10 text-white",
@@ -132,8 +132,8 @@ function McCard({
             >
               <span className="font-mono text-xs mt-0.5 text-white/50">{LETTERS[i]}</span>
               <span className="flex-1">{c}</span>
-              {revealed && isAnswer && <Check className="w-4 h-4 text-gain shrink-0" aria-label="Correct answer" />}
-              {revealed && chosen && !isAnswer && <X className="w-4 h-4 text-loss shrink-0" aria-label="Your choice" />}
+              {revealed && isAnswer && <Check className="w-4 h-4 text-gain-strong shrink-0" aria-label="Correct answer" />}
+              {revealed && chosen && !isAnswer && <X className="w-4 h-4 text-loss-strong shrink-0" aria-label="Your choice" />}
             </button>
           );
         })}
@@ -148,13 +148,13 @@ function McCard({
           >
             Check
           </button>
-          <button type="button" className="btn-ghost" onClick={() => onChange({ ...r, revealed: true })}>
+          <button type="button" className="btn-ghost px-3 py-1.5" onClick={() => onChange({ ...r, revealed: true })}>
             Show answer
           </button>
         </div>
       ) : (
         <div className="space-y-1.5">
-          <p className={cn("text-sm font-medium", r.choice === undefined ? "text-white/70" : correct ? "text-gain" : "text-loss")}>
+          <p className={cn("text-sm font-medium", r.choice === undefined ? "text-white/70" : correct ? "text-gain-strong" : "text-loss-strong")}>
             {r.choice === undefined ? `The answer is ${LETTERS[q.answer]}.` : correct ? "Correct." : `Not quite. The answer is ${LETTERS[q.answer]}.`}
           </p>
           {q.explanation && <p className="text-sm text-white/70 leading-relaxed">{q.explanation}</p>}
@@ -214,9 +214,9 @@ function ShortCard({
   }
 
   return (
-    <li className="panel-soft p-4 space-y-3">
+    <li className="panel-soft p-3 space-y-2.5">
       <p className="text-sm text-white leading-relaxed">
-        <span className="text-gold mr-2">{n}.</span>
+        <span className="font-mono text-gold mr-2">{n}.</span>
         {q.prompt}
       </p>
       <textarea
@@ -248,7 +248,7 @@ function ShortCard({
                   aria-checked={r.selfScore === g.score}
                   onClick={() => onChange(r.selfScore === g.score ? r : { ...withoutAi(r), selfScore: g.score })}
                   className={cn(
-                    "px-3 py-1.5 text-sm rounded-sm border transition-colors",
+                    "px-3 py-1.5 text-xs rounded-sm border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                     r.selfScore === g.score ? "border-gold/60 text-gold bg-gold/10" : "border-white/15 text-white/60 hover:text-white",
                   )}
                 >
@@ -263,9 +263,9 @@ function ShortCard({
                 {grading && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                 {grading ? "The AI is grading" : r.aiScore !== undefined ? "Ask the AI to grade again" : "Ask the AI to grade"}
               </button>
-              {error && <p className="text-sm text-loss">{error}</p>}
+              {error && <p className="text-sm text-loss-strong">{error}</p>}
               {r.aiScore !== undefined && r.aiFeedback && (
-                <div className="rounded-sm border border-gold/15 bg-gold/[0.04] p-3 space-y-1">
+                <div className="border-t border-white/[0.06] pt-2 space-y-1">
                   <p className="text-sm font-medium text-gold">AI grade: {scoreWord(r.aiScore)}</p>
                   <p className="text-sm text-white/75 leading-relaxed">{r.aiFeedback}</p>
                 </div>
@@ -405,19 +405,19 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
   const shorts = questions.map((q, i) => ({ q, i })).filter((x) => x.q.type === "short");
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <button type="button" className="btn-ghost px-0" onClick={onBack}>
         <ArrowLeft className="w-4 h-4" /> Back to tests
       </button>
       <header>
-        <h2 className="font-display text-2xl font-semibold text-white">{test.title}</h2>
+        <h2 className="section-h">{test.title}</h2>
         {test.prompt && <p className="text-sm text-white/55 mt-1">{test.prompt}</p>}
       </header>
 
       {mcs.length > 0 && (
-        <section className="space-y-3">
+        <section className="space-y-2">
           <p className="label">Multiple choice</p>
-          <ol className="space-y-3">
+          <ol className="space-y-2">
             {mcs.map(({ q, i }) => (
               <McCard key={i} q={q as McQuestion} n={++n} r={responses[i] ?? {}} onChange={set(i)} />
             ))}
@@ -426,9 +426,9 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
       )}
 
       {shorts.length > 0 && (
-        <section className="space-y-3">
+        <section className="space-y-2">
           <p className="label">Short answer</p>
-          <ol className="space-y-3">
+          <ol className="space-y-2">
             {shorts.map(({ q, i }) => (
               <ShortCard key={i} q={q as ShortQuestion} n={++n} r={responses[i] ?? {}} onChange={set(i)} />
             ))}
@@ -440,7 +440,7 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
         {result ? (
           <>
             <p className="text-sm text-white">
-              Your score: <span className="text-gold font-semibold">{formatScore(result.score, result.total)}</span>
+              Your score: <span className="font-mono text-gold font-semibold">{formatScore(result.score, result.total)}</span>
             </p>
             <div className="flex flex-wrap gap-2">
               {result.score < result.total && (
@@ -471,7 +471,7 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
             </button>
           </>
         )}
-        {error && <p className="text-sm text-loss">{error}</p>}
+        {error && <p className="text-sm text-loss-strong">{error}</p>}
       </section>
 
       {result && debrief && shelf && (
@@ -496,7 +496,7 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
           <ul className="space-y-1.5">
             {attempts.map((a) => (
               <li key={a._id} className="panel-soft px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="text-white/60">{new Date(a.completedAt).toLocaleString()}</span>
+                <span className="font-mono text-xs text-white/60">{new Date(a.completedAt).toLocaleString()}</span>
                 <span className="flex items-center gap-3">
                   {a.score < a.total && (
                     <button
@@ -507,7 +507,7 @@ export function TestRunner({ testId, onBack }: TestRunnerProps) {
                       Review wrong answers
                     </button>
                   )}
-                  <span className="text-white">{formatScore(a.score, a.total)}</span>
+                  <span className="font-mono text-white">{formatScore(a.score, a.total)}</span>
                 </span>
               </li>
             ))}

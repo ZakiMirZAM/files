@@ -177,6 +177,10 @@ body {
   .tbl td {
     @apply px-2.5 py-1.5 align-middle text-white/85 border-b border-white/[0.06];
   }
+  /* A row header reads as a label in its row, not as a column header. */
+  .tbl tbody th {
+    @apply align-middle text-[0.8125rem] normal-case tracking-normal font-normal text-white/85 border-b-white/[0.06] whitespace-normal;
+  }
   .tbl tbody tr:hover > td {
     @apply bg-white/[0.03];
   }
@@ -185,6 +189,14 @@ body {
   }
   .tbl-sticky thead th {
     @apply sticky top-0 z-10 bg-ink-800;
+  }
+  /* Totals stay in view with the header, so a result row is never scrolled away. */
+  .tbl-sticky tfoot {
+    @apply sticky bottom-0 z-10;
+  }
+  .tbl-sticky tfoot th,
+  .tbl-sticky tfoot td {
+    @apply bg-ink-800 border-t border-gold/20;
   }
   .tbl .tbl-pin {
     @apply sticky left-0 z-[5] bg-ink-800 border-r border-white/[0.06];

@@ -49,9 +49,9 @@ export function ShenanigansSection({ shenanigans }: ShenanigansSectionProps) {
     : "border-gain/30 bg-gain-ghost text-gain";
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Financial Shenanigans</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Financial Shenanigans</h2>
         <DefinitionLink number={77} prominent className="mt-3">How the financial shenanigans framework works</DefinitionLink>
       </header>
 
@@ -106,12 +106,12 @@ export function ShenanigansSection({ shenanigans }: ShenanigansSectionProps) {
       )}
 
       {/* Qualitative checklist */}
-      <div className="panel-soft p-5">
+      <div className="panel-soft p-4">
         <p className="eyebrow mb-4">Qualitative checklist, questions to work through</p>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {shenanigans.questions.map((g) => (
             <div key={g.category}>
-              <h4 className="font-display text-sm font-semibold text-gold/80 mb-2 flex items-center gap-2">
+              <h4 className="text-sm font-semibold text-gold/80 mb-2 flex items-center gap-2">
                 <span className="block w-3 h-px bg-gold/50" />
                 {g.category}
               </h4>
@@ -163,7 +163,7 @@ function ScoreCard({ score }: { score: ForensicScore }) {
         </div>
         <span
           className={cn(
-            "text-[0.62rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border whitespace-nowrap",
+            "text-[0.6875rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border whitespace-nowrap",
             style.pill,
           )}
         >
@@ -176,11 +176,11 @@ function ScoreCard({ score }: { score: ForensicScore }) {
       </p>
 
       {score.applicable && score.threshold_note && (
-        <p className="text-[0.68rem] font-mono text-white/55 mt-1.5">{score.threshold_note}</p>
+        <p className="text-[0.6875rem] font-mono text-white/55 mt-1.5">{score.threshold_note}</p>
       )}
 
       {score.applicable && score.low_confidence && score.confidence && (
-        <p className="text-[0.68rem] text-gold/70 mt-1.5 flex items-start gap-1">
+        <p className="text-[0.6875rem] text-gold/70 mt-1.5 flex items-start gap-1">
           <Minus className="w-3 h-3 mt-0.5 flex-shrink-0" />
           {score.confidence}
         </p>
@@ -216,7 +216,7 @@ function ScoreCard({ score }: { score: ForensicScore }) {
                       style={{ width: `${(Math.abs(c.contribution ?? 0) / maxContribution) * 100}%` }}
                     />
                   </div>
-                  {c.note && <p className="text-[0.66rem] text-white/55 mt-0.5 leading-tight">{c.note}</p>}
+                  {c.note && <p className="text-[0.6875rem] text-white/55 mt-0.5 leading-tight">{c.note}</p>}
                 </li>
               ))}
             </ul>
@@ -232,12 +232,12 @@ function FlagCard({ flag }: { flag: ShenaniganFlag }) {
     <div className={cn("rounded-sm border px-4 py-3", SEVERITY_STYLE[flag.severity])}>
       <div className="flex items-center justify-between gap-2 mb-1">
         <MetricTerm metric={flag.label} scope="shenanigans" className="text-sm font-medium text-white/90 leading-tight" />
-        <span className="text-[0.65rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border border-current/30">
+        <span className="text-[0.6875rem] uppercase tracking-wider font-mono px-1.5 py-0.5 rounded-sm border border-current/30">
           {SEVERITY_LABEL[flag.severity]}
         </span>
       </div>
       <p className="text-[0.8rem] text-white/65 leading-snug">{flag.detail}</p>
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/55 font-mono mt-1.5">{flag.category}</p>
+      <p className="text-[0.6875rem] uppercase tracking-wider text-white/55 font-mono mt-1.5">{flag.category}</p>
     </div>
   );
 }

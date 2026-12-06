@@ -28,19 +28,19 @@ export function BankProfitabilitySection({ bankProfitability: bp }: BankProfitab
   const maxNim = Math.max(0.0001, ...trend.map((r) => r.nim));
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Net Interest Margin</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Net Interest Margin</h2>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Spread breakdown */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="panel-soft p-5">
+          <div className="panel-soft p-4">
             <p className="eyebrow mb-4">Latest Spread</p>
             <div className="flex items-baseline justify-between mb-3">
               <span className="text-white/55 text-xs">Net interest margin</span>
-              <span className="font-display text-3xl font-semibold text-gold">{rate(bp.netInterestMargin)}</span>
+              <span className="font-mono text-2xl font-semibold text-gold">{rate(bp.netInterestMargin)}</span>
             </div>
             <dl className="space-y-2 text-sm mt-3">
               <Row label="Asset yield (interest income / assets)" value={rate(bp.assetYield)} />
@@ -52,19 +52,19 @@ export function BankProfitabilitySection({ bankProfitability: bp }: BankProfitab
         </div>
 
         {/* NIM trend */}
-        <div className="lg:col-span-3 panel-soft p-5">
+        <div className="lg:col-span-3 panel-soft p-4">
           <p className="eyebrow mb-4">Net Interest Margin, history</p>
           {trend.length > 0 ? (
             <div className="flex items-end gap-1.5 h-40">
               {trend.map((r) => (
                 <div key={r.year} className="flex-1 flex flex-col items-center justify-end h-full">
-                  <span className="text-[0.65rem] font-mono text-white/70 mb-1">{(r.nim * 100).toFixed(3)}</span>
+                  <span className="text-[0.6875rem] font-mono text-white/70 mb-1">{(r.nim * 100).toFixed(3)}</span>
                   <div
                     className="w-full bg-gold/70 rounded-t-sm transition-all"
                     style={{ height: `${Math.max(2, (r.nim / maxNim) * 100)}%` }}
                     title={`${r.year}: NIM ${(r.nim * 100).toFixed(3)}% · yield ${(r.assetYield * 100).toFixed(3)}% · cost ${(r.fundingCost * 100).toFixed(3)}%`}
                   />
-                  <span className="text-[0.65rem] font-mono text-white/55 mt-1">{`'${String(r.year).slice(2)}`}</span>
+                  <span className="text-[0.6875rem] font-mono text-white/55 mt-1">{`'${String(r.year).slice(2)}`}</span>
                 </div>
               ))}
             </div>

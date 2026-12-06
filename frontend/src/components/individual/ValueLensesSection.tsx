@@ -25,7 +25,7 @@ function CardShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="panel-soft p-5">
+    <div className="panel-soft p-4">
       <p className="eyebrow mb-3 inline-flex items-center gap-2">
         {icon} <MetricTerm metric={title} asSpan />
       </p>
@@ -37,7 +37,7 @@ function CardShell({
 function Tile({ label, value, hi }: { label: string; value: string; hi?: boolean }) {
   return (
     <div className={cn("rounded-sm px-2.5 py-2 border", hi ? "border-gold/40 bg-gold/[0.06]" : "border-gold/10 bg-white/[0.015]")}>
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/55"><MetricTerm metric={label} asSpan /></p>
+      <p className="text-[0.6875rem] uppercase tracking-wider text-white/55"><MetricTerm metric={label} asSpan /></p>
       <p className={cn("font-mono text-[0.9rem] mt-0.5", hi ? "text-gold" : "text-white/85")}>{value}</p>
     </div>
   );
@@ -53,9 +53,9 @@ export function ValueLensesSection({ epv, tobinsQ, ownerEarnings }: ValueLensesS
   if (!anyContent) return null;
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">
           Earnings Power &amp; Owner Value
         </h2>
         <div className="flex flex-wrap gap-2 mt-3">
@@ -96,7 +96,7 @@ export function ValueLensesSection({ epv, tobinsQ, ownerEarnings }: ValueLensesS
                 </div>
                 {tobinsQ.trend && tobinsQ.trend.length > 1 && (
                   <div className="mt-3">
-                    <p className="text-[0.65rem] uppercase tracking-wider text-white/55 mb-1.5">History</p>
+                    <p className="text-[0.6875rem] uppercase tracking-wider text-white/55 mb-1.5">History</p>
                     <div className="flex items-end gap-1 h-14">
                       {tobinsQ.trend.slice(-10).map((t) => {
                         const max = Math.max(...tobinsQ.trend!.slice(-10).map((x) => x.q), 1);
@@ -110,7 +110,7 @@ export function ValueLensesSection({ epv, tobinsQ, ownerEarnings }: ValueLensesS
                         );
                       })}
                     </div>
-                    <div className="flex justify-between text-[0.6rem] font-mono text-white/55 mt-1">
+                    <div className="flex justify-between text-[0.6875rem] font-mono text-white/55 mt-1">
                       <span>{tobinsQ.trend.slice(-10)[0]?.year}</span>
                       <span>{tobinsQ.trend[tobinsQ.trend.length - 1]?.year}</span>
                     </div>

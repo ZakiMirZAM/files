@@ -124,7 +124,7 @@ export function ReasonedRating({
         placeholder="Write your summary here before setting a rating."
         rows={3}
         className={cn(
-          "w-full rounded-md border border-gold/20 bg-ink-900 px-3 py-2",
+          "w-full rounded-sm border border-gold/20 bg-ink-900 px-3 py-2",
           "text-sm text-white/90 placeholder:text-white/30",
           "focus:outline-none focus:ring-1 focus:ring-gold/40 resize-y",
         )}
@@ -148,7 +148,7 @@ export function ReasonedRating({
               disabled={!enabled}
               onClick={() => handleRating(n)}
               className={cn(
-                "w-9 h-9 rounded-md text-sm font-mono transition-colors",
+                "w-9 h-9 rounded-sm text-sm font-mono transition-colors",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold/60",
                 !enabled && "opacity-30 cursor-not-allowed",
                 enabled && rating === n

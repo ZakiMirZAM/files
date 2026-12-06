@@ -11,6 +11,7 @@ import { VALUE_SYSTEM_COPY, valueSystemIntro } from "../../lib/industryDecksB";
 import { MetricTerm } from "../individual/DefinitionsBlock";
 import { QualitativeBlock } from "../QualitativeBlock";
 import { cn } from "../../lib/cn";
+import { CHART, CHART_SERIES } from "../../lib/chartTheme";
 import { Link2, Loader2 } from "lucide-react";
 
 interface ValueSystemSectionProps {
@@ -87,23 +88,23 @@ function DaysChart({ data }: { data: ValueSystemData["focal"] }) {
     <div className="h-56 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={rows} margin={{ top: 8, right: 16, bottom: 4, left: 0 }}>
-          <CartesianGrid strokeDasharray="2 4" stroke="rgba(255,255,255,0.06)" />
+          <CartesianGrid strokeDasharray="2 4" stroke={CHART.grid} />
           <XAxis
             dataKey="year"
-            tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }}
+            tick={{ fill: CHART.axis, fontSize: 11 }}
           />
           <YAxis
-            tick={{ fill: "rgba(255,255,255,0.45)", fontSize: 11 }}
+            tick={{ fill: CHART.axis, fontSize: 11 }}
             width={40}
             tickFormatter={(v: number) => `${v}d`}
           />
           <Tooltip
-            contentStyle={{ background: "#10131f", border: "1px solid rgba(201,168,76,0.25)", borderRadius: 6, fontSize: 12 }}
+            contentStyle={{ background: "#10131f", border: "1px solid rgba(201,168,76,0.25)", borderRadius: 2, fontSize: 12 }}
             formatter={(v) => [`${Number(v).toFixed(1)} days`, ""]}
           />
-          <Legend wrapperStyle={{ fontSize: 11, color: "rgba(255,255,255,0.55)" }} />
-          <Line type="monotone" dataKey="daysPayable" name="Days payable" stroke="#c9a84c" strokeWidth={2} dot={{ r: 2.5 }} isAnimationActive={false} />
-          <Line type="monotone" dataKey="daysReceivable" name="Days receivable" stroke="#8fa8c9" strokeWidth={2} dot={{ r: 2.5 }} isAnimationActive={false} />
+          <Legend wrapperStyle={{ fontSize: 11, color: CHART.axis }} />
+          <Line type="monotone" dataKey="daysPayable" name="Days payable" stroke={CHART.gold} strokeWidth={CHART.line} dot={false} activeDot={{ r: 3 }} isAnimationActive={false} />
+          <Line type="monotone" dataKey="daysReceivable" name="Days receivable" stroke={CHART_SERIES[1]} strokeWidth={CHART.line} dot={false} activeDot={{ r: 3 }} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -124,15 +125,15 @@ function ChainRow({
   buyer: string;
 }) {
   return (
-    <tr className="border-t border-gold/10">
-      <th scope="row" className="text-left py-2 pr-3 font-normal text-white/60">
+    <tr>
+      <th scope="row" className="tbl-pin align-middle normal-case tracking-normal text-[0.8125rem] font-normal text-white/60 border-b-white/[0.06]">
         <MetricTerm metric={metric} asSpan>
           {label}
         </MetricTerm>
       </th>
-      <td className="py-2 px-3 text-right font-mono text-white/80">{supplier}</td>
-      <td className="py-2 px-3 text-right font-mono text-gold">{focal}</td>
-      <td className="py-2 px-3 text-right font-mono text-white/80">{buyer}</td>
+      <td className={cn("num tabular-nums text-white/80", supplier === NOT_REPORTED && "na")}>{supplier}</td>
+      <td className={cn("num tabular-nums text-gold", focal === NOT_REPORTED && "na")}>{focal}</td>
+      <td className={cn("num tabular-nums text-white/80", buyer === NOT_REPORTED && "na")}>{buyer}</td>
     </tr>
   );
 }
@@ -230,14 +231,14 @@ export function ValueSystemSection({
   const buyerCount = labelFor(buyer ?? undefined, buyer?.industry);
 
   return (
-    <section className="panel-soft p-5 space-y-5" data-tour="value-system">
+    <section className="panel-soft p-4 space-y-4" data-tour="value-system">
       <div className="flex items-center gap-2">
         <Link2 className="w-4 h-4 text-gold" />
         <p className="eyebrow">{VALUE_SYSTEM_COPY.title}</p>
       </div>
       <p className="text-sm text-white/55 max-w-3xl leading-6">{valueSystemIntro(industry)}</p>
 
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-wrap gap-3">
         {!options ? (
           <span className="inline-flex items-center gap-2 text-sm text-white/55">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading industries…
@@ -263,20 +264,20 @@ export function ValueSystemSection({
       </div>
 
       {focal && bothPicked && (supplier || buyer) && (
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+        <div className="tbl-wrap">
+          <table className="tbl">
             <thead>
               <tr>
-                <th scope="col" className="text-left py-2 pr-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+                <th scope="col" className="tbl-pin">
                   Metric
                 </th>
-                <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+                <th scope="col" className="num font-sans">
                   {supplier?.industry ?? "Supplier"}
                 </th>
-                <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-gold/80">
+                <th scope="col" className="num font-sans text-gold/80">
                   {industry} ({VALUE_SYSTEM_COPY.focalTag})
                 </th>
-                <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+                <th scope="col" className="num font-sans">
                   {buyer?.industry ?? "Buyer"}
                 </th>
               </tr>
@@ -339,7 +340,7 @@ export function ValueSystemSection({
       )}
 
       {deck.length > 0 && (
-        <div className="pt-4 border-t border-gold/10">
+        <div className="pt-3 border-t border-gold/10">
           <QualitativeBlock
             section="industry"
             scopeKey={industry}

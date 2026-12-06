@@ -31,7 +31,7 @@ export function GroupTable({ groups, firms, highlightTicker }: GroupTableProps) 
         const shape = shapeForGroup(g.label, groupLabels);
 
         return (
-          <div key={g.label} className="rounded-sm border border-gold/10 bg-white/[0.015] p-3.5">
+          <div key={g.label} className="border-t border-white/[0.06] pt-3">
             <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
               <p className="text-[0.72rem] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5">
                 <ShapeIcon shape={shape} color={color} />
@@ -45,15 +45,15 @@ export function GroupTable({ groups, firms, highlightTicker }: GroupTableProps) 
             <div className="grid grid-cols-3 gap-2 text-[0.7rem] text-white/50 mb-3">
               <div>
                 <p className="text-white/55">Combined share</p>
-                <p className="font-mono text-white/80">{pctFromFraction(g.combinedShare)}%</p>
+                <p className="font-mono tabular-nums text-white/80">{pctFromFraction(g.combinedShare)}%</p>
               </div>
               <div>
                 <p className="text-white/55">Median pre-tax return</p>
-                <p className="font-mono text-white/80">{pctFromFraction(g.medianPreTaxRoic)}%</p>
+                <p className="font-mono tabular-nums text-white/80">{pctFromFraction(g.medianPreTaxRoic)}%</p>
               </div>
               <div>
                 <p className="text-white/55">Range</p>
-                <p className="font-mono text-white/80">
+                <p className="font-mono tabular-nums text-white/80">
                   {g.preTaxRoicRange
                     ? `${pctFromFraction(g.preTaxRoicRange[0])}% to ${pctFromFraction(g.preTaxRoicRange[1])}%`
                     : "Not reported"}

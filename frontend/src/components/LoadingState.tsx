@@ -11,7 +11,7 @@ export function LoadingState({ label = "Loading..." }: { label?: string }) {
 
 export function MetricSkeleton() {
   return (
-    <div className="panel p-8">
+    <div className="panel p-4">
       <div className="h-8 w-56 bg-white/5 rounded animate-pulse mb-6" />
       <div className="h-44 bg-white/5 rounded animate-pulse mb-6" />
       <div className="grid grid-cols-6 gap-2 mb-6">
@@ -19,7 +19,7 @@ export function MetricSkeleton() {
           <div key={i} className="h-14 bg-white/5 rounded animate-pulse" />
         ))}
       </div>
-      <div className="grid grid-cols-5 gap-6">
+      <div className="grid grid-cols-5 gap-4">
         <div className="col-span-2 h-48 bg-white/5 rounded animate-pulse" />
         <div className="col-span-3 space-y-2">
           <div className="h-4 bg-white/5 rounded animate-pulse" />

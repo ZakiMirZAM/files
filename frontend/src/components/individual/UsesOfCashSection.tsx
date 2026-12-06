@@ -12,6 +12,7 @@ import type { IndividualAnalysis, UseOfCashKey, UsesOfCashYear } from "../../lib
 import { DefinitionLink, MetricTerm } from "./DefinitionsBlock";
 import { QualitativeBlock } from "../QualitativeBlock";
 import { compactLadder, moneySign, type CompactTier } from "../../lib/format";
+import { CHART, CHART_SERIES } from "../../lib/chartTheme";
 
 interface UsesOfCashSectionProps {
   analysis: IndividualAnalysis;
@@ -27,15 +28,15 @@ interface UsesOfCashSectionProps {
  *  has a definition file (capex 159, R&D 085, acquisitions 160, buybacks 167,
  *  dividends 168, debt repayment 165), so they are reused rather than duplicated. */
 const USES: ReadonlyArray<{ key: UseOfCashKey; label: string; short: string; color: string }> = [
-  { key: "capex", label: "Capital Expenditure", short: "Capex", color: "#c9a84c" },
-  { key: "rnd", label: "Research And Development Expenses", short: "R&D", color: "#7fb87c" },
-  { key: "acquisitions", label: "Acquisitions Net", short: "Acquisitions", color: "#6f9dc4" },
-  { key: "buybacks", label: "Common Stock Repurchased", short: "Buybacks", color: "#b98ac9" },
-  { key: "dividends", label: "Dividends Paid", short: "Dividends", color: "#d9b85c" },
-  { key: "debtRepaid", label: "Debt Repayment", short: "Debt repaid", color: "#c87672" },
+  { key: "capex", label: "Capital Expenditure", short: "Capex", color: CHART.gold },
+  { key: "rnd", label: "Research And Development Expenses", short: "R&D", color: CHART.gain },
+  { key: "acquisitions", label: "Acquisitions Net", short: "Acquisitions", color: CHART_SERIES[1] },
+  { key: "buybacks", label: "Common Stock Repurchased", short: "Buybacks", color: CHART_SERIES[2] },
+  { key: "dividends", label: "Dividends Paid", short: "Dividends", color: CHART_SERIES[4] },
+  { key: "debtRepaid", label: "Debt Repayment", short: "Debt repaid", color: CHART.loss },
 ];
 
-const AXIS_TICK = { fill: "rgba(255,255,255,0.45)", fontSize: 11 };
+const AXIS_TICK = { fill: CHART.axis, fontSize: 11, fontFamily: "monospace" };
 
 /** No thousands step: a line of a cash flow statement below a million prints in
  *  whole dollars here, which keeps a small buyback readable beside a large one. */
@@ -143,7 +144,7 @@ function StackedChart({ rows, unit }: {
               dataKey={u.key}
               stackId="uses"
               fill={u.color}
-              radius={i === USES.length - 1 ? [3, 3, 0, 0] : undefined}
+              radius={i === USES.length - 1 ? [1, 1, 0, 0] : undefined}
               // Recharts animates bar height up from zero, so the chart reads as
               // empty for the first second and a half. The house charts that carry
               // data rather than decoration turn it off (see DefinitionChart), and
@@ -186,9 +187,9 @@ export function UsesOfCashSection({ analysis, ticker, companyName }: UsesOfCashS
 
   if (!data.applicable) {
     return (
-      <section className="animate-fade-up">
-        <header className="mb-5">
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Uses of Cash</h2>
+      <section>
+        <header className="mb-3">
+          <h2 className="section-h">Uses of Cash</h2>
           <DefinitionLink number={800} prominent className="mt-3">
             How the uses-of-cash record works
           </DefinitionLink>
@@ -209,9 +210,9 @@ export function UsesOfCashSection({ analysis, ticker, companyName }: UsesOfCashS
   const noShareYears = years.filter((y) => !y.ocfPositive);
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Uses of Cash</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Uses of Cash</h2>
         <p className="mt-2 text-sm text-white/60 max-w-3xl">
           What management actually did with each year's{" "}
           <MetricTerm metric="Operating Cash Flow" asSpan />. The chart is the record of the
@@ -225,7 +226,7 @@ export function UsesOfCashSection({ analysis, ticker, companyName }: UsesOfCashS
       {/* Share of operating cash flow. This is the diagnostic view: a dollar figure
           rises simply because the company grew, while a share shows what management
           chose to prioritise, and the drift in the shares is the finding. */}
-      <div className="panel p-4 md:p-5">
+      <div className="panel p-4">
         <div className="flex items-baseline justify-between gap-3 flex-wrap mb-1">
           <h3 className="text-sm font-semibold text-white">
             <MetricTerm metric="Share of Operating Cash Flow" asSpan />
@@ -248,7 +249,7 @@ export function UsesOfCashSection({ analysis, ticker, companyName }: UsesOfCashS
       </div>
 
       {/* The same six uses in dollars. */}
-      <div className="panel p-4 md:p-5 mt-4">
+      <div className="panel p-4 mt-4">
         <div className="flex items-baseline justify-between gap-3 flex-wrap mb-1">
           <h3 className="text-sm font-semibold text-white">Uses of cash in dollars</h3>
           <span className="text-[0.7rem] text-white/55">reporting currency</span>

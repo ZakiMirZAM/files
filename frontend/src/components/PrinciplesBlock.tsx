@@ -52,7 +52,7 @@ export function PrinciplesBlock({ topic }: PrinciplesBlockProps) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center gap-3 px-5 py-4 text-left group"
+        className="w-full flex items-center gap-3 px-4 py-3 text-left group"
       >
         <ChevronDown
           className={cn(
@@ -61,18 +61,18 @@ export function PrinciplesBlock({ topic }: PrinciplesBlockProps) {
           )}
         />
         <BookOpen className="w-4 h-4 text-gold/70 shrink-0" />
-        <div className="flex-1 min-w-0">
-          <p className="eyebrow">Principles</p>
-          <h2 className="font-display text-base md:text-lg font-semibold text-white leading-tight mt-0.5 truncate">
+        <div className="flex-1 min-w-0 flex items-baseline gap-2">
+          <p className="eyebrow shrink-0">Principles</p>
+          <h2 className="section-h leading-tight truncate">
             {title}
           </h2>
         </div>
-        <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/55 shrink-0">
+        <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-white/55 shrink-0">
           {open ? "Hide" : "Read"}
         </span>
       </button>
       {open && (
-        <div className="px-5 pb-6 pt-2 border-t border-gold/10 max-h-[72vh] overflow-y-auto">
+        <div className="px-4 pb-4 pt-2 border-t border-gold/10 max-h-[72vh] overflow-y-auto">
           <Markdown content={body} />
         </div>
       )}

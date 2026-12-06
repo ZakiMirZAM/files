@@ -49,8 +49,8 @@ export function ForceCard({
   children,
 }: ForceCardProps) {
   return (
-    <div className="panel p-5 space-y-4">
-      <h4 className="font-display text-base font-semibold text-white">{title}</h4>
+    <div className="panel p-4 space-y-4">
+      <h4 className="text-sm font-semibold text-white">{title}</h4>
 
       {/* Evidence tiles */}
       {tiles.length > 0 && <EvidenceTiles tiles={tiles} />}

@@ -29,15 +29,15 @@ export function MetricsTrendsSection({ metricHistory, metricMeta }: MetricsTrend
   }
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Fundamental Trends</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Fundamental Trends</h2>
       </header>
 
       <div className="space-y-6">
         {groups.map(({ group, metas }) => (
           <div key={group}>
-            <h3 className="font-display text-base font-semibold text-gold/80 mb-3 flex items-center gap-2.5">
+            <h3 className="section-h mb-3 flex items-center gap-2.5">
               <span className="block w-4 h-px bg-gold/50" />
               {group}
             </h3>

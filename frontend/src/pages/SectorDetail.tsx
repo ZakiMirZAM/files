@@ -130,7 +130,7 @@ export function SectorDetail() {
   return (
     <div className="flex gap-0 lg:gap-6">
       <div className="flex-1 min-w-0">
-      <Link to="/app/sector" className="btn-ghost mb-6 -ml-2">
+      <Link to="/app/sector" className="btn-ghost mb-4 -ml-2">
         <ChevronLeft className="w-4 h-4" />
         Back to sectors
       </Link>
@@ -144,7 +144,7 @@ export function SectorDetail() {
 
       <StageGoalPanel stage="sector" />
 
-      <div className="mt-6 mb-6">
+      <div className="mt-4 mb-4">
         <QualitativeBlock
           section="sector"
           scopeKey={sector}
@@ -164,8 +164,8 @@ export function SectorDetail() {
         <PrinciplesBlock topic="sector" />
 
         <div>
-          <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-            <span className="text-gold font-mono text-sm">Define This Sector First</span>
+          <h2 className="section-h mb-1 flex items-center gap-3">
+            <span>Define This Sector First</span>
             <span className="flex-1 h-px bg-gold/15" />
           </h2>
           <p className="text-sm text-white/55 leading-6 mb-4 max-w-3xl">
@@ -213,24 +213,24 @@ export function SectorDetail() {
 
         {!industryMetrics ? (
           <div>
-            <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-              <span className="text-gold font-mono text-sm">Industry Scorecard</span>
+            <h2 className="section-h mb-1 flex items-center gap-3">
+              <span>Industry Scorecard</span>
               <span className="flex-1 h-px bg-gold/15" />
             </h2>
             <MatrixSkeleton rows={9} cols={6} label="Loading industry scorecard…" />
           </div>
         ) : industryMetrics.status === "error" ? (
           <div>
-            <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-              <span className="text-gold font-mono text-sm">Industry Scorecard</span>
+            <h2 className="section-h mb-1 flex items-center gap-3">
+              <span>Industry Scorecard</span>
               <span className="flex-1 h-px bg-gold/15" />
             </h2>
             <PanelLoadError what="industry scorecard" onRetry={() => setIndustryMetricsRetry((n) => n + 1)} />
           </div>
         ) : industryMetrics.status === "ok" ? (
           <div data-tour="sector-industries">
-            <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-              <span className="text-gold font-mono text-sm">Industry Scorecard</span>
+            <h2 className="section-h mb-1 flex items-center gap-3">
+              <span>Industry Scorecard</span>
               <span className="flex-1 h-px bg-gold/15" />
             </h2>
             {industryMetrics.data.dropped && industryMetrics.data.dropped.length > 0 && (
@@ -267,7 +267,7 @@ export function SectorDetail() {
           />
         )}
 
-        <div className="mt-16">
+        <div className="mt-6">
           <QualitativeBlock
             section="sector"
             scopeKey={sector}

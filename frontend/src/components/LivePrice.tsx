@@ -61,7 +61,7 @@ export function LivePrice({ ticker }: LivePriceProps) {
   // ─────────────────────── Loading / error states ───────────────────────
   if (status === "loading" && !quote) {
     return (
-      <article className="panel p-6 md:p-8 mb-6 animate-fade-up">
+      <article className="panel p-4 mb-4">
         <div className="flex items-center gap-3 text-white/55">
           <CircleDashed className="w-4 h-4 animate-spin" />
           <p className="text-sm font-mono">Fetching live quote for {ticker}...</p>
@@ -72,7 +72,7 @@ export function LivePrice({ ticker }: LivePriceProps) {
 
   if (status === "not_found") {
     return (
-      <article className="panel p-6 mb-6 animate-fade-up border-white/10">
+      <article className="panel p-4 mb-4 border-white/10">
         <p className="text-sm text-white/55">
           <span className="font-mono text-gold">{ticker}</span> isn't recognised by Yahoo Finance, so no live price is available. Historical financials from financials.db are still shown below.
         </p>
@@ -82,7 +82,7 @@ export function LivePrice({ ticker }: LivePriceProps) {
 
   if (status === "error" || !quote) {
     return (
-      <article className="panel p-6 mb-6 animate-fade-up border-loss/30">
+      <article className="panel p-4 mb-4 border-loss/30">
         <p className="text-sm text-loss-strong">
           Live quote unavailable {errorMsg ? `(${errorMsg})` : ""}. Historical analysis below is still based on real data from financials.db.
         </p>
@@ -100,15 +100,15 @@ export function LivePrice({ ticker }: LivePriceProps) {
   const secsUntilRefresh = Math.floor((nextRefresh % 60_000) / 1000);
 
   return (
-    <article className="panel p-6 md:p-8 mb-6 animate-fade-up">
-      <header className="flex items-start justify-between mb-5 pb-4 border-b border-gold/10 flex-wrap gap-3">
+    <article className="panel p-4 mb-4">
+      <header className="flex items-start justify-between mb-3 pb-3 border-b border-gold/10 flex-wrap gap-3">
         <div>
           <p className="eyebrow mb-1 inline-flex items-center gap-2">
             <span className="inline-flex w-1.5 h-1.5 rounded-full bg-gain animate-pulse" />
             Live · Yahoo Finance · {quote.exchange ?? "n/a"}
           </p>
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">
-            {ticker} <span className="text-white/55 font-normal text-base">
+          <h2 className="section-h mt-1">
+            {ticker} <span className="text-white/55 font-normal">
               {quote.currency !== "USD" ? quote.currency : ""}
             </span>
           </h2>
@@ -128,12 +128,12 @@ export function LivePrice({ ticker }: LivePriceProps) {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Big price */}
         <div className="lg:col-span-1">
           <p className="label mb-2">Last price</p>
           <div className="flex items-baseline gap-3">
-            <p className="font-display text-5xl md:text-6xl font-semibold text-white tracking-tight">
+            <p className="font-mono text-2xl font-semibold text-white tabular-nums">
               ${quote.price?.toFixed(3)}
             </p>
             <span className={cn("inline-flex items-center gap-1.5 text-sm font-mono", trendColor)}>
@@ -162,7 +162,7 @@ export function LivePrice({ ticker }: LivePriceProps) {
       </div>
 
       {/* Footer stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-5 border-t border-gold/10">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 pt-3 border-t border-gold/10">
         <Stat label="Market cap" value={
           quote.marketCap !== null ? formatCurrency(quote.marketCap) : "n/a"
         } />

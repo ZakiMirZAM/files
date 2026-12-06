@@ -141,7 +141,7 @@ export function ReportPage() {
 
       <StageGoalPanel stage="report" />
 
-      <div className="panel-soft p-4 mt-4 mb-6 space-y-3">
+      <div className="panel-soft rounded-sm p-3 mt-4 mb-4 space-y-2">
         <p className="eyebrow">{REPORT_PICKER.eyebrow}</p>
         <div className="flex items-center gap-3 flex-wrap">
           <div className="relative">
@@ -162,7 +162,7 @@ export function ReportPage() {
           </div>
           <button
             type="button"
-            className="btn-outline text-sm py-2"
+            className="btn-outline px-3 py-1.5 text-xs"
             disabled={!tickerInput.trim() || checking}
             onClick={() => void loadTyped()}
           >
@@ -179,7 +179,7 @@ export function ReportPage() {
           <p className="text-sm text-white/55">{REPORT_PICKER.notFound}</p>
         )}
         {suggestions.length > 0 && (
-          <div className="panel-soft overflow-hidden max-w-sm">
+          <div className="border border-white/[0.06] rounded-sm overflow-hidden max-w-sm">
             <ul>
               {suggestions.map((s) => (
                 <li key={s.ticker}>
@@ -191,7 +191,7 @@ export function ReportPage() {
                       setSuggestions([]);
                       setNotFound(false);
                     }}
-                    className="w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-white/[0.04] transition-colors text-sm"
+                    className="w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-white/[0.04] transition-colors text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold/60"
                   >
                     <span>
                       <span className="font-mono text-white font-medium">{s.ticker}</span>
@@ -206,7 +206,7 @@ export function ReportPage() {
       </div>
 
       {policy ? (
-        <div className="panel-soft p-4 mt-6 mb-6">
+        <div className="panel-soft rounded-sm p-3 mt-4 mb-4">
           <p className="eyebrow mb-2 inline-flex items-center gap-2">
             <ScrollText className="w-4 h-4" /> Your Investment Policy
           </p>
@@ -233,13 +233,13 @@ export function ReportPage() {
               Constraints: {policy.constraints}
             </p>
           )}
-          <p className="text-[0.72rem] leading-6 text-white/55 mt-2.5 pt-2.5 border-t border-gold/10">
+          <p className="text-[0.75rem] leading-6 text-white/55 mt-2 pt-2 border-t border-white/[0.06]">
             Judge every answer below against this policy. A stock can pass every test on its own
             merits and still fail yours.
           </p>
         </div>
       ) : policy === null ? (
-        <div className="panel-soft p-4 mt-6 mb-6">
+        <div className="panel-soft rounded-sm p-3 mt-4 mb-4">
           <p className="text-sm text-white/55 inline-flex items-center gap-2 flex-wrap">
             <ScrollText className="w-4 h-4 text-gold/70" />
             No Investment Policy Statement on file yet. Professionals write the policy before the
@@ -260,7 +260,7 @@ export function ReportPage() {
       )}
 
       {reviewTicker && (
-        <div className="mt-6 mb-8 space-y-3">
+        <div className="mt-4 mb-6 space-y-3">
           <p className="text-sm text-white/55 max-w-3xl">
             If you don't own {reviewTicker} yet, answer as the rules you will set on the day
             you buy. The rules behind these

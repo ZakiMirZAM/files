@@ -69,7 +69,7 @@ export function TickerSearchForm() {
         actions={<PageTourButton tourId="individual" />}
       />
 
-      <form onSubmit={handleSubmit} className="panel p-8 max-w-2xl">
+      <form onSubmit={handleSubmit} className="panel p-4 max-w-2xl">
         <div className="flex items-center gap-1 mb-3">
           <label htmlFor="ticker-input" className="label">
             Ticker symbol
@@ -105,7 +105,7 @@ export function TickerSearchForm() {
         {/* Suggestions */}
         {suggestions.length > 0 && (
           <div className="mt-3 panel-soft overflow-hidden">
-            <p className="px-3 pt-2 text-[0.65rem] uppercase tracking-wider text-white/55 font-mono">
+            <p className="px-3 pt-2 text-[0.6875rem] uppercase tracking-wider text-white/55 font-mono">
               Matches in financials.db
             </p>
             <ul>
@@ -122,7 +122,7 @@ export function TickerSearchForm() {
                       <span className="font-mono text-white font-medium">{s.ticker}</span>
                       <span className="text-white/55 text-sm ml-3">{s.name}</span>
                     </span>
-                    <span className="text-[0.65rem] font-mono text-white/55">
+                    <span className="text-[0.6875rem] font-mono text-white/55">
                       {s.sector ?? s.industry ?? ""}
                     </span>
                   </button>
@@ -149,7 +149,7 @@ export function TickerSearchForm() {
         </button>
       </form>
 
-      <div className="mt-10 max-w-2xl">
+      <div className="mt-6 max-w-2xl">
         <p className="label mb-3">Quick picks</p>
         <div className="flex flex-wrap gap-3">
           {["AAPL", "MSFT", "NVDA", "GOOGL", "META", "BRK-B", "JPM", "XOM"].map((t) => (

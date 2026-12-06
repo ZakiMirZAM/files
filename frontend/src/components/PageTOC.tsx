@@ -158,42 +158,42 @@ export function PageTOC() {
     setActiveId(id);
   };
 
+  // Desktop only: an in-flow sticky column beside the page (like the notebook and
+  // AI panels), so the open outline pushes content instead of covering it. Closed,
+  // it shrinks to a rail that holds only the toggle.
   return (
-    <>
-      {/* Toggle button: hidden on mobile, visible from lg up */}
-      <button
-        onClick={toggle}
-        aria-label={open ? "Close page outline" : "Open page outline"}
-        aria-expanded={open}
-        className={cn(
-          "hidden lg:flex fixed z-30 right-4 top-20 p-2 rounded-sm transition-all",
-          "items-center justify-center",
-          "border border-gold/20 bg-ink-900/95 backdrop-blur-md shadow-panel",
-          "text-white/55 hover:text-gold hover:border-gold/40",
-          open && "text-gold border-gold/30",
-        )}
-      >
-        {open ? <X className="w-4 h-4" /> : <List className="w-4 h-4" />}
-      </button>
+    <div
+      className={cn(
+        "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen self-start overflow-clip",
+        "border-l border-gold/10 bg-ink-800 transition-[width] duration-200",
+        open ? "w-52 xl:w-56" : "w-10",
+      )}
+    >
+      <div className="h-16 shrink-0 flex items-center justify-end px-1.5 border-b border-gold/10">
+        <button
+          onClick={toggle}
+          aria-label={open ? "Close page outline" : "Open page outline"}
+          aria-expanded={open}
+          className={cn(
+            "flex items-center justify-center p-1.5 rounded-sm transition-colors",
+            "text-white/55 hover:text-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
+            open && "text-gold",
+          )}
+        >
+          {open ? <X className="w-4 h-4" /> : <List className="w-4 h-4" />}
+        </button>
+      </div>
 
       {/* TOC panel */}
       <nav
         aria-label="Page outline"
         className={cn(
-          "hidden lg:block fixed z-30 right-4 top-[4.5rem] pt-12 transition-all duration-200",
-          "pointer-events-none",
-          open ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4",
+          "flex-1 min-h-0 transition-opacity duration-200",
+          open ? "opacity-100" : "opacity-0 invisible",
         )}
       >
-        <div
-          className={cn(
-            "pointer-events-auto w-52 xl:w-56 max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain",
-            "rounded-sm border border-gold/15 bg-ink-900/95 backdrop-blur-md shadow-panel",
-            "py-3 px-1",
-            !open && "pointer-events-none",
-          )}
-        >
-          <p className="px-3 pb-2 text-[0.6rem] font-mono uppercase tracking-widest text-white/55">
+        <div className="h-full w-52 xl:w-56 overflow-y-auto overscroll-contain py-3 px-1">
+          <p className="px-3 pb-2 text-[0.6875rem] font-mono uppercase tracking-widest text-white/55">
             On this page
           </p>
           <ul className="space-y-px">
@@ -202,7 +202,7 @@ export function PageTOC() {
                 <button
                   onClick={() => scrollTo(entry.id)}
                   className={cn(
-                    "w-full text-left px-3 py-1.5 rounded-sm text-[0.75rem] leading-snug transition-colors truncate",
+                    "w-full text-left px-3 py-1 rounded-sm text-[0.75rem] leading-snug transition-colors truncate focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold/60",
                     entry.level === 2 && "pl-5",
                     entry.id === activeId
                       ? "text-gold bg-gold/10 font-medium"
@@ -217,6 +217,6 @@ export function PageTOC() {
           </ul>
         </div>
       </nav>
-    </>
+    </div>
   );
 }

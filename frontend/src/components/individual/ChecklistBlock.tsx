@@ -45,13 +45,13 @@ export function ChecklistBlock({ ticker }: ChecklistBlockProps) {
   );
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-6">
       <div className="flex items-end justify-between">
-        <div>
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <p className="eyebrow inline-flex items-center gap-2">
-            <ClipboardList className="w-4 h-4" /> Company Checklist
+            <ClipboardList className="w-3.5 h-3.5" /> Company Checklist
           </p>
-          <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">Own the Best, Leave the Rest</h2>
+          <h2 className="section-h">Own the Best, Leave the Rest</h2>
         </div>
         <p className="hidden md:block text-xs font-mono text-white/55">
           {doneCount} / {CHECKLIST_ITEM_COUNT} done
@@ -60,7 +60,7 @@ export function ChecklistBlock({ ticker }: ChecklistBlockProps) {
 
       {COMPANY_CHECKLIST.map((cat) => (
         <div key={cat.title}>
-          <h3 className="font-display text-lg font-semibold text-gold mb-3 flex items-center gap-3">
+          <h3 className="section-h mb-3 flex items-center gap-3">
             <span className="block w-6 h-px bg-gold/60" />
             {cat.title}
           </h3>

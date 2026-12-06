@@ -84,12 +84,12 @@ export function CreditBankingPage() {
           <PrinciplesBlock topic="credit" />
 
           <div>
-            <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-              <span className="text-gold font-mono text-sm">Metrics</span>
+            <h2 className="section-h mb-2 flex items-center gap-3">
+              <span>Metrics</span>
               <span className="flex-1 h-px bg-gold/15" />
             </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {metricDefs.map((def) => (
                 <MetricDropdown
                   key={def.number}
@@ -105,7 +105,7 @@ export function CreditBankingPage() {
             </div>
           </div>
 
-          <div className="mt-16">
+          <div>
             <QualitativeBlock
               section="credit"
               scopeKey="global"

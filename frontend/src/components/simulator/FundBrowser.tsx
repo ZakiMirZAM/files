@@ -15,7 +15,7 @@ export function LeverageBadge({ leverage }: { leverage: FundLeverage }) {
   return (
     <span
       className={cn(
-        "text-[0.6rem] font-semibold px-1.5 py-0.5 rounded-sm font-mono shrink-0",
+        "text-[0.6875rem] font-semibold px-1.5 py-0.5 rounded-sm font-mono shrink-0",
         inverse ? "bg-loss-ghost text-loss-strong" : "bg-gold-ghost text-gold",
       )}
       title={inverse ? "Inverse (bear) daily fund" : "Leveraged daily fund"}
@@ -70,11 +70,11 @@ export function FundBrowser({ onPick }: FundBrowserProps) {
             <div key={g.category} className="panel-soft overflow-hidden">
               <button
                 onClick={() => toggle(g.category)}
-                className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-white/[0.02]"
+                className="w-full flex items-center justify-between gap-3 px-3 py-2 text-left hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold/60"
               >
                 <span className="flex items-center gap-2">
-                  <span className="font-display text-sm text-white">{g.label}</span>
-                  <span className="font-mono text-[0.65rem] text-white/55">{g.funds.length}</span>
+                  <span className="text-sm font-medium text-white">{g.label}</span>
+                  <span className="font-mono text-[0.6875rem] text-white/55">{g.funds.length}</span>
                 </span>
                 {!filtering && (
                   <ChevronDown className={cn("w-4 h-4 text-white/55 transition-transform", isOpen && "rotate-180")} />
@@ -82,13 +82,13 @@ export function FundBrowser({ onPick }: FundBrowserProps) {
               </button>
               {isOpen && (
                 <>
-                  <p className="px-3.5 pb-2 text-[0.72rem] text-white/55 leading-snug">{g.blurb}</p>
+                  <p className="px-3 pb-2 text-[0.72rem] text-white/55 leading-snug">{g.blurb}</p>
                   <ul className="pb-2">
                     {g.funds.map((f: Fund) => (
                       <li key={f.ticker}>
                         <button
                           onClick={() => onPick(f.ticker)}
-                          className="w-full flex items-center gap-3 px-3.5 py-2 hover:bg-white/[0.04] text-left"
+                          className="w-full flex items-center gap-3 px-3 py-1.5 hover:bg-white/[0.04] text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold/60"
                         >
                           <span className="font-mono text-gold w-16 shrink-0">{f.ticker}</span>
                           <span className="text-xs text-white/60 flex-1 truncate">{f.name}</span>

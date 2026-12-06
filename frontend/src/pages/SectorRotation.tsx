@@ -225,12 +225,12 @@ export function SectorRotation() {
       />
 
       {/* How to use + why this method, with the per-group weight balance. */}
-      <div className="panel overflow-hidden mb-5" data-tour="rotation-weights">
+      <div className="panel overflow-hidden mb-4" data-tour="rotation-weights">
         <button
           type="button"
           aria-expanded={howTo}
           onClick={() => setHowTo((v) => !v)}
-          className="w-full flex items-center gap-3 px-5 py-4 text-left group"
+          className="w-full flex items-center gap-3 px-4 py-3 text-left group"
         >
           <ChevronDown
             className={cn(
@@ -238,18 +238,18 @@ export function SectorRotation() {
               howTo && "rotate-180 text-gold",
             )}
           />
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 flex items-baseline gap-2 flex-wrap">
             <p className="eyebrow">Method</p>
-            <h2 className="font-display text-base md:text-lg font-semibold text-white mt-0.5 leading-tight">
+            <h2 className="section-h">
               How to use this matrix, and why it works
             </h2>
           </div>
-          <span className="font-mono text-[0.65rem] uppercase tracking-wider text-white/55 shrink-0">
+          <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-white/55 shrink-0">
             {howTo ? "Hide" : "Read"}
           </span>
         </button>
         {howTo && (
-          <div className="px-5 pb-6 pt-1 border-t border-gold/10 space-y-4 text-sm text-white/75 leading-relaxed">
+          <div className="px-4 pb-4 pt-3 border-t border-gold/10 space-y-3 text-sm text-white/75 leading-relaxed">
             <p>
               Read the Economic page, then set each metric here to rising, stable, or falling.
               Every metric carries a weight from 0 to 5 for how strongly it predicts the next
@@ -288,23 +288,23 @@ export function SectorRotation() {
                 Each topic's share of the total score
                 <span className="text-white/55 font-normal"> (updates with your weights)</span>
               </p>
-              <div className="overflow-hidden rounded-sm border border-gold/15">
-                <table className="w-full text-sm">
+              <div className="tbl-wrap rounded-sm border border-gold/15">
+                <table className="tbl">
                   <thead>
-                    <tr className="bg-ink-900/60 text-left">
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55">Topic</th>
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55 text-center">Metrics</th>
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55 text-center">Weight</th>
-                      <th className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-white/55 text-right">% of score</th>
+                    <tr>
+                      <th scope="col">Topic</th>
+                      <th scope="col" className="num">Metrics</th>
+                      <th scope="col" className="num">Weight</th>
+                      <th scope="col" className="num">% of score</th>
                     </tr>
                   </thead>
                   <tbody>
                     {groupShares.map((g) => (
-                      <tr key={g.group} className="border-t border-white/[0.06]">
-                        <td className="px-4 py-3 text-white/80">{g.group}</td>
-                        <td className="px-4 py-3 text-center font-mono text-white/55">{g.count}</td>
-                        <td className="px-4 py-3 text-center font-mono text-white/55">{g.weightSum}</td>
-                        <td className="px-4 py-3 text-right font-mono text-gold tabular-nums">{g.pct.toFixed(3)}%</td>
+                      <tr key={g.group}>
+                        <th scope="row" className="align-middle normal-case tracking-normal text-[0.8125rem] font-normal text-white/80 border-b-white/[0.06]">{g.group}</th>
+                        <td className="num tabular-nums text-white/55">{g.count}</td>
+                        <td className="num tabular-nums text-white/55">{g.weightSum}</td>
+                        <td className="num tabular-nums text-gold">{g.pct.toFixed(3)}%</td>
                       </tr>
                     ))}
                   </tbody>
@@ -316,7 +316,7 @@ export function SectorRotation() {
       </div>
 
       {/* Ranked result strip, pinned so the score stays visible while scrolling */}
-      <div data-tour="rotation-ranked" className="sticky top-16 z-30 mb-5 rounded-md border border-gold/20 bg-ink-900/95 backdrop-blur-md p-4 shadow-lg shadow-black/20">
+      <div data-tour="rotation-ranked" className="sticky top-16 z-30 mb-4 rounded-sm border border-gold/20 bg-ink-900 p-3">
         <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
           <p className="label">Ranked sectors {anySet ? "" : ",  set metric directions below to compute"}</p>
           <div className="flex items-center gap-4">
@@ -326,7 +326,7 @@ export function SectorRotation() {
                   "Conviction reads the top raw score. In the 2010-2026 replay, months with a top score of 24 or more were the matrix at its most reliable; months at 12-23 were the least reliable; below 12 the matrix is saying no sector is clearly favored."
                 }
                 className={cn(
-                  "font-mono text-[0.65rem] uppercase tracking-wider px-2 py-0.5 rounded-sm border",
+                  "font-mono text-[0.6875rem] uppercase tracking-wider px-2 py-0.5 rounded-sm border",
                   conviction === "high"
                     ? "border-gold/50 text-gold"
                     : conviction === "moderate"
@@ -363,7 +363,7 @@ export function SectorRotation() {
             </label>
           </div>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2">
           {ranked.map((r, i) => (
             <Link
               key={r.sector}
@@ -398,36 +398,36 @@ export function SectorRotation() {
       </div>
 
       {/* The matrix */}
-      <div data-tour="rotation-matrix" className="panel overflow-x-auto">
-        <table className="border-collapse text-sm w-full" style={{ minWidth: 980 }}>
+      <div data-tour="rotation-matrix" className="panel tbl-wrap overflow-y-auto max-h-[70vh]">
+        <table className="tbl tbl-sticky" style={{ minWidth: 980 }}>
           <thead>
             <tr>
-              <th className="sticky left-0 z-20 bg-ink-900 text-left px-3 py-2.5 border-b border-r border-gold/20 min-w-[230px]">
-                <span className="label">Economic metric</span>
+              <th scope="col" className="tbl-pin min-w-[230px]">
+                Economic metric
               </th>
-              <th className="sticky left-0 z-10 bg-ink-900 px-2 py-2.5 border-b border-gold/20 text-center" title="Predictive weight, 1-5. Click any value to override it.">
-                <span className="label">Wt</span>
+              <th scope="col" className="num" title="Predictive weight, 1-5. Click any value to override it.">
+                Wt
                 {weightsDirty && (
                   <button
                     onClick={() => setWeights({})}
                     title="Reset weights to sourced defaults"
-                    className="mt-0.5 block mx-auto text-gold/70 hover:text-gold"
+                    className="mt-0.5 block ml-auto text-gold/70 hover:text-gold"
                   >
                     <RotateCcw className="w-3 h-3" />
                   </button>
                 )}
               </th>
-              <th className="px-2 py-2.5 border-b border-gold/20 text-center min-w-[104px]" title="Rising / Stable / Falling">
-                <span className="label">Now</span>
+              <th scope="col" className="text-center min-w-[96px]" title="Rising / Stable / Falling">
+                Now
               </th>
               {SECTOR_COLS.map((c) => {
                 const rank = rankBySector.get(c.sector);
                 return (
-                  <th key={c.sector} className="px-1.5 py-2.5 border-b border-gold/10 text-center min-w-[44px]">
+                  <th key={c.sector} scope="col" className="num px-1.5 min-w-[44px]">
                     <Link
                       to={`/app/sector/${encodeURIComponent(c.sector)}`}
                       title={`${c.sector}${anySet ? ` · rank ${rank}` : ""}`}
-                      className="block font-mono text-[0.66rem] text-white/55 hover:text-gold transition-colors"
+                      className="block font-mono text-[0.6875rem] text-white/55 hover:text-gold transition-colors"
                     >
                       {c.code}
                     </Link>
@@ -443,7 +443,7 @@ export function SectorRotation() {
             return (
               <tbody key={group}>
                 <tr>
-                  <td colSpan={3 + SECTOR_COLS.length} className="sticky left-0 bg-ink-800/80 px-3 py-1.5 border-b border-gold/10">
+                  <td colSpan={3 + SECTOR_COLS.length} className="sticky left-0 bg-ink-900 pt-2.5 pb-1 border-b-gold/10">
                     <span className="eyebrow text-gold/70">{group}</span>
                   </td>
                 </tr>
@@ -453,23 +453,23 @@ export function SectorRotation() {
                     <tr
                       key={m.id}
                       id={m.id}
-                      className="hover:bg-white/[0.015] target:bg-gold/[0.06]"
+                      className="target:bg-gold/[0.06]"
                     >
                       <th
                         scope="row"
-                        className="sticky left-0 z-10 bg-ink-900 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal"
+                        className="tbl-pin align-middle normal-case tracking-normal font-normal whitespace-normal py-1 border-b-white/[0.06]"
                       >
                         {ECON_LINK[m.id] != null ? (
                           <MetricTerm
                             metric={m.name}
                             resolve={() => ECON_PANEL_OFFSET + ECON_LINK[m.id]}
-                            className="text-[0.82rem] text-white/80 leading-tight"
+                            className="text-[0.8125rem] text-white/80 leading-tight"
                           />
                         ) : (
-                          <span className="text-[0.82rem] text-white/80 leading-tight">{m.name}</span>
+                          <span className="text-[0.8125rem] text-white/80 leading-tight">{m.name}</span>
                         )}
                       </th>
-                      <td className="sticky left-0 bg-ink-900 px-1 py-1.5 border-b border-white/[0.06] text-center">
+                      <td className="num px-1 py-1">
                         {(() => {
                           const eff = weights[m.id] ?? m.weight;
                           const overridden = weights[m.id] !== undefined;
@@ -484,14 +484,14 @@ export function SectorRotation() {
                               title={overridden ? `Custom weight (default ${m.weight})` : "Edit weight (0-5)"}
                               onChange={(e) => setWeight(m.id, Number(e.target.value))}
                               className={cn(
-                                "w-9 bg-transparent text-center font-mono text-[0.8rem] outline-none rounded-sm border py-0.5",
+                                "w-9 bg-transparent text-right font-mono tabular-nums text-[0.8125rem] outline-none focus-visible:ring-1 focus-visible:ring-gold rounded-sm border px-1 py-0.5",
                                 overridden ? "border-gold/50 text-gold" : cn("border-transparent hover:border-white/20", WEIGHT_TINT[eff]),
                               )}
                             />
                           );
                         })()}
                       </td>
-                      <td className="px-2 py-1.5 border-b border-white/[0.06]">
+                      <td className="px-2 py-1 text-center">
                         <ReadingToggle value={r} onChange={(v) => setReading(m.id, v)} hasNeutralSignal={hasNeutral(m)} />
                       </td>
                       {SECTOR_COLS.map((c) => {
@@ -502,7 +502,7 @@ export function SectorRotation() {
                           <td
                             key={c.sector}
                             className={cn(
-                              "px-1.5 py-1.5 border-b border-white/[0.04] text-center font-mono text-[0.8rem]",
+                              "num px-1.5 py-1",
                               active && sign > 0 && "bg-gain/15",
                               active && sign < 0 && "bg-loss/15",
                             )}
@@ -534,17 +534,17 @@ export function SectorRotation() {
 
           <tfoot>
             <tr>
-              <th className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2.5 border-t border-r border-gold/20" colSpan={3}>
-                <span className="text-[0.8rem] font-semibold text-white">Weighted score</span>
+              <th scope="row" className="tbl-pin align-middle normal-case tracking-normal border-t border-t-gold/20 border-b-white/[0.06]" colSpan={3}>
+                <span className="text-[0.8125rem] font-semibold text-white">Weighted score</span>
               </th>
               {SECTOR_COLS.map((c) => {
                 const total = totalBySector.get(c.sector) ?? 0;
                 const w = (Math.abs(total) / domain) * 100;
                 return (
-                  <td key={c.sector} className="px-1.5 py-2 border-t border-gold/20 text-center align-bottom">
+                  <td key={c.sector} className="num px-1.5 border-t border-t-gold/20 align-bottom">
                     <span
                       className={cn(
-                        "block font-mono text-[0.8rem] tabular-nums",
+                        "block tabular-nums",
                         total > 0 ? "text-gain-strong" : total < 0 ? "text-loss-strong" : "text-white/55",
                       )}
                     >
@@ -563,14 +563,14 @@ export function SectorRotation() {
               })}
             </tr>
             <tr>
-              <th className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-r border-gold/10" colSpan={3}>
+              <th scope="row" className="tbl-pin align-middle border-b-white/[0.06]" colSpan={3}>
                 <span className="label">Rank</span>
               </th>
               {SECTOR_COLS.map((c) => {
                 const rank = rankBySector.get(c.sector);
                 return (
-                  <td key={c.sector} className="px-1.5 py-1.5 text-center">
-                    <span className={cn("font-mono text-[0.72rem]", anySet && rank && rank <= 3 ? "text-gold" : "text-white/55")}>
+                  <td key={c.sector} className={cn("num px-1.5", !anySet && "na")}>
+                    <span className={cn("tabular-nums text-[0.75rem]", anySet && rank && rank <= 3 ? "text-gold" : "text-white/55")}>
                       {anySet ? rank : "n/a"}
                     </span>
                   </td>

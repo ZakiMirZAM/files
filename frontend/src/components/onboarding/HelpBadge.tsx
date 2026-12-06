@@ -130,10 +130,10 @@ export function HelpBadge({ topic, label, className }: HelpBadgeProps) {
             tabIndex={-1}
             onKeyDown={onDialogKeyDown}
             style={{ top: coords.top, left: coords.left, width: PANEL_W, maxHeight: coords.maxHeight }}
-            className="fixed z-[63] panel p-3.5 shadow-xl overflow-y-auto outline-none"
+            className="fixed z-[63] panel p-3 overflow-y-auto outline-none"
           >
             <div className="flex items-start justify-between gap-2 mb-1">
-              <h3 className="font-display text-sm font-semibold text-white">{info.title}</h3>
+              <h3 className="text-sm font-semibold text-white">{info.title}</h3>
               <button
                 type="button"
                 onClick={close}

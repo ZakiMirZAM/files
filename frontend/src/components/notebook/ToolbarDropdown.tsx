@@ -42,7 +42,7 @@ export function ToolbarDropdown({ label, title, options, widthClass = "w-44" }: 
             className="fixed inset-0 z-20 cursor-default"
             onClick={() => setOpen(false)}
           />
-          <div className={cn("absolute left-0 top-full mt-1 panel p-1 z-30 shadow-xl max-h-64 overflow-y-auto", widthClass)}>
+          <div className={cn("absolute left-0 top-full mt-1 panel p-1 z-30 max-h-64 overflow-y-auto", widthClass)}>
             {options.map((opt) => (
               <button
                 key={opt.key}

@@ -39,7 +39,7 @@ function Deck({ group, header, isOpen, onToggle, industry }: DeckProps) {
         aria-expanded={isOpen}
         aria-controls={bodyId}
         onClick={onToggle}
-        className="w-full flex items-start gap-3 px-5 py-4 text-left group"
+        className="w-full flex items-start gap-3 px-4 py-3 text-left group"
       >
         <ChevronDown
           className={cn(
@@ -48,14 +48,14 @@ function Deck({ group, header, isOpen, onToggle, industry }: DeckProps) {
           )}
         />
         <div className="flex-1 min-w-0">
-          <h3 className="font-display text-base md:text-lg font-semibold text-gold leading-tight">
+          <h3 className="section-h">
             {group.title}
           </h3>
           {header && <p className="text-xs text-white/50 mt-1 leading-relaxed">{header}</p>}
         </div>
       </button>
       {isOpen && (
-        <div id={bodyId} className="px-5 pb-5 pt-1 border-t border-gold/10">
+        <div id={bodyId} className="px-4 pb-4 pt-3 border-t border-gold/10">
           <QualitativeBlock
             section="industry"
             scopeKey={industry}
@@ -91,13 +91,13 @@ export function EnvironmentDecks({ indicators, industry, groups }: EnvironmentDe
 
   return (
     <section className="space-y-4" data-tour="industry-environment">
-      <div className="border-b border-gold/15 pb-4">
+      <div className="border-b border-gold/15 pb-2 flex items-baseline gap-2 flex-wrap">
         <p className="eyebrow">{ENVIRONMENT_SECTION.eyebrow}</p>
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mt-1">
+        <h2 className="section-h">
           {ENVIRONMENT_SECTION.heading}
         </h2>
       </div>
-      <div className="space-y-3">
+      <div className="space-y-2">
         {groups.map((group) => (
           <Deck
             key={group.title}

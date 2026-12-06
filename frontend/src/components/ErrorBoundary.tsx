@@ -38,9 +38,9 @@ export class ErrorBoundary extends Component<Props, State> {
               : "min-h-screen bg-ink-800 text-white flex items-center justify-center p-6"
           }
         >
-          <div className="max-w-lg w-full panel p-6">
+          <div className="max-w-lg w-full panel p-4">
             <p className="eyebrow text-loss-strong">Something crashed</p>
-            <h1 className="font-display text-xl font-semibold mt-1 mb-3">
+            <h1 className="font-display text-lg font-semibold mt-1 mb-2">
               The view hit an error
             </h1>
             <pre className="text-xs text-white/60 bg-ink-900 rounded-sm p-3 overflow-auto max-h-48 whitespace-pre-wrap">

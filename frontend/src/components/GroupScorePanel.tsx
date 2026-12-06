@@ -50,14 +50,16 @@ export function GroupScorePanel({ data, group, section, subject }: GroupScorePan
   const defNum = SCORE_DEF[section];
 
   return (
-    <section className="panel p-5 space-y-5" data-tour="group-score">
+    <section className="panel p-4 space-y-4" data-tour="group-score">
       {/* Slim score + rank header. The score is also a comparison row in the
           scorecard matrix; here it is the anchor for the detail below it. */}
-      <div className="border-b border-gold/15 pb-4">
-        <p className="eyebrow">Value Discipline</p>
-        <h3 className="font-display text-xl md:text-2xl font-semibold text-white mt-1">
-          Scorecard Verdict
-        </h3>
+      <div className="border-b border-gold/15 pb-3">
+        <div className="flex items-baseline gap-2 flex-wrap">
+          <p className="eyebrow">Value Discipline</p>
+          <h3 className="section-h">
+            Scorecard Verdict
+          </h3>
+        </div>
         {score != null && (
           <p className="text-sm text-white/60 mt-1.5">
             {subject} scores{" "}
@@ -94,10 +96,10 @@ export function GroupScorePanel({ data, group, section, subject }: GroupScorePan
 
       {/* Integrity checks as a standing, answerable question deck. */}
       <div>
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
-          <div>
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-2">
+          <div className="flex items-baseline gap-2 flex-wrap">
             <p className="eyebrow">Integrity Questions</p>
-            <h4 className="font-display text-lg font-semibold text-white mt-0.5">
+            <h4 className="text-sm font-semibold text-white">
               Do the numbers hold up?
             </h4>
           </div>

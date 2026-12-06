@@ -64,7 +64,7 @@ export function StageToggle({
               {STAGE_LABELS[k]}
               {isRecommended && (
                 <span className={cn(
-                  "ml-1.5 text-[0.6rem] uppercase tracking-wide",
+                  "ml-1.5 text-[0.6875rem] uppercase tracking-wide",
                   isActive ? "text-gold/80" : "text-white/55",
                 )}>
                   Recommended

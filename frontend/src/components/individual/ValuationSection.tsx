@@ -110,9 +110,9 @@ export function ValuationSection({ analysis, ticker, companyName, dataContext }:
   const priceDeck = useMemo(() => buildPriceDeck(companyName), [companyName]);
 
   return (
-    <section className="panel p-6 md:p-8 animate-fade-up">
-      <header className="mb-6">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Valuation</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Valuation</h2>
         <DefinitionLink number={889} prominent className="mt-3">How this works</DefinitionLink>
       </header>
 
@@ -130,7 +130,7 @@ export function ValuationSection({ analysis, ticker, companyName, dataContext }:
 
       {tab && (
         <>
-          <div role="tablist" aria-label="Valuation methods" className="mt-8 flex flex-wrap gap-1 border-b border-gold/10">
+          <div role="tablist" aria-label="Valuation methods" className="mt-4 flex flex-wrap gap-1 border-b border-gold/10">
             {tabs.map((t) => (
               <button
                 key={t}
@@ -148,10 +148,10 @@ export function ValuationSection({ analysis, ticker, companyName, dataContext }:
             ))}
           </div>
 
-          <div role="tabpanel" aria-label={TAB_LABELS[tab]} className="pt-6">
+          <div role="tabpanel" aria-label={TAB_LABELS[tab]} className="pt-4">
             <ErrorBoundary compact>
               {tab === "model" && forecast && (
-                <div className="space-y-10">
+                <div className="space-y-6">
                   <ForecastSection
                     forecast={forecast}
                     ticker={analysis.ticker}
@@ -201,7 +201,7 @@ export function ValuationSection({ analysis, ticker, companyName, dataContext }:
               )}
 
               {tab === "equity" && (
-                <div className="space-y-10">
+                <div className="space-y-6">
                   {(analysis.dividendDiscount || analysis.fcfeRegulatory) && (
                     <EquityModelsSection
                       dividendDiscount={analysis.dividendDiscount}
@@ -234,7 +234,7 @@ function ValueStrip({ items, price, storyNote }: { items: StripItem[]; price: St
             <MetricTerm metric={it.label} resolve={() => it.def} asSpan />
           </p>
           {it.value != null ? (
-            <p className="font-display text-xl font-semibold text-gold mt-1">{formatPerShare(it.value)}</p>
+            <p className="font-mono text-xl font-semibold text-gold mt-1">{formatPerShare(it.value)}</p>
           ) : (
             <p className="text-sm text-white/70 mt-1">{(it.method === "story" && storyNote) || "n/a"}</p>
           )}
@@ -247,7 +247,7 @@ function ValueStrip({ items, price, storyNote }: { items: StripItem[]; price: St
         {price.refusal ? (
           <p className="text-sm text-white/70 mt-1">{price.refusal}</p>
         ) : (
-          <p className="font-display text-xl font-semibold text-white mt-1">{formatPerShare(price.value)}</p>
+          <p className="font-mono text-xl font-semibold text-white mt-1">{formatPerShare(price.value)}</p>
         )}
       </div>
     </div>
@@ -265,14 +265,14 @@ function InputsCompareTable({
   onOpenStory: () => void;
 }) {
   return (
-    <div className="mt-6 panel-soft p-5">
-      <div className="overflow-x-auto">
-        <table className="border-collapse text-sm w-full" style={{ minWidth: 420 }}>
+    <div className="mt-6 panel-soft p-4">
+      <div className="tbl-wrap">
+        <table className="tbl" style={{ minWidth: 420 }}>
           <thead>
             <tr>
-              <th scope="col" className="text-left px-3 py-2 border-b border-gold/15 font-medium text-white">Input</th>
+              <th scope="col">Input</th>
               {INPUT_COLUMNS.map((c) => (
-                <th key={c.key} scope="col" className="text-right px-3 py-2 border-b border-gold/15 font-medium text-white">
+                <th key={c.key} scope="col" className="num">
                   {c.label}
                 </th>
               ))}
@@ -281,11 +281,11 @@ function InputsCompareTable({
           <tbody>
             {rows.map((r) => (
               <tr key={r.key}>
-                <th scope="row" className="text-left px-3 py-1.5 border-b border-white/[0.06] font-normal text-white">
+                <th scope="row" className="normal-case tracking-normal font-normal text-[0.8125rem] text-white border-b-white/[0.06]">
                   <MetricTerm metric={r.label} resolve={() => r.def} asSpan />
                 </th>
                 {INPUT_COLUMNS.map((c) => (
-                  <td key={c.key} className="px-3 py-1.5 text-right border-b border-white/[0.05] font-mono tabular-nums text-[0.8rem] text-white/85">
+                  <td key={c.key} className="num text-white/85">
                     {formatInput(r.unit, r.values[c.key])}
                   </td>
                 ))}

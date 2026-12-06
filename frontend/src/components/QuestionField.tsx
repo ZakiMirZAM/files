@@ -90,7 +90,7 @@ export function QuestionField({
     });
 
   return (
-    <div className="panel-soft p-5 transition-colors hover:border-gold/25">
+    <div className="panel-soft p-4 transition-colors hover:border-gold/25">
       <label htmlFor={questionId} className="block mb-2">
         <span className="text-[0.95rem] text-white/85 leading-snug inline-flex items-start gap-2">
           {severity && SEVERITY_DOT[severity] && (

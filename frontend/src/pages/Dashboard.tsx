@@ -16,7 +16,6 @@ import {
   Layers,
   LineChart,
   Notebook,
-  Quote,
   RefreshCw,
   TrendingUp,
   X,
@@ -93,26 +92,25 @@ export function DashboardPage() {
 
       <PolicyCard />
 
-      <div className="mb-10">
+      <div className="mb-6">
         <PrinciplesBlock topic="workspace" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-tour="dash-stages">
-        {SECTIONS.map((section, i) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" data-tour="dash-stages">
+        {SECTIONS.map((section) => (
           <Link
             key={section.to}
             to={section.to}
-            className="group panel p-8 transition-all hover:border-gold/40 hover:-translate-y-0.5 animate-fade-up"
-            style={{ animationDelay: `${100 + i * 60}ms` }}
+            className="group panel p-4 transition-colors hover:border-gold/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60"
           >
-            <div className="flex items-start justify-between mb-6">
-              <div className="w-12 h-12 rounded-sm bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-ink-800 transition-colors">
-                <section.icon className="w-5 h-5" strokeWidth={1.75} />
+            <div className="flex items-start justify-between mb-3">
+              <div className="w-8 h-8 rounded-sm bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-ink-800 transition-colors">
+                <section.icon className="w-4 h-4" strokeWidth={1.75} />
               </div>
-              <ArrowUpRight className="w-5 h-5 text-white/55 group-hover:text-gold transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-white/55 group-hover:text-gold transition-colors" />
             </div>
-            <p className="eyebrow mb-2">{section.eyebrow}</p>
-            <h2 className="font-display text-2xl font-semibold text-white mb-3 group-hover:text-gold transition-colors">
+            <p className="eyebrow mb-1">{section.eyebrow}</p>
+            <h2 className="text-base font-semibold text-white group-hover:text-gold transition-colors">
               {section.title}
             </h2>
           </Link>
@@ -144,18 +142,14 @@ function GettingStarted() {
 
   return (
     <div
-      className="panel p-5 mb-6 flex flex-wrap items-center justify-between gap-4 animate-fade-up"
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(255,255,255,0.02) 60%)",
-      }}
+      className="panel p-4 mb-4 flex flex-wrap items-center justify-between gap-3"
     >
       <div className="flex items-start gap-3">
-        <div className="w-9 h-9 rounded-sm bg-gold/12 flex items-center justify-center text-gold shrink-0">
-          <Compass className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+        <div className="w-8 h-8 rounded-sm bg-gold/10 flex items-center justify-center text-gold shrink-0">
+          <Compass className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
         </div>
         <div>
-          <p className="font-display text-base font-semibold text-white">
+          <p className="text-sm font-semibold text-white">
             New here? Start with a quick tour
           </p>
           <p className="text-sm text-white/55 mt-0.5">
@@ -164,11 +158,11 @@ function GettingStarted() {
         </div>
       </div>
       <div className="flex items-center gap-2.5">
-        <button type="button" onClick={() => startWelcomeTour()} className="btn-gold text-sm">
+        <button type="button" onClick={() => startWelcomeTour()} className="btn-gold px-3 py-1.5 text-xs">
           <Compass className="w-4 h-4" aria-hidden="true" />
           Take the tour
         </button>
-        <Link to="/app/guide" className="btn-outline text-sm">
+        <Link to="/app/guide" className="btn-outline px-3 py-1.5 text-xs">
           <BookOpen className="w-4 h-4" aria-hidden="true" />
           How it works
         </Link>
@@ -176,7 +170,7 @@ function GettingStarted() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss"
-          className="p-1.5 rounded-sm text-white/55 hover:text-white transition-colors"
+          className="p-1.5 rounded-sm text-white/55 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -188,28 +182,16 @@ function GettingStarted() {
 function QuoteOfTheDay() {
   const quote = getQuoteOfTheDay();
   return (
-    <div
-      className="panel relative overflow-hidden p-6 md:p-7 mb-6 animate-fade-up"
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(201,168,76,0.07) 0%, rgba(255,255,255,0.02) 60%)",
-      }}
-    >
-      {/* oversized watermark glyph */}
-      <Quote
-        className="absolute -top-4 -right-3 w-28 h-28 text-gold/[0.06] rotate-180"
-        strokeWidth={1}
-        aria-hidden
-      />
-      <div className="relative">
-        <p className="eyebrow mb-3 flex items-center gap-2">
+    <div className="panel p-4 mb-4">
+      <div>
+        <p className="eyebrow mb-2 flex items-center gap-2">
           <span className="inline-block w-4 h-px bg-gold/60" />
           Quote of the day
         </p>
-        <blockquote className="font-display text-xl md:text-2xl text-white/90 leading-snug font-medium max-w-3xl">
+        <blockquote className="font-display text-lg text-white/90 leading-snug font-medium max-w-3xl">
           &ldquo;{quote.text}&rdquo;
         </blockquote>
-        <p className="mt-4 text-sm text-gold font-medium">
+        <p className="mt-2 text-sm text-gold font-medium">
           {quote.author}
           {quote.source && (
             <span className="text-white/55 font-normal italic"> · {quote.source}</span>

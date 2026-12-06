@@ -26,22 +26,22 @@ import { useMemo } from "react";
  *  one so Tailwind still sees it. */
 const GRID_CELLS = [
   {
-    className: "rounded-tl-md border border-white/10 bg-white/[0.03] p-3 text-center",
+    className: "rounded-tl-sm border border-white/10 bg-white/[0.03] p-3 text-center",
     label: BARRIER_CELLS.highEntryLowExit,
     axes: "High entry, low exit",
   },
   {
-    className: "rounded-tr-md border border-white/10 bg-white/[0.03] p-3 text-center",
+    className: "rounded-tr-sm border border-white/10 bg-white/[0.03] p-3 text-center",
     label: BARRIER_CELLS.highEntryHighExit,
     axes: "High entry, high exit",
   },
   {
-    className: "rounded-bl-md border border-white/10 bg-white/[0.03] p-3 text-center",
+    className: "rounded-bl-sm border border-white/10 bg-white/[0.03] p-3 text-center",
     label: BARRIER_CELLS.lowEntryLowExit,
     axes: "Low entry, low exit",
   },
   {
-    className: "rounded-br-md border border-white/10 bg-white/[0.03] p-3 text-center",
+    className: "rounded-br-sm border border-white/10 bg-white/[0.03] p-3 text-center",
     label: BARRIER_CELLS.lowEntryHighExit,
     axes: "Low entry, high exit",
   },
@@ -59,9 +59,9 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
   const duplicateNote = duplicateListingsSentence(structure.concentration.duplicateListingsDropped);
 
   return (
-    <div className="panel p-5 space-y-5">
-      <h3 className="font-display text-base font-semibold text-white flex items-center gap-3">
-        <span className="text-gold font-mono text-sm">{BARRIER_GRID_TITLE}</span>
+    <div className="panel p-4 space-y-4">
+      <h3 className="section-h flex items-center gap-3">
+        <span>{BARRIER_GRID_TITLE}</span>
         <span className="flex-1 h-px bg-gold/15" />
       </h3>
 
@@ -72,7 +72,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
           {/* Vertical axis label + entry tiles */}
           <div className="w-40 shrink-0 space-y-2">
             <p className="text-xs font-medium text-white/60 text-center">Entry barriers</p>
-            <div className="text-[0.65rem] text-white/55 text-center">high at top</div>
+            <div className="text-[0.6875rem] text-white/55 text-center">high at top</div>
           </div>
 
           {/* The 2x2 cells */}
@@ -80,7 +80,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
             {GRID_CELLS.map((cell) => (
               <div key={cell.axes} className={cell.className}>
                 <p className="text-xs text-white/60 font-medium">{cell.label}</p>
-                <p className="text-[0.6rem] text-white/55 mt-0.5">{cell.axes}</p>
+                <p className="text-[0.6875rem] text-white/55 mt-0.5">{cell.axes}</p>
               </div>
             ))}
           </div>
@@ -89,7 +89,7 @@ export function BarrierGrid({ structure, section, scopeKey }: BarrierGridProps) 
         {/* Horizontal axis label */}
         <div className="text-center ml-40">
           <p className="text-xs font-medium text-white/60">Exit barriers</p>
-          <p className="text-[0.65rem] text-white/55">low at left, high at right</p>
+          <p className="text-[0.6875rem] text-white/55">low at left, high at right</p>
         </div>
       </div>
 

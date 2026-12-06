@@ -72,9 +72,9 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
   ];
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">
           Leverage ROE Decomposition
         </h2>
         <p className="text-sm text-white/50 mt-2 max-w-3xl leading-relaxed">
@@ -87,7 +87,7 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
       </header>
 
       {/* Headline table, styled to the app's gold/ink identity. */}
-      <div className="panel-soft p-5 mb-4">
+      <div className="panel-soft p-4 mb-4">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
           <p className="eyebrow">FY{d.latestYear}</p>
           {d.staleLatest && (
@@ -96,21 +96,22 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
             </p>
           )}
         </div>
-        <div className="overflow-x-auto">
-          <table className="border-collapse text-sm w-full" style={{ minWidth: 520 }}>
+        <div className="tbl-wrap">
+          <table className="tbl" style={{ minWidth: 520 }}>
             <thead>
               <tr>
                 {columns.map((c) => (
                   <th
                     key={c.label}
+                    scope="col"
                     className={cn(
-                      "px-3 py-2 border-b text-right first:text-left",
-                      c.accent ? "border-gold/40" : "border-gold/15",
+                      "num first:text-left",
+                      c.accent && "border-gold/40",
                     )}
                   >
                     <span
                       className={cn(
-                        "font-display italic text-[0.95rem] font-semibold",
+                        "font-sans normal-case tracking-normal text-[0.8125rem] font-semibold",
                         c.accent ? "text-gold" : "text-gold/75",
                       )}
                     >
@@ -126,8 +127,8 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
                   <td
                     key={c.label}
                     className={cn(
-                      "px-3 py-3 text-right first:text-left border-b border-white/[0.05]",
-                      c.accent ? "text-gold text-lg" : "text-white/85",
+                      "num first:text-left",
+                      c.accent ? "text-gold" : "text-white/85",
                     )}
                   >
                     <MetricValue
@@ -168,7 +169,7 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
           {/* Spread and leverage gain, the two derived readings. */}
           <div className="grid gap-3 mt-4 sm:grid-cols-3">
             <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5">
-              <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
+              <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">
                 <MetricTerm metric="ROIC − After-Tax Debt Cost" asSpan>Spread</MetricTerm>
               </p>
               <p className={cn("font-mono text-lg leading-tight mt-0.5", spreadNegative ? "text-loss-strong" : "text-gain-strong")}>
@@ -176,11 +177,11 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
                   {signedPct(t.spread)}
                 </MetricValue>
               </p>
-              <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">ROIC − i(1−t)</p>
+              <p className="text-[0.6875rem] font-mono text-white/55 mt-0.5">ROIC − i(1−t)</p>
             </div>
 
             <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5">
-              <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
+              <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">
                 <MetricTerm metric="Leverage Gain" asSpan />
               </p>
               <p className={cn("font-mono text-lg leading-tight mt-0.5", (t.leverageGain ?? 0) < 0 ? "text-loss-strong" : "text-white/90")}>
@@ -188,17 +189,17 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
                   {signedPct(t.leverageGain)}
                 </MetricValue>
               </p>
-              <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">D/E × spread</p>
+              <p className="text-[0.6875rem] font-mono text-white/55 mt-0.5">D/E × spread</p>
             </div>
 
             <div className="rounded-sm border border-gold/15 bg-ink-800 px-3 py-2.5">
-              <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
+              <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">
                 From leverage
               </p>
               <p className="font-mono text-lg text-white/90 leading-tight mt-0.5">
                 {d.leverageShare == null ? "n/a" : `${(d.leverageShare * 100).toFixed(3)}%`}
               </p>
-              <p className="text-[0.65rem] font-mono text-white/55 mt-0.5">share of ROE</p>
+              <p className="text-[0.6875rem] font-mono text-white/55 mt-0.5">share of ROE</p>
             </div>
           </div>
 
@@ -224,18 +225,18 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
 
       {/* Per-year history. Every row label opens that metric's own chart. */}
       {recent.length > 1 && (
-        <div className="panel-soft p-5">
-          <p className="eyebrow mb-4">History · FY{recent[0].year}–FY{recent[recent.length - 1].year}</p>
-          <div className="overflow-x-auto">
-            <table className="border-collapse text-sm w-full" style={{ minWidth: 480 }}>
+        <div className="panel-soft p-4">
+          <p className="eyebrow mb-3">History · FY{recent[0].year}–FY{recent[recent.length - 1].year}</p>
+          <div className="tbl-wrap">
+            <table className="tbl" style={{ minWidth: 480 }}>
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[172px]">
-                    <span className="label">Term</span>
+                  <th scope="col" className="tbl-pin min-w-[172px]">
+                    Term
                   </th>
                   {recent.map((r) => (
-                    <th key={r.year} className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[64px]">
-                      <span className="text-[0.7rem] font-mono text-white/55">{r.year}</span>
+                    <th key={r.year} scope="col" className="num min-w-[64px]">
+                      {r.year}
                     </th>
                   ))}
                 </tr>
@@ -255,12 +256,13 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
                   return (
                     <tr key={sr.label}>
                       <th
+                        scope="row"
                         className={cn(
-                          "sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal",
+                          "tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]",
                           isRoe && "text-gold",
                         )}
                       >
-                        <span className="text-[0.8rem] text-white/75">
+                        <span className="text-[0.8125rem] text-white/75">
                           <MetricTerm metric={sr.metric} asSpan>{sr.label}</MetricTerm>
                         </span>
                       </th>
@@ -271,7 +273,7 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
                           <td
                             key={i}
                             className={cn(
-                              "px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem]",
+                              "num",
                               isRoe ? "text-gold" : negative ? "text-loss-strong" : "text-white/80",
                             )}
                           >
@@ -289,7 +291,7 @@ export function LeverageRoeSection({ leverageRoe: d, ticker }: LeverageRoeSectio
       )}
 
       {/* User-first question deck: the reader answers, then the AI tutors. */}
-      <div className="panel-soft p-5 mt-4">
+      <div className="panel-soft p-4 mt-4">
         <p className="eyebrow mb-1">Interpreting this ROE</p>
         <p className="text-sm text-white/50 mb-4 max-w-3xl leading-relaxed">
           Answer these in your own words first. The decomposition gives you the figures; the

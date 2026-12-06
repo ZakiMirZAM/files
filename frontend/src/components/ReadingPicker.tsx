@@ -396,7 +396,7 @@ export function ReadingPicker({
   if (!settled) {
     return (
       <section
-        className={cn("mt-6 pt-5 border-t border-gold/10", compact && "mt-3 pt-3")}
+        className={cn("mt-4 pt-3 border-t border-gold/10", compact && "mt-3 pt-3")}
         aria-label={LENS_COPY["picker.title"]}
         aria-busy="true"
       >
@@ -415,7 +415,7 @@ export function ReadingPicker({
 
   return (
     <section
-      className={cn("mt-6 pt-5 border-t border-gold/10", compact && "mt-3 pt-3")}
+      className={cn("mt-4 pt-3 border-t border-gold/10", compact && "mt-3 pt-3")}
       aria-label={LENS_COPY["picker.title"]}
     >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -461,7 +461,7 @@ export function ReadingPicker({
         <div id={optionsId} className="mt-4">
           <h4
             id={`${groupName}-heading`}
-            className="font-display text-base font-semibold text-gold leading-tight"
+            className="section-h"
           >
             {LENS_COPY["picker.title"]}
           </h4>
@@ -469,7 +469,7 @@ export function ReadingPicker({
             <p className="text-sm text-white/50 leading-6 mt-1">{LENS_COPY["picker.intro"]}</p>
           )}
 
-          <div className="mt-3 panel-soft p-3 sm:p-4 space-y-1.5">
+          <div className="mt-3 border-t border-white/[0.06] pt-2 space-y-1.5">
             <EvidenceLine label={LENS_COPY["picker.latest"]} value={evidence.latest} />
             <EvidenceLine label={LENS_COPY["picker.trend"]} value={evidence.trend} />
             <EvidenceLine label={LENS_COPY["picker.level"]} value={evidence.level} />
@@ -490,14 +490,14 @@ export function ReadingPicker({
           >
             <label
               className={cn(
-                "flex items-start gap-2.5 rounded-md px-2.5 py-2 cursor-pointer",
+                "flex items-start gap-2.5 rounded-sm px-2.5 py-1.5 cursor-pointer",
                 "hover:bg-white/5 focus-within:ring-1 focus-within:ring-gold/60",
               )}
             >
               <input
                 type="radio"
                 name={groupName}
-                className="mt-1 shrink-0 accent-gold focus:outline-none"
+                className="mt-1 shrink-0 accent-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-1 focus-visible:ring-offset-ink-800"
                 checked={selectedKey === null && !resolved?.orphaned}
                 onChange={() => pick("")}
               />
@@ -508,10 +508,10 @@ export function ReadingPicker({
               const isOpen = openMeaning === row.readingKey;
               const meaningId = `${groupName}-${row.readingKey}-meaning`;
               return (
-                <div key={row.readingKey} className="rounded-md">
+                <div key={row.readingKey} className="rounded-sm">
                   <label
                     className={cn(
-                      "flex items-start gap-2.5 rounded-md px-2.5 py-2 cursor-pointer",
+                      "flex items-start gap-2.5 rounded-sm px-2.5 py-1.5 cursor-pointer",
                       "hover:bg-white/5 focus-within:ring-1 focus-within:ring-gold/60",
                       selectedKey === row.readingKey && "bg-gold/10",
                     )}
@@ -519,7 +519,7 @@ export function ReadingPicker({
                     <input
                       type="radio"
                       name={groupName}
-                      className="mt-1 shrink-0 accent-gold focus:outline-none"
+                      className="mt-1 shrink-0 accent-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-1 focus-visible:ring-offset-ink-800"
                       checked={selectedKey === row.readingKey}
                       onChange={() => pick(row.readingLabel)}
                     />

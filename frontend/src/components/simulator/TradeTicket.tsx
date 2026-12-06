@@ -192,18 +192,18 @@ export function TradeTicket({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:pt-20 overflow-y-auto">
-      <button aria-label="Close" className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <button aria-label="Close" className="fixed inset-0 bg-black/60" onClick={onClose} />
       <div
-        className="relative panel w-full max-w-lg p-6 shadow-2xl animate-fade-up"
+        className="relative panel w-full max-w-lg p-4 animate-fade-up"
         role="dialog"
         aria-modal="true"
         aria-label="Trade ticket"
         data-tour="sim-trade-ticket"
       >
-        <div className="flex items-center justify-between mb-5">
-          <div>
-            <p className="eyebrow mb-1">Paper trade</p>
-            <h2 className="font-display text-2xl font-semibold text-white">Trade ticket</h2>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-baseline gap-2">
+            <p className="eyebrow">Paper trade</p>
+            <h2 className="section-h">Trade ticket</h2>
           </div>
           <button onClick={onClose} aria-label="Close" className="text-white/55 hover:text-white">
             <X className="w-5 h-5" />
@@ -211,13 +211,13 @@ export function TradeTicket({
         </div>
 
         {/* Side toggle */}
-        <div className="grid grid-cols-2 gap-2 mb-5">
+        <div className="grid grid-cols-2 gap-2 mb-4">
           {(["buy", "sell"] as const).map((s) => (
             <button
               key={s}
               onClick={() => setSide(s)}
               className={cn(
-                "flex items-center justify-center gap-2 rounded-sm py-2.5 text-sm font-semibold border transition-colors capitalize",
+                "flex items-center justify-center gap-2 rounded-sm py-1.5 text-sm font-semibold border transition-colors capitalize focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                 side === s
                   ? s === "buy"
                     ? "bg-gain-ghost border-gain/50 text-gain-strong"
@@ -240,7 +240,7 @@ export function TradeTicket({
                   key={m}
                   onClick={() => setPickerMode(m)}
                   className={cn(
-                    "rounded-sm py-2 text-sm font-medium border transition-colors",
+                    "rounded-sm py-1.5 text-sm font-medium border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                     pickerMode === m
                       ? "border-gold/45 text-gold bg-gold/5"
                       : "border-white/10 text-white/50 hover:text-white",
@@ -287,10 +287,10 @@ export function TradeTicket({
           </div>
         ) : (
           <div className="mb-4">
-            <div className="flex items-center justify-between panel-soft px-4 py-3">
+            <div className="flex items-center justify-between panel-soft px-3 py-2">
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-display text-xl text-white">{selected}</span>
+                  <span className="font-mono text-lg text-white">{selected}</span>
                   {fund && <LeverageBadge leverage={fund.leverage} />}
                   {quote.kind === "loading" && <Loader2 className="w-4 h-4 animate-spin text-white/55" />}
                 </div>
@@ -400,9 +400,9 @@ export function TradeTicket({
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="panel-soft px-3 py-2">
-      <p className="text-[0.65rem] uppercase tracking-[0.14em] text-white/55">{label}</p>
-      <p className="font-mono text-white/90 mt-0.5">{value}</p>
+    <div className="px-3 py-2 border-t border-white/[0.06]">
+      <p className="text-[0.6875rem] uppercase tracking-[0.12em] text-white/55">{label}</p>
+      <p className={cn("font-mono text-white/90 mt-0.5", value === "n/a" && "na")}>{value}</p>
     </div>
   );
 }

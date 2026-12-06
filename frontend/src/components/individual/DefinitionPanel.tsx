@@ -215,7 +215,7 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
         aria-label="Metric definition"
         aria-hidden={!open}
         className={cn(
-          "bg-ink-900/95 backdrop-blur-md",
+          "bg-ink-900/95",
           // mobile / tablet: fixed overlay sliding from the right
           "fixed inset-y-0 right-0 z-50 w-full",
           expanded ? "sm:w-[640px]" : "sm:w-[440px]",
@@ -239,12 +239,12 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
             <>
               <header className="flex items-center gap-3 px-4 py-3 border-b border-gold/15 shrink-0">
                 {def && (
-                  <span className="font-display text-lg font-semibold text-gold/25 leading-none select-none tabular-nums">
+                  <span className="font-mono text-lg font-semibold text-gold/25 leading-none select-none tabular-nums">
                     {String(def.number).padStart(3, "0")}
                   </span>
                 )}
                 <BookOpen className="w-4 h-4 text-gold/70 shrink-0" />
-                <h3 className="flex-1 min-w-0 font-display text-base font-semibold text-white leading-tight truncate">
+                <h3 className="flex-1 min-w-0 section-h leading-tight truncate">
                   {title}
                 </h3>
                 <HelpBadge topic="definitions" />
@@ -322,7 +322,7 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
                         max={benchMax}
                       />
                     </div>
-                    <p className="mt-2.5 text-[0.65rem] leading-relaxed text-white/55">
+                    <p className="mt-2.5 text-[0.6875rem] leading-relaxed text-white/55">
                       Group values are market-cap-weighted averages of each company's most
                       recent fiscal year, from the sector and industry scorecards.
                     </p>
@@ -348,7 +348,7 @@ export function DefinitionPanel({ seriesIndex, metricBlocks, recessionBands = []
                     </dl>
                     )}
                     {calculation.note && !calculation.tree && (
-                      <p className="mt-2.5 text-[0.65rem] leading-relaxed text-white/55">{calculation.note}</p>
+                      <p className="mt-2.5 text-[0.6875rem] leading-relaxed text-white/55">{calculation.note}</p>
                     )}
                   </div>
                 )}

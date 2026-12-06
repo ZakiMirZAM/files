@@ -272,7 +272,7 @@ function Block({ block }: { block: MdBlock }): ReactNode {
       if (block.level === 1) {
         // The file's H1 is the metric name, already shown in the dropdown header.
         return (
-          <h3 className="font-display text-xl font-semibold text-white mt-2 mb-3">
+          <h3 className="font-display text-lg font-semibold text-white mt-2 mb-3">
             <Inline text={block.text} />
           </h3>
         );
@@ -328,7 +328,8 @@ function Block({ block }: { block: MdBlock }): ReactNode {
                 {block.header.map((h, i) => (
                   <th
                     key={i}
-                    className="px-3 py-2.5 font-semibold text-gold/90 align-top border-b border-gold/20 whitespace-pre-wrap"
+                    scope="col"
+                    className="px-3 py-2 font-semibold text-gold/90 align-top border-b border-gold/20 whitespace-pre-wrap"
                   >
                     <Inline text={h} />
                   </th>
@@ -341,7 +342,7 @@ function Block({ block }: { block: MdBlock }): ReactNode {
                   {row.map((cell, ci) => (
                     <td
                       key={ci}
-                      className="px-3 py-2.5 leading-6 text-white/72 border-b border-white/[0.06] whitespace-pre-wrap"
+                      className="px-3 py-2 leading-6 text-white/72 border-b border-white/[0.06] whitespace-pre-wrap"
                     >
                       <Inline text={cell} />
                     </td>

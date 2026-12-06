@@ -30,12 +30,13 @@ import {
   type SimPositionInput,
 } from "../../lib/simulator";
 import { cn } from "../../lib/cn";
+import { CHART, CHART_SERIES } from "../../lib/chartTheme";
 import { TradeTicket } from "./TradeTicket";
 
 const EMPTY_FX: FxRates = { rates: { USD: 1 }, asof: null };
 
-// Donut palette: gold lead, then gain/loss-adjacent tones, cash muted last.
-const SLICE_COLORS = ["#c9a84c", "#d9b85c", "#7fb87c", "#6f9fce", "#b98fcf", "#c87672", "#a98e3a"];
+// Donut palette: the shared chart series, cash muted last.
+const SLICE_COLORS = CHART_SERIES;
 const CASH_COLOR = "rgba(255,255,255,0.18)";
 
 export function PortfolioDashboard() {
@@ -133,7 +134,7 @@ export function PortfolioDashboard() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {backendOffline && (
         <div className="panel-soft border-loss/30 px-4 py-3 text-sm text-loss-strong">
           The price API is offline, so trading is paused. Start the FastAPI backend on port 8000 to trade.
@@ -203,12 +204,12 @@ export function PortfolioDashboard() {
       </div>
 
       {loading ? (
-        <div className="panel p-10 text-center text-white/55">Loading your portfolio…</div>
+        <div className="panel p-6 text-center text-sm text-white/55">Loading your portfolio…</div>
       ) : isEmpty ? (
         <EmptyState onTrade={() => openTrade({ side: "buy" })} disabled={backendOffline} />
       ) : (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="lg:col-span-2">
               <HoldingsTable valuation={valuation} onSell={(t) => openTrade({ ticker: t, side: "sell" })} />
             </div>
@@ -254,24 +255,24 @@ function Kpi({
   accent?: boolean;
 }) {
   return (
-    <div className={cn("panel p-4", accent && "border-gold/30")}>
-      <p className="text-[0.65rem] uppercase tracking-[0.16em] text-white/55">{label}</p>
-      <p className={cn("font-display text-2xl font-semibold mt-1", valueClass ?? "text-white")}>{value}</p>
-      <p className={cn("text-xs mt-1", subClass ?? "text-white/55")}>{sub}</p>
+    <div className={cn("panel p-3", accent && "border-gold/30")}>
+      <p className="text-[0.6875rem] uppercase tracking-[0.12em] text-white/55">{label}</p>
+      <p className={cn("font-mono text-xl font-semibold mt-0.5", valueClass ?? "text-white")}>{value}</p>
+      <p className={cn("font-mono text-xs mt-0.5", subClass ?? "text-white/55")}>{sub}</p>
     </div>
   );
 }
 
 function EmptyState({ onTrade, disabled }: { onTrade: () => void; disabled: boolean }) {
   return (
-    <div className="panel p-10 text-center">
-      <div className="w-12 h-12 rounded-sm bg-gold/10 text-gold flex items-center justify-center mx-auto mb-4">
-        <Wallet className="w-6 h-6" strokeWidth={1.75} />
+    <div className="panel p-6 text-center">
+      <div className="w-9 h-9 rounded-sm bg-gold/10 text-gold flex items-center justify-center mx-auto mb-3">
+        <Wallet className="w-4 h-4" strokeWidth={1.75} />
       </div>
-      <h3 className="font-display text-2xl font-semibold text-white mb-2">
+      <h3 className="section-h mb-2">
         You have {formatUsd(STARTING_CASH)} to practice with
       </h3>
-      <p className="text-white/55 max-w-md mx-auto mb-5">
+      <p className="text-sm text-white/55 max-w-md mx-auto mb-4">
         Buy a broad index fund as your core, then test individual names and sectors against it. Nothing here
         is real money, so try the ideas you would not risk live.
       </p>
@@ -297,52 +298,52 @@ function HoldingsTable({
 }) {
   return (
     <div className="panel overflow-hidden">
-      <div className="px-5 py-3 border-b border-gold/10 flex items-center gap-2">
-        <TrendingUp className="w-4 h-4 text-gold" />
-        <h3 className="font-display text-base text-white">Holdings</h3>
+      <div className="px-3 py-2 border-b border-gold/10 flex items-center gap-2">
+        <TrendingUp className="w-3.5 h-3.5 text-gold" />
+        <h3 className="section-h">Holdings</h3>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div className="tbl-wrap">
+        <table className="tbl">
           <thead>
-            <tr className="text-left text-[0.65rem] uppercase tracking-[0.12em] text-white/55 border-b border-white/[0.06]">
-              <th className="px-4 py-2.5 font-medium">Ticker</th>
-              <th className="px-3 py-2.5 font-medium text-right">Shares</th>
-              <th className="px-3 py-2.5 font-medium text-right">Last</th>
-              <th className="px-3 py-2.5 font-medium text-right">Value</th>
-              <th className="px-3 py-2.5 font-medium text-right">Weight</th>
-              <th className="px-3 py-2.5 font-medium text-right">P&L</th>
-              <th className="px-3 py-2.5 font-medium text-right"></th>
+            <tr>
+              <th scope="col">Ticker</th>
+              <th scope="col" className="num">Shares</th>
+              <th scope="col" className="num">Last</th>
+              <th scope="col" className="num">Value</th>
+              <th scope="col" className="num">Weight</th>
+              <th scope="col" className="num">P&L</th>
+              <th scope="col" className="num"></th>
             </tr>
           </thead>
           <tbody>
             {valuation.positions.map((p) => {
               const weight = valuation.navUsd > 0 ? (p.marketValueUsd / valuation.navUsd) * 100 : 0;
               return (
-                <tr key={p.ticker} className="border-b border-white/[0.04] hover:bg-white/[0.02]">
-                  <td className="px-4 py-3 font-mono text-gold">
+                <tr key={p.ticker}>
+                  <th scope="row" className="font-mono font-normal normal-case tracking-normal text-[0.8125rem] text-gold border-white/[0.06] align-middle">
                     {p.ticker}
                     {p.currency !== "USD" && (
-                      <span className="ml-1.5 text-[0.6rem] text-white/55">{p.currency}</span>
+                      <span className="ml-1.5 text-[0.6875rem] text-white/55">{p.currency}</span>
                     )}
-                  </td>
-                  <td className="px-3 py-3 text-right font-mono text-white/80">{formatShares(p.shares)}</td>
-                  <td className="px-3 py-3 text-right font-mono text-white/70">
+                  </th>
+                  <td className="num text-white/80">{formatShares(p.shares)}</td>
+                  <td className={cn("num text-white/70", !p.priced && "na")}>
                     {p.priced ? formatLocalPrice(p.priceLocal, p.currency) : "n/a"}
                   </td>
-                  <td className="px-3 py-3 text-right font-mono text-white/90">{formatUsd(p.marketValueUsd)}</td>
-                  <td className="px-3 py-3 text-right font-mono text-white/55">{weight.toFixed(3)}%</td>
-                  <td className={cn("px-3 py-3 text-right font-mono", gainLossClass(p.unrealizedUsd))}>
+                  <td className="num text-white/90">{formatUsd(p.marketValueUsd)}</td>
+                  <td className="num text-white/55">{weight.toFixed(3)}%</td>
+                  <td className={cn("num", p.unrealizedUsd != null ? gainLossClass(p.unrealizedUsd) : "na")}>
                     {p.unrealizedUsd != null ? (
                       <>
                         {formatSignedUsd(p.unrealizedUsd)}
-                        <span className="block text-[0.7rem] opacity-80">{formatSignedPct(p.unrealizedPct)}</span>
+                        <span className="block text-[0.6875rem] opacity-80">{formatSignedPct(p.unrealizedPct)}</span>
                       </>
                     ) : (
                       "n/a"
                     )}
                   </td>
-                  <td className="px-3 py-3 text-right">
-                    <button onClick={() => onSell(p.ticker)} className="btn-ghost text-xs">
+                  <td className="num">
+                    <button onClick={() => onSell(p.ticker)} className="btn-ghost px-3 py-1.5 text-xs">
                       Sell
                     </button>
                   </td>
@@ -359,10 +360,10 @@ function HoldingsTable({
 function AllocationCard({ valuation }: { valuation: ReturnType<typeof valuePortfolio> }) {
   const data = valuation.allocation.filter((s) => s.valueUsd > 0);
   return (
-    <div className="panel p-5">
-      <h3 className="font-display text-base text-white mb-3">Allocation</h3>
+    <div className="panel p-4">
+      <h3 className="section-h mb-3">Allocation</h3>
       {data.length === 0 ? (
-        <p className="text-sm text-white/55 py-10 text-center">No holdings yet.</p>
+        <p className="text-sm text-white/55 py-6 text-center">No holdings yet.</p>
       ) : (
         <>
           <div className="h-52">
@@ -425,17 +426,17 @@ function EquityCurve({ navHistory }: { navHistory: Array<{ navUsd: number; taken
     nav: s.navUsd,
   }));
   return (
-    <div className="panel p-5">
-      <h3 className="font-display text-base text-white mb-3">Portfolio value over time</h3>
+    <div className="panel p-4">
+      <h3 className="section-h mb-3">Portfolio value over time</h3>
       {data.length < 2 ? (
-        <p className="text-sm text-white/55 py-10 text-center">
+        <p className="text-sm text-white/55 py-6 text-center">
           The equity curve builds as you trade and revisit. Come back after a few sessions to see it grow.
         </p>
       ) : (
         <div className="h-64 -mx-2">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 12, right: 24, left: 8, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="2 4" vertical={false} />
+              <CartesianGrid strokeDasharray="2 4" vertical={false} stroke={CHART.grid} />
               <XAxis dataKey="t" axisLine={false} tickLine={false} minTickGap={32} />
               <YAxis
                 axisLine={false}
@@ -453,7 +454,15 @@ function EquityCurve({ navHistory }: { navHistory: Array<{ navUsd: number; taken
                 }}
                 formatter={(value) => [formatUsd(Number(value)), "Value"]}
               />
-              <Line type="monotone" dataKey="nav" stroke="#c9a84c" strokeWidth={1.8} dot={false} isAnimationActive={false} />
+              <Line
+                type="monotone"
+                dataKey="nav"
+                stroke={CHART.gold}
+                strokeWidth={CHART.line}
+                dot={false}
+                activeDot={{ r: 3 }}
+                isAnimationActive={false}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -469,15 +478,15 @@ function RecentTrades({
 }) {
   if (trades.length === 0) return null;
   return (
-    <div className="panel p-5">
-      <h3 className="font-display text-base text-white mb-3">Recent trades</h3>
+    <div className="panel p-4">
+      <h3 className="section-h mb-3">Recent trades</h3>
       <ul className="divide-y divide-white/[0.05]">
         {trades.map((t) => (
           <li key={t._id} className="flex items-center justify-between py-2 text-sm">
             <span className="flex items-center gap-3">
               <span
                 className={cn(
-                  "text-[0.6rem] uppercase font-semibold px-1.5 py-0.5 rounded-sm",
+                  "text-[0.6875rem] uppercase font-semibold px-1.5 py-0.5 rounded-sm",
                   t.side === "buy" ? "bg-gain-ghost text-gain-strong" : "bg-loss-ghost text-loss-strong",
                 )}
               >

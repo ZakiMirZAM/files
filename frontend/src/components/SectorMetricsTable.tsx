@@ -57,9 +57,9 @@ export function SectorMetricsTable({
   const view = useMemo(() => sortMatrixData(data, sort), [data, sort]);
 
   return (
-    <div className="rounded-md border border-gold/20 bg-ink-800 overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="border-collapse text-sm w-full" style={{ minWidth: 760 }}>
+    <div className="rounded-sm border border-gold/20 bg-ink-800 overflow-hidden">
+      <div className="tbl-wrap overflow-y-auto max-h-[75vh]">
+        <table className="tbl tbl-sticky" style={{ minWidth: 760 }}>
           <caption className="sr-only">
             Current-year fundamentals by sector. {data.universe}.
           </caption>
@@ -67,9 +67,9 @@ export function SectorMetricsTable({
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 top-0 z-30 bg-ink-800 text-left px-4 py-3 border-b border-r border-gold/20 min-w-[208px]"
+                className="tbl-pin left-0 top-0 z-30 min-w-[208px]"
               >
-                <span className="label">Metric</span>
+                Metric
               </th>
               {view.sectors.map((s) => {
                 const col = data.data[s];
@@ -78,21 +78,21 @@ export function SectorMetricsTable({
                     key={s}
                     scope="col"
                     className={cn(
-                      "sticky top-0 z-10 bg-ink-800 px-3 py-3 border-b border-gold/15 text-center align-bottom min-w-[106px]",
+                      "num whitespace-normal min-w-[96px]",
                       highlightSector === s && "bg-gold/10",
                     )}
                   >
                     {getColumnHref ? (
                       <Link
                         to={getColumnHref(s)}
-                        className="block text-[0.72rem] font-semibold text-white/85 leading-tight hover:text-gold transition-colors underline-offset-2 hover:underline"
+                        className="block font-sans normal-case tracking-normal text-[0.75rem] font-semibold text-white/85 leading-tight hover:text-gold transition-colors underline-offset-2 hover:underline"
                       >
                         {s}
                       </Link>
                     ) : (
-                      <span className="block text-[0.72rem] font-semibold text-white/85 leading-tight">{s}</span>
+                      <span className="block font-sans normal-case tracking-normal text-[0.75rem] font-semibold text-white/85 leading-tight">{s}</span>
                     )}
-                    <span className="block text-[0.65rem] font-mono text-white/55 mt-0.5">
+                    <span className="block normal-case tracking-normal text-[0.6875rem] font-mono text-white/55 mt-0.5">
                       {/* Single-company columns (the comparative matrix) show just the year. */}
                       {col?.["_companies"] === 1
                         ? `FY ${col?.["_year"] ?? ""}`
@@ -113,7 +113,7 @@ export function SectorMetricsTable({
                       <th
                         scope="colgroup"
                         colSpan={data.sectors.length + 1}
-                        className="sticky left-0 z-10 bg-ink-900 text-left px-4 pt-4 pb-1.5 border-b border-gold/10"
+                        className="sticky left-0 z-[5] bg-ink-900 pt-3 pb-1 border-gold/10"
                       >
                         <span className="eyebrow text-gold/70">{met.group}</span>
                       </th>
@@ -122,13 +122,13 @@ export function SectorMetricsTable({
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-20 bg-ink-800 text-left px-4 py-2.5 border-b border-r border-white/[0.06] font-normal"
+                      className="tbl-pin align-middle normal-case tracking-normal font-normal whitespace-normal border-b-white/[0.06]"
                     >
                       <span className="flex items-center justify-between gap-1.5">
                         <MetricTerm
                           metric={met.label}
                           resolve={resolveDef}
-                          className="text-[0.85rem] text-white/80 leading-snug"
+                          className="text-[0.8125rem] text-white/80 leading-snug"
                         />
                         <button
                           type="button"
@@ -178,10 +178,10 @@ export function SectorMetricsTable({
                             }
                           }}
                           className={cn(
-                            "px-3 py-2.5 text-center border-b border-white/[0.05] tabular-nums font-mono text-[0.8rem]",
+                            "num tabular-nums",
                             "cursor-pointer transition-shadow hover:ring-1 hover:ring-inset hover:ring-gold/40",
                             "focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold",
-                            v == null ? "text-white/20" : "text-white/85",
+                            v == null && "na",
                             highlightSector === s && "ring-1 ring-inset ring-gold/30",
                           )}
                           style={tint ? { backgroundColor: tint } : undefined}
@@ -197,7 +197,7 @@ export function SectorMetricsTable({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-end px-4 py-3 border-t border-gold/10 text-[0.68rem] text-white/55">
+      <div className="flex items-center justify-end px-3 py-1.5 border-t border-gold/10 text-[0.6875rem] text-white/55">
         <span className="font-mono">as of {data.asOf}</span>
       </div>
     </div>

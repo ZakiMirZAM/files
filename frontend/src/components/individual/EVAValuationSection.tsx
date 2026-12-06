@@ -86,17 +86,17 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
       </div>
 
       {spreadSeries && (
-        <div className="panel-soft p-5 mb-6">
-          <h4 className="font-display text-lg font-semibold text-white mb-3">ROIC − WACC spread · history</h4>
+        <div className="panel-soft p-4 mb-6">
+          <h4 className="text-sm font-semibold text-white mb-3">ROIC − WACC spread · history</h4>
           <DefinitionChart series={spreadSeries} />
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Bridge + three forms */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="panel-soft p-5">
-            <h4 className="font-display text-lg font-semibold text-white mb-4">Valuation Bridge</h4>
+          <div className="panel-soft p-4">
+            <h4 className="text-sm font-semibold text-white mb-4">Valuation Bridge</h4>
             <dl className="space-y-2 text-sm">
               <BridgeRow label="Invested Capital₀" value={money(eva.investedCapital0)} />
               <BridgeRow label="+ MVA (PV of future EVA)" value={money(eva.mva)} />
@@ -107,7 +107,7 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
               <BridgeRow label="= Equity value" value={money(eva.equityValue)} strong />
               <div className="pt-1 mt-2 flex items-baseline justify-between">
                 <span className="text-white/55 text-xs"><MetricTerm metric="EVA intrinsic / share" asSpan /></span>
-                <span className="font-display text-2xl font-semibold text-gold">{perShare(eva.intrinsicPerShare)}</span>
+                <span className="font-mono text-2xl font-semibold text-gold">{perShare(eva.intrinsicPerShare)}</span>
               </div>
               <BridgeRow label="Current price" value={perShare(f.currentPrice)} />
               <div className="flex items-baseline justify-between">
@@ -119,8 +119,8 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
             </dl>
           </div>
 
-          <div className="panel-soft p-5">
-            <h4 className="font-display text-lg font-semibold text-white mb-3">Three economic-profit forms</h4>
+          <div className="panel-soft p-4">
+            <h4 className="text-sm font-semibold text-white mb-3">Three economic-profit forms</h4>
             <div className="space-y-2 text-sm">
               {forms.map((form) => (
                 <div key={form.label} className="flex items-baseline justify-between gap-3">
@@ -140,18 +140,18 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
         </div>
 
         {/* Projected EVA table */}
-        <div className="lg:col-span-3 panel-soft p-5">
-          <h4 className="font-display text-lg font-semibold text-white mb-4">Projected Economic Profit</h4>
-          <div className="overflow-x-auto">
-            <table className="border-collapse text-sm w-full" style={{ minWidth: 480 }}>
+        <div className="lg:col-span-3 panel-soft p-4">
+          <h4 className="text-sm font-semibold text-white mb-4">Projected Economic Profit</h4>
+          <div className="tbl-wrap">
+            <table className="tbl" style={{ minWidth: 480 }}>
               <thead>
                 <tr>
-                  <th scope="col" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[140px]">
-                    <span className="text-sm font-medium text-white">Line</span>
+                  <th scope="col" className="tbl-pin min-w-[140px]">
+                    Line
                   </th>
                   {f.years.map((y) => (
-                    <th key={y} scope="col" className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[72px]">
-                      <span className="text-[0.76rem] font-mono text-white">{y}</span>
+                    <th key={y} scope="col" className="num est min-w-[72px]">
+                      {y}
                     </th>
                   ))}
                 </tr>
@@ -165,11 +165,11 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
                   { label: "PV of EVA", get: (r: typeof eva.projected[number]) => money(r.pvEva) },
                 ].map((sr) => (
                   <tr key={sr.label}>
-                    <th scope="row" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal">
-                      <span className="text-[0.8rem] text-white/75"><MetricTerm metric={sr.label} asSpan /></span>
+                    <th scope="row" className="tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]">
+                      <span className="text-[0.8125rem] text-white/75"><MetricTerm metric={sr.label} asSpan /></span>
                     </th>
                     {eva.projected.map((r, i) => (
-                      <td key={i} className="px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem] text-white/80">
+                      <td key={i} className="num est text-white/80">
                         {sr.get(r)}
                       </td>
                     ))}
@@ -193,8 +193,8 @@ export function EVAValuationSection({ forecast: f, metricHistory }: EVAValuation
 function EvNopatCard({ ev }: { ev: EvNopat }) {
   const x = (v: number | null) => formatMetricValue(v, "x");
   return (
-    <div className="panel-soft p-5">
-      <h4 className="font-display text-lg font-semibold text-white mb-3">EV / NOPAT · actual vs justified</h4>
+    <div className="panel-soft p-4">
+      <h4 className="text-sm font-semibold text-white mb-3">EV / NOPAT · actual vs justified</h4>
       <dl className="space-y-2 text-sm">
         <BridgeRow label="Actual EV / NOPAT" value={x(ev.actual)} />
         <BridgeRow label="Justified EV / NOPAT" value={x(ev.justified)} />

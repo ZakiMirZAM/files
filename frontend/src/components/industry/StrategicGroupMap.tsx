@@ -94,8 +94,8 @@ export function StrategicGroupMap({ data, industry, highlightTicker, onAxisChang
 
   if (!data.applicable) {
     return (
-      <section className="animate-fade-up">
-        <div className="panel-soft p-5">
+      <section>
+        <div className="panel-soft p-4">
           <p className="eyebrow inline-flex items-center gap-2 mb-2">
             <Grid2x2 className="w-4 h-4" /> {GROUP_MAP_COPY.title}
           </p>
@@ -103,7 +103,7 @@ export function StrategicGroupMap({ data, industry, highlightTicker, onAxisChang
           <DefinitionLink number={328} prominent className="mt-3">
             {GROUP_MAP_COPY.overviewLink}
           </DefinitionLink>
-          <div className="mt-6">{deckBlock}</div>
+          <div className="mt-4">{deckBlock}</div>
         </div>
       </section>
     );
@@ -119,8 +119,8 @@ export function StrategicGroupMap({ data, industry, highlightTicker, onAxisChang
   if (data.firms.length === 0) {
     const otherAxes = usableAxes.filter((a) => a.key !== data.xKey && a.key !== data.yKey);
     return (
-      <section className="animate-fade-up">
-        <div className="panel-soft p-5">
+      <section>
+        <div className="panel-soft p-4">
           <p className="eyebrow inline-flex items-center gap-2 mb-3">
             <Grid2x2 className="w-4 h-4" /> {GROUP_MAP_COPY.title}
           </p>
@@ -132,7 +132,7 @@ export function StrategicGroupMap({ data, industry, highlightTicker, onAxisChang
           {otherAxes.length > 0 && (
             <AxisSelector axes={usableAxes} x={data.xKey} y={data.yKey} onChange={handleAxisChange} />
           )}
-          <div className="mt-6">{deckBlock}</div>
+          <div className="mt-4">{deckBlock}</div>
         </div>
       </section>
     );
@@ -141,8 +141,8 @@ export function StrategicGroupMap({ data, industry, highlightTicker, onAxisChang
   const groupLabels = data.groups.map((g) => g.label);
 
   return (
-    <section className="animate-fade-up" data-tour="strategic-group-map">
-      <div className="panel-soft p-5">
+    <section data-tour="strategic-group-map">
+      <div className="panel-soft p-4">
         <p className="eyebrow inline-flex items-center gap-2 mb-3">
           <Grid2x2 className="w-4 h-4" /> {GROUP_MAP_COPY.title}
         </p>
@@ -193,7 +193,7 @@ export function StrategicGroupMap({ data, industry, highlightTicker, onAxisChang
 
         <GroupTable groups={data.groups} firms={data.firms} highlightTicker={highlightTicker} />
 
-        <div className="mt-6 pt-5 border-t border-gold/10">{deckBlock}</div>
+        <div className="mt-4 pt-3 border-t border-gold/10">{deckBlock}</div>
       </div>
     </section>
   );

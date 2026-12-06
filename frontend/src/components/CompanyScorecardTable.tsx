@@ -120,9 +120,9 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
   }
 
   return (
-    <div className="rounded-md border border-gold/20 bg-ink-800 overflow-hidden">
-      <div ref={scrollBox} className="overflow-auto max-h-[75vh]">
-        <table className="border-collapse text-sm w-full" style={{ minWidth: 760 }}>
+    <div className="rounded-sm border border-gold/20 bg-ink-800 overflow-hidden">
+      <div ref={scrollBox} className="tbl-wrap overflow-y-auto max-h-[75vh]">
+        <table className="tbl tbl-sticky" style={{ minWidth: 760 }}>
           <caption className="sr-only">
             Per-company fundamentals. {data.universe}.
           </caption>
@@ -132,16 +132,16 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
               <th
                 scope="col"
                 rowSpan={2}
-                className="sticky left-0 top-0 z-30 bg-ink-800 text-left px-4 py-3 border-b border-r border-gold/20 align-bottom min-w-[180px]"
+                className="tbl-pin top-0 z-30 min-w-[160px]"
               >
-                <span className="label">Company</span>
+                Company
               </th>
               {groups.map((g) => (
                 <th
                   key={g.group}
                   scope="colgroup"
                   colSpan={g.count}
-                  className="sticky top-0 z-20 bg-ink-900 text-center px-3 pt-3 pb-1.5 border-b border-l border-gold/10"
+                  className="z-20 h-7 bg-ink-900 text-center py-1 border-l border-l-gold/10 border-b-gold/10"
                 >
                   <span className="eyebrow text-gold/70">{g.group}</span>
                 </th>
@@ -155,18 +155,18 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
                   scope="col"
                   title={met.definition}
                   className={cn(
-                    "sticky top-[34px] z-10 bg-ink-800 px-3 py-2 border-b border-gold/15 text-center align-bottom min-w-[86px] cursor-help",
-                    i > 0 && data.metrics[i - 1].group !== met.group && "border-l border-gold/10",
+                    "num top-7 whitespace-normal min-w-[80px] cursor-help",
+                    i > 0 && data.metrics[i - 1].group !== met.group && "border-l border-l-gold/10",
                   )}
                 >
                   {resolveDef ? (
                     <MetricTerm
                       metric={met.label}
                       resolve={resolveDef}
-                      className="block text-[0.7rem] font-semibold text-white/80 leading-tight"
+                      className="block font-sans normal-case tracking-normal text-[0.75rem] font-semibold text-white/80 leading-tight"
                     />
                   ) : (
-                    <span className="block text-[0.7rem] font-semibold text-white/80 leading-tight">
+                    <span className="block font-sans normal-case tracking-normal text-[0.75rem] font-semibold text-white/80 leading-tight">
                       {met.label}
                     </span>
                   )}
@@ -209,17 +209,16 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
                 <tr
                   key={ticker}
                   ref={isMarked ? markedRow : undefined}
-                  className="hover:bg-white/[0.015]"
                 >
                   <th
                     scope="row"
-                    className="sticky left-0 z-20 bg-ink-800 text-left px-4 py-2.5 border-b border-r border-white/[0.06] font-normal"
+                    className="tbl-pin align-middle normal-case tracking-normal font-normal border-b-white/[0.06]"
                   >
                     {getRowHref ? (
                       <Link
                         to={getRowHref(ticker)}
                         className={cn(
-                          "text-[0.85rem] transition-colors underline-offset-2 hover:underline",
+                          "text-[0.8125rem] transition-colors underline-offset-2 hover:underline",
                           isMarked
                             ? "font-bold text-gold"
                             : "font-semibold text-white/85 hover:text-gold",
@@ -230,14 +229,14 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
                     ) : (
                       <span
                         className={cn(
-                          "text-[0.85rem]",
+                          "text-[0.8125rem]",
                           isMarked ? "font-bold text-gold" : "font-semibold text-white/85",
                         )}
                       >
                         {ticker}
                       </span>
                     )}
-                    <span className="block text-[0.65rem] font-mono text-white/55 mt-0.5">
+                    <span className="block text-[0.6875rem] font-mono text-white/55">
                       FY {row?.["_year"] ?? ""} · {formatSectorValue(row?.["_marketCap"], "$")}
                     </span>
                   </th>
@@ -265,11 +264,11 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
                           }
                         }}
                         className={cn(
-                          "px-3 py-2.5 text-center border-b border-white/[0.05] tabular-nums font-mono text-[0.8rem]",
+                          "num tabular-nums",
                           "cursor-pointer transition-shadow hover:ring-1 hover:ring-inset hover:ring-gold/40",
                           "focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold",
-                          v == null ? "text-white/20" : "text-white/85",
-                          i > 0 && data.metrics[i - 1].group !== met.group && "border-l border-gold/10",
+                          v == null && "na",
+                          i > 0 && data.metrics[i - 1].group !== met.group && "border-l border-l-gold/10",
                         )}
                         style={tint ? { backgroundColor: tint } : undefined}
                       >
@@ -283,7 +282,7 @@ export const CompanyScorecardTable = memo(function CompanyScorecardTable({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-end px-4 py-3 border-t border-gold/10 text-[0.68rem] text-white/55">
+      <div className="flex items-center justify-end px-3 py-1.5 border-t border-gold/10 text-[0.6875rem] text-white/55">
         <span className="font-mono">as of {data.asOf}</span>
       </div>
     </div>

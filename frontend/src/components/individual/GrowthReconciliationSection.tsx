@@ -67,9 +67,9 @@ export function GrowthReconciliationSection({ data, lifecycle }: GrowthReconcili
 
   return (
     <div>
-      <header className="mb-5">
+      <header className="mb-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="font-display text-xl md:text-2xl font-semibold text-white">
+          <h3 className="section-h">
             Growth Reconciliation
           </h3>
           {stage && (
@@ -94,7 +94,7 @@ export function GrowthReconciliationSection({ data, lifecycle }: GrowthReconcili
         </div>
       </header>
 
-      <div className="panel-soft p-5 space-y-4">
+      <div className="panel-soft p-4 space-y-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <Tile label="Its own history" value={pct(data.historical)} />
           {data.organicTrend != null && <Tile label="Organic revenue trend" value={pct(data.organicTrend)} />}

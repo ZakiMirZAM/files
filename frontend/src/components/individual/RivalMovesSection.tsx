@@ -55,38 +55,40 @@ export function RivalMovesSection({ ticker, companyName }: RivalMovesSectionProp
   );
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Rivals' Next Moves</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Rivals' Next Moves</h2>
         <p className="text-sm text-white/55 mt-2 max-w-prose">
           What {companyName}'s rivals want, what they believe, and what they can do decide their next move. You
           predict that move and choose the response.
         </p>
       </header>
 
-      <div className="panel-soft p-5">
+      <div className="panel-soft p-4">
         <p className="eyebrow mb-3">
           Rivals in {companyName}'s strategic group{members[0]?.groupLabel ? ` · ${members[0].groupLabel}` : ""}
         </p>
         {members.length ? (
-          <table className="w-full text-sm max-w-xl">
+          <div className="tbl-wrap max-w-xl">
+          <table className="tbl">
             <thead>
-              <tr className="text-[0.65rem] uppercase tracking-wider text-white/55">
-                <th scope="col" className="text-left font-normal pb-2">Company</th>
-                <th scope="col" className="text-right font-normal pb-2">Share of industry revenue</th>
+              <tr>
+                <th scope="col">Company</th>
+                <th scope="col" className="num">Share of industry revenue</th>
               </tr>
             </thead>
-            <tbody className="font-mono tabular-nums">
+            <tbody>
               {members.map((m) => (
                 <tr key={m.ticker}>
-                  <th scope="row" className="text-left font-sans font-normal text-white/80 py-1.5">
+                  <th scope="row" className="normal-case tracking-normal font-normal text-[0.8125rem] text-white/80 border-b-white/[0.06]">
                     {m.name ? `${m.name} (${m.ticker})` : m.ticker}
                   </th>
-                  <td className="text-right text-white/80 py-1.5">{formatMetricValue(m.revenueShare ?? null, "%")}</td>
+                  <td className="num text-white/80">{formatMetricValue(m.revenueShare ?? null, "%")}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         ) : (
           <p className="text-sm text-white/55">
             No strategic group on file for {companyName}. Name the rivals you know from the Peer Ranking table above.

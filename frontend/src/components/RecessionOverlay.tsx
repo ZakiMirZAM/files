@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { Label, ReferenceArea } from "recharts";
 import type { RecessionBand } from "../lib/types";
+import { CHART } from "../lib/chartTheme";
 
 /**
  * Shared NBER-recession overlay for every economic chart. The bands carry the
@@ -60,8 +61,8 @@ export function buildRecessionAreas(
           position="insideTop"
           angle={-90}
           offset={10}
-          fill="rgba(255,255,255,0.5)"
-          fontSize={9}
+          fill={CHART.axis}
+          fontSize={11}
           fontFamily="JetBrains Mono"
         />
       ) : null}
@@ -75,12 +76,12 @@ export function RecessionLegend({ bands }: { bands: RecessionBand[] }) {
   const labeled = bands.filter((b) => b.label);
   return (
     <div className="mt-2.5 flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-      <span className="inline-flex items-center gap-1.5 text-[0.65rem] uppercase tracking-wider font-mono text-white/55">
+      <span className="inline-flex items-center gap-1.5 text-[0.6875rem] uppercase tracking-wider font-mono text-white/55">
         <span className="inline-block w-3 h-2 bg-white/10 border border-white/30" />
         NBER recessions
       </span>
       {labeled.map((b, i) => (
-        <span key={i} className="text-[0.66rem] font-mono leading-tight">
+        <span key={i} className="text-[0.6875rem] font-mono leading-tight">
           <span className="text-white/70">{b.label}</span>
           {b.range ? <span className="text-white/55"> · {b.range}</span> : null}
         </span>

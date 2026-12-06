@@ -133,7 +133,7 @@ export function AiDeckGenerator({ onCreated }: AiDeckGeneratorProps) {
   const remove = (i: number) => setCards((cs) => cs.filter((_, j) => j !== i));
 
   return (
-    <section className="panel p-4 sm:p-5 space-y-4">
+    <section className="space-y-3">
       <div>
         <p className="eyebrow">Make a deck with AI</p>
         <p className="text-sm text-white/55 mt-1">
@@ -163,7 +163,7 @@ export function AiDeckGenerator({ onCreated }: AiDeckGeneratorProps) {
             inputMode="numeric"
             min={1}
             step={1}
-            className="field w-32"
+            className="field w-32 font-mono"
             value={countText}
             onChange={(e) => setCountText(e.target.value)}
             disabled={busy}
@@ -198,18 +198,18 @@ export function AiDeckGenerator({ onCreated }: AiDeckGeneratorProps) {
           </button>
         )}
         {(busy || cards.length > 0) && target > 0 && (
-          <span className="text-sm text-white/55" aria-live="polite">
+          <span className="font-mono text-xs text-white/55" aria-live="polite">
             {cards.length} of {target} cards
           </span>
         )}
       </div>
       {busy && target > 0 && (
-        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+        <div className="h-1 rounded-sm bg-white/10 overflow-hidden" aria-hidden="true">
           <div className="h-full bg-gold transition-all" style={{ width: `${Math.min(100, (cards.length / target) * 100)}%` }} />
         </div>
       )}
 
-      {error && <p className="text-sm text-loss">{error}</p>}
+      {error && <p className="text-sm text-loss-strong">{error}</p>}
       {note && <p className="text-sm text-white/55">{note}</p>}
 
       {cards.length > 0 && (
@@ -224,12 +224,12 @@ export function AiDeckGenerator({ onCreated }: AiDeckGeneratorProps) {
                   : `Save ${cards.length.toLocaleString()} cards as a deck`}
             </button>
           </div>
-          <ol className="space-y-2">
+          <ol>
             {cards.map((c, i) => (
-              <li key={`${i}-${c.front}`} className="panel-soft p-3 space-y-2">
+              <li key={`${i}-${c.front}`} className="border-t border-white/[0.06] py-2 space-y-1.5">
                 <div className="flex items-start gap-2">
                   <p className="flex-1 text-sm font-medium text-white">
-                    <span className="text-gold mr-2">{i + 1}.</span>
+                    <span className="font-mono text-gold mr-2">{i + 1}.</span>
                     {c.front}
                   </p>
                   {!busy && !saving && !partial && (

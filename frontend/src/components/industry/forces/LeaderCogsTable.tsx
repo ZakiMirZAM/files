@@ -3,6 +3,7 @@
 // one series per company, so this is a small table rather than a single tile.
 
 import { Link } from "react-router-dom";
+import { CHART } from "../../../lib/chartTheme";
 import type { LeaderCogsSeries } from "../../../lib/industryStructureApi";
 import { buildLeaderCogsRows } from "../../../lib/industryStructureFormat";
 import {
@@ -45,8 +46,9 @@ function Sparkline({ series, label }: { series: Array<{ year: number; value: num
       <polyline
         points={points}
         fill="none"
-        stroke="rgba(201,168,76,0.75)"
-        strokeWidth={1.25}
+        stroke={CHART.gold}
+        strokeOpacity={0.75}
+        strokeWidth={CHART.line}
         vectorEffect="non-scaling-stroke"
       />
     </svg>
@@ -57,26 +59,26 @@ export function LeaderCogsTable({ leaders }: LeaderCogsTableProps) {
   const rows = buildLeaderCogsRows(leaders);
 
   return (
-    <div className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-2.5 space-y-2">
+    <div className="border-t border-white/[0.06] pt-2.5 space-y-2">
       <p className="text-xs text-white/60">{LEADER_COGS_TITLE}</p>
       {rows.length === 0 ? (
         <p className="text-xs text-white/55 italic">{LEADER_COGS_EMPTY}</p>
       ) : (
         <>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs">
+          <div className="tbl-wrap">
+            <table className="tbl">
               <thead>
-                <tr className="text-left text-[0.65rem] uppercase tracking-wider text-white/55">
-                  <th scope="col" className="py-1 pr-3 font-normal">{LEADER_COGS_COLUMNS.company}</th>
-                  <th scope="col" className="py-1 pr-3 font-normal text-right">{LEADER_COGS_COLUMNS.first}</th>
-                  <th scope="col" className="py-1 pr-3 font-normal text-right">{LEADER_COGS_COLUMNS.last}</th>
-                  <th scope="col" className="py-1 font-normal" />
+                <tr>
+                  <th scope="col">{LEADER_COGS_COLUMNS.company}</th>
+                  <th scope="col" className="num">{LEADER_COGS_COLUMNS.first}</th>
+                  <th scope="col" className="num">{LEADER_COGS_COLUMNS.last}</th>
+                  <th scope="col" />
                 </tr>
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.ticker} className="border-t border-white/5">
-                    <th scope="row" className="py-1.5 pr-3 font-normal text-left">
+                  <tr key={row.ticker}>
+                    <th scope="row" className="align-middle normal-case tracking-normal text-[0.8125rem] font-normal border-b-white/[0.06]">
                       <Link
                         to={`/app/individual/${encodeURIComponent(row.ticker)}`}
                         className="text-gold hover:underline font-mono"
@@ -85,17 +87,17 @@ export function LeaderCogsTable({ leaders }: LeaderCogsTableProps) {
                       </Link>
                       <span className="text-white/55 ml-2 hidden sm:inline">{row.name}</span>
                     </th>
-                    <td className="py-1.5 pr-3 text-right font-mono text-white/70">
+                    <td className="num tabular-nums text-white/70">
                       {row.firstYear != null ? `${row.firstYear}: ` : ""}
                       {row.firstValue}
                       {row.firstYear != null ? "%" : ""}
                     </td>
-                    <td className="py-1.5 pr-3 text-right font-mono text-white/70">
+                    <td className="num tabular-nums text-white/70">
                       {row.lastYear != null ? `${row.lastYear}: ` : ""}
                       {row.lastValue}
                       {row.lastYear != null ? "%" : ""}
                     </td>
-                    <td className="py-1.5">
+                    <td>
                       <Sparkline
                         series={row.series}
                         label={`${row.name} cost of goods as a share of revenue, ${row.firstYear ?? ""} to ${row.lastYear ?? ""}`}
@@ -106,7 +108,7 @@ export function LeaderCogsTable({ leaders }: LeaderCogsTableProps) {
               </tbody>
             </table>
           </div>
-          <p className="text-[0.65rem] text-white/55 leading-relaxed">{LEADER_COGS_NOTE}</p>
+          <p className="text-[0.6875rem] text-white/55 leading-relaxed">{LEADER_COGS_NOTE}</p>
         </>
       )}
     </div>

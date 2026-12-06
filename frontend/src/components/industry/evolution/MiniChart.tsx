@@ -5,8 +5,7 @@
 
 import { Area, AreaChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { YearValue } from "../../../lib/industryStructureApi";
-
-const GOLD = "#c9a84c";
+import { CHART } from "../../../lib/chartTheme";
 
 function prefersReducedMotion(): boolean {
   try {
@@ -58,10 +57,10 @@ export function MiniChart({ data, kind = "line", formatValue }: MiniChartProps) 
 
   const commonAxes = (
     <>
-      <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+      <CartesianGrid stroke={CHART.grid} vertical={false} />
       <XAxis
         dataKey="year"
-        tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 9, fontFamily: "monospace" }}
+        tick={{ fill: CHART.axis, fontSize: 11, fontFamily: "monospace" }}
         tickLine={false}
         axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
         interval="preserveStartEnd"
@@ -69,7 +68,7 @@ export function MiniChart({ data, kind = "line", formatValue }: MiniChartProps) 
       />
       <YAxis
         width={40}
-        tick={{ fill: "rgba(255,255,255,0.35)", fontSize: 9, fontFamily: "monospace" }}
+        tick={{ fill: CHART.axis, fontSize: 11, fontFamily: "monospace" }}
         tickLine={false}
         axisLine={false}
         tickFormatter={(v: number) => fmt(v)}
@@ -97,16 +96,17 @@ export function MiniChart({ data, kind = "line", formatValue }: MiniChartProps) 
               {commonAxes}
               <defs>
                 <linearGradient id="miniChartFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={GOLD} stopOpacity={0.35} />
-                  <stop offset="100%" stopColor={GOLD} stopOpacity={0.02} />
+                  <stop offset="0%" stopColor={CHART.gold} stopOpacity={0.08} />
+                  <stop offset="100%" stopColor={CHART.gold} stopOpacity={0.08} />
                 </linearGradient>
               </defs>
               <Area
                 type="monotone"
                 dataKey="value"
-                stroke={GOLD}
-                strokeWidth={1.5}
+                stroke={CHART.gold}
+                strokeWidth={CHART.line}
                 fill="url(#miniChartFill)"
+                activeDot={{ r: 3, fill: CHART.gold }}
                 isAnimationActive={animate}
               />
             </AreaChart>
@@ -116,9 +116,10 @@ export function MiniChart({ data, kind = "line", formatValue }: MiniChartProps) 
               <Line
                 type="monotone"
                 dataKey="value"
-                stroke={GOLD}
-                strokeWidth={1.5}
+                stroke={CHART.gold}
+                strokeWidth={CHART.line}
                 dot={false}
+                activeDot={{ r: 3, fill: CHART.gold }}
                 isAnimationActive={animate}
               />
             </LineChart>

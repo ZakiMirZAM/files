@@ -11,10 +11,7 @@ import {
 } from "recharts";
 import type { DefinitionSeries, SeriesPoint } from "../../lib/individualSeries";
 import { cn } from "../../lib/cn";
-
-const GOLD = "#c9a84c";
-const GAIN = "#9dd093";
-const LOSS = "#df8884";
+import { CHART } from "../../lib/chartTheme";
 
 /** Year-over-year percent change of an ordered annual series. */
 function toYoY(points: SeriesPoint[]): SeriesPoint[] {
@@ -68,7 +65,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
   return (
     <div data-definition-chart>
       {title && (
-        <p className="text-[0.65rem] uppercase tracking-wider font-mono text-white/55 mb-1.5">{title}</p>
+        <p className="text-[0.6875rem] uppercase tracking-wider font-mono text-white/55 mb-1.5">{title}</p>
       )}
       <div className="flex items-center justify-between gap-3 mb-2.5 flex-wrap">
         <div className="flex items-baseline gap-2">
@@ -98,7 +95,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
               onClick={() => setView("value")}
               aria-pressed={!showYoY}
               className={cn(
-                "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
+                "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors",
                 !showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
               )}
             >
@@ -110,7 +107,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
               aria-pressed={showYoY}
               title="Percent change from a year ago"
               className={cn(
-                "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
+                "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
                 showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
               )}
             >
@@ -123,10 +120,10 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
       <div className="h-44">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
-            <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+            <CartesianGrid stroke={CHART.grid} vertical={false} />
             <XAxis
               dataKey="year"
-              tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 10, fontFamily: "monospace" }}
+              tick={{ fill: CHART.axis, fontSize: 11, fontFamily: "monospace" }}
               tickLine={false}
               axisLine={{ stroke: "rgba(255,255,255,0.1)" }}
               interval="preserveStartEnd"
@@ -134,7 +131,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
             />
             <YAxis
               width={52}
-              tick={{ fill: "rgba(255,255,255,0.4)", fontSize: 10, fontFamily: "monospace" }}
+              tick={{ fill: CHART.axis, fontSize: 11, fontFamily: "monospace" }}
               tickLine={false}
               axisLine={false}
               tickFormatter={(v: number) => fmt(v)}
@@ -152,7 +149,7 @@ export function DefinitionChart({ series, title }: DefinitionChartProps) {
             />
             <Bar dataKey="value" radius={[1, 1, 0, 0]} isAnimationActive={false}>
               {rows.map((r, i) => (
-                <Cell key={i} fill={showYoY ? (r.value >= 0 ? GAIN : LOSS) : GOLD} fillOpacity={showYoY ? 0.85 : 0.7} />
+                <Cell key={i} fill={showYoY ? (r.value >= 0 ? CHART.gain : CHART.loss) : CHART.gold} fillOpacity={showYoY ? 0.85 : 0.7} />
               ))}
             </Bar>
           </BarChart>

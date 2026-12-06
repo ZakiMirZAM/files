@@ -95,16 +95,16 @@ export function IndustryPicker({ basePath, eyebrow, title, subtitle, kind }: Pic
         actions={<PageTourButton tourId="picker" />}
       />
 
-      <div className="mb-8">
+      <div className="mb-6">
         <PrinciplesBlock topic={kind === "sector" ? "sector" : "industry"} />
       </div>
 
       {kind === "sector" && sectorMetrics && (
-        <div className="mb-10" data-tour="picker-scorecard">
-          <div className="flex items-end justify-between mb-4 flex-wrap gap-2">
+        <div className="mb-6" data-tour="picker-scorecard">
+          <div className="flex items-end justify-between mb-2 flex-wrap gap-2">
             <div>
-              <h2 className="font-display text-xl font-semibold text-white flex items-center gap-3">
-                <span className="text-gold font-mono text-sm">Scorecard</span>
+              <h2 className="section-h flex items-center gap-3">
+                <span>Scorecard</span>
                 <span className="flex-1 h-px bg-gold/15" />
               </h2>
             </div>
@@ -116,7 +116,7 @@ export function IndustryPicker({ basePath, eyebrow, title, subtitle, kind }: Pic
         </div>
       )}
 
-      <div className="panel p-6 mb-8" data-tour="picker-list">
+      <div className="panel p-4 mb-6" data-tour="picker-list">
         <label htmlFor={`${kind}-search`} className="label block mb-3">
           Search {kind === "sector" ? "sectors" : "industries"}
         </label>
@@ -165,9 +165,9 @@ export function IndustryPicker({ basePath, eyebrow, title, subtitle, kind }: Pic
           {sectorGroups.length === 0 && <NoMatches query={query} kind={kind} />}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((entry, i) => (
-            <IndustryCard key={entry.name} entry={entry} basePath={basePath} index={i} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {filtered.map((entry) => (
+            <IndustryCard key={entry.name} entry={entry} basePath={basePath} />
           ))}
           {filtered.length === 0 && <NoMatches query={query} kind={kind} />}
         </div>
@@ -206,10 +206,10 @@ function SectorGroup({
         aria-expanded={open}
         aria-controls={bodyId}
         onClick={onToggle}
-        className="w-full flex items-center gap-4 px-5 md:px-6 py-4 text-left group"
+        className="w-full flex items-center gap-4 px-4 py-3 text-left group"
       >
         <div className="flex-1 min-w-0">
-          <h3 className="font-display text-lg md:text-xl font-semibold text-white group-hover:text-gold transition-colors leading-tight">
+          <h3 className="section-h transition-colors">
             {group.sector}
           </h3>
           <p className="text-[0.7rem] uppercase tracking-wider font-mono text-white/55 mt-0.5">
@@ -228,10 +228,10 @@ function SectorGroup({
       {open && (
         <div
           id={bodyId}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-5 md:px-6 pb-6 pt-1 border-t border-gold/10"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 px-4 pb-4 pt-3 border-t border-gold/10"
         >
-          {group.entries.map((entry, i) => (
-            <IndustryCard key={entry.name} entry={entry} basePath={basePath} index={i} />
+          {group.entries.map((entry) => (
+            <IndustryCard key={entry.name} entry={entry} basePath={basePath} />
           ))}
         </div>
       )}
@@ -242,21 +242,18 @@ function SectorGroup({
 function IndustryCard({
   entry,
   basePath,
-  index,
 }: {
   entry: IndustryEntry;
   basePath: PickerProps["basePath"];
-  index: number;
 }) {
   return (
     <Link
       to={`${basePath}/${encodeURIComponent(entry.name)}`}
-      className="group panel-soft p-5 hover:border-gold/40 hover:bg-white/[0.04] transition-all animate-fade-up"
-      style={{ animationDelay: `${Math.min(index * 20, 400)}ms` }}
+      className="group panel-soft p-3 hover:border-gold/40 hover:bg-white/[0.04] transition-all"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <h3 className="font-display text-base font-semibold text-white group-hover:text-gold transition-colors leading-snug">
+          <h3 className="text-sm font-semibold text-white group-hover:text-gold transition-colors leading-snug">
             {entry.name}
           </h3>
           <p className="text-xs font-mono text-white/55 mt-1">
@@ -271,7 +268,7 @@ function IndustryCard({
 
 function NoMatches({ query, kind }: { query: string; kind: PickerProps["kind"] }) {
   return (
-    <div className="col-span-full panel-soft p-10 text-center">
+    <div className="col-span-full panel-soft p-6 text-center">
       <p className="text-white/55">
         No {kind === "sector" ? "sectors" : "industries"} match &ldquo;{query}&rdquo;.
       </p>

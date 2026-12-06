@@ -70,8 +70,8 @@ const SCORECARD_MAX = 20;
 // The scorecard's heading, over whichever of its three states is showing:
 // loading, failed, or the table itself.
 const COMPANY_SCORECARD_HEADING = (
-  <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-    <span className="text-gold font-mono text-sm">Company Scorecard</span>
+  <h2 className="section-h mb-1 flex items-center gap-3">
+    <span>Company Scorecard</span>
     <span className="flex-1 h-px bg-gold/15" />
   </h2>
 );
@@ -277,7 +277,7 @@ export function IndustryDetail({ mode }: IndustryDetailProps) {
       <div className="flex-1 min-w-0">
       <Link
         to={backPath}
-        className="btn-ghost mb-6 -ml-2"
+        className="btn-ghost mb-4 -ml-2"
       >
         <ChevronLeft className="w-4 h-4" />
         Back to industries
@@ -297,7 +297,7 @@ export function IndustryDetail({ mode }: IndustryDetailProps) {
       <StageGoalPanel stage={mode === "industry" ? "industry" : "comparative"} />
 
       {connectDeck.length > 0 && (
-        <div className="mt-6 mb-6">
+        <div className="mt-4 mb-4">
           <QualitativeBlock
             section={section}
             scopeKey={industry}
@@ -317,8 +317,8 @@ export function IndustryDetail({ mode }: IndustryDetailProps) {
 
         {mode === "industry" && (
           <div>
-            <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-              <span className="text-gold font-mono text-sm">Define This Industry First</span>
+            <h2 className="section-h mb-1 flex items-center gap-3">
+              <span>Define This Industry First</span>
               <span className="flex-1 h-px bg-gold/15" />
             </h2>
             <p className="text-sm text-white/55 leading-6 mb-4 max-w-3xl">
@@ -436,7 +436,7 @@ export function IndustryDetail({ mode }: IndustryDetailProps) {
               resolveDef={resolveDef}
             />
             {(canLoadMore || limit > SCORECARD_INITIAL) && (
-              <div className="flex items-center justify-center gap-4 mt-4">
+              <div className="flex items-center justify-center gap-4 mt-3">
                 {canLoadMore && (
                   <button
                     type="button"
@@ -467,7 +467,7 @@ export function IndustryDetail({ mode }: IndustryDetailProps) {
           <HeadToHeadSection industry={industry} companies={h2hCompanies} dataContext={sectionCtx} />
         )}
 
-        <div className="mt-16">
+        <div className="mt-6">
           <QualitativeBlock
             section={section}
             scopeKey={industry}

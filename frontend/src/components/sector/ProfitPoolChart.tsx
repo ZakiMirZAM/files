@@ -7,6 +7,8 @@ import { QualitativeBlock } from "../QualitativeBlock";
 import { PROFIT_POOL_COPY } from "../../lib/industryDecksB";
 import { PieChart } from "lucide-react";
 import { moneySign } from "../../lib/format";
+import { CHART, CHART_SERIES } from "../../lib/chartTheme";
+import { cn } from "../../lib/cn";
 
 interface ProfitPoolChartProps {
   data: ProfitPoolData;
@@ -16,16 +18,7 @@ interface ProfitPoolChartProps {
 
 // Categorical palette, not the red/green good/bad pair used for margin signal
 // elsewhere: these bars represent DIFFERENT industries, not a verdict.
-const PALETTE = [
-  "#c9a84c", // gold
-  "#8fa8c9", // steel blue
-  "#7fb87c", // sage
-  "#c87672", // clay
-  "#a892c9", // violet
-  "#c9b48f", // sand
-  "#72a8a0", // teal
-  "#c98fae", // rose
-];
+const PALETTE = CHART_SERIES;
 
 const NOT_MEANINGFUL = "Not meaningful";
 const SMALL_SLICE_THRESHOLD = 0.05;
@@ -93,7 +86,7 @@ function ProfitPoolSvg({ industries }: { industries: ProfitPoolIndustry[] }) {
           x2={CHART_WIDTH}
           y1={zeroY}
           y2={zeroY}
-          stroke="rgba(255,255,255,0.18)"
+          stroke={CHART.axis}
           strokeWidth={0.15}
           vectorEffect="non-scaling-stroke"
         />
@@ -150,9 +143,9 @@ function SmallSliceLegend({ industries }: { industries: ProfitPoolIndustry[] }) 
   return (
     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
       {small.map((i) => (
-        <span key={i.industry} className="inline-flex items-center gap-1.5 text-[0.72rem] text-white/50">
+        <span key={i.industry} className="inline-flex items-center gap-1.5 text-[0.75rem] text-white/55">
           <span
-            className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
+            className="inline-block w-2.5 h-2.5 rounded-sm shrink-0"
             style={{ background: PALETTE[industries.indexOf(i) % PALETTE.length] }}
           />
           {i.industry} ({pct(i.revenueShare)})
@@ -164,35 +157,35 @@ function SmallSliceLegend({ industries }: { industries: ProfitPoolIndustry[] }) 
 
 function ProfitPoolTable({ industries }: { industries: ProfitPoolIndustry[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+    <div className="tbl-wrap">
+      <table className="tbl">
         <thead>
           <tr>
-            <th scope="col" className="text-left py-2 pr-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+            <th scope="col" className="tbl-pin">
               Industry
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+            <th scope="col" className="num font-sans">
               <MetricTerm metric="Revenue share" asSpan>
                 Revenue share
               </MetricTerm>
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+            <th scope="col" className="num font-sans">
               <MetricTerm metric="Operating margin" asSpan>
                 Operating margin
               </MetricTerm>
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+            <th scope="col" className="num font-sans">
               Profit share now
             </th>
-            <th scope="col" className="text-right py-2 px-3 text-[0.68rem] uppercase tracking-wider text-white/55">
+            <th scope="col" className="num font-sans">
               Profit share 5y ago
             </th>
           </tr>
         </thead>
         <tbody>
           {industries.map((i) => (
-            <tr key={i.industry} className="border-t border-gold/10">
-              <th scope="row" className="text-left py-2 pr-3 font-normal">
+            <tr key={i.industry}>
+              <th scope="row" className="tbl-pin align-middle normal-case tracking-normal text-[0.8125rem] font-normal border-b-white/[0.06]">
                 <Link
                   to={`/app/industry/${encodeURIComponent(i.industry)}`}
                   className="text-gold hover:underline"
@@ -200,12 +193,12 @@ function ProfitPoolTable({ industries }: { industries: ProfitPoolIndustry[] }) {
                   {i.industry}
                 </Link>
               </th>
-              <td className="py-2 px-3 text-right font-mono text-white/80">{pct(i.revenueShare)}</td>
-              <td className="py-2 px-3 text-right font-mono text-white/80">{pct(i.operatingMargin)}</td>
-              <td className="py-2 px-3 text-right font-mono text-white/80">
+              <td className={cn("num tabular-nums text-white/80", pct(i.revenueShare) === NOT_MEANINGFUL && "na")}>{pct(i.revenueShare)}</td>
+              <td className={cn("num tabular-nums text-white/80", pct(i.operatingMargin) === NOT_MEANINGFUL && "na")}>{pct(i.operatingMargin)}</td>
+              <td className={cn("num tabular-nums text-white/80", i.profitShare == null && "na")}>
                 {i.profitShare == null ? NOT_MEANINGFUL : pct(i.profitShare)}
               </td>
-              <td className="py-2 px-3 text-right font-mono text-white/60">
+              <td className={cn("num tabular-nums text-white/60", i.profitShareFiveYearsAgo == null && "na")}>
                 {i.profitShareFiveYearsAgo == null ? NOT_MEANINGFUL : pct(i.profitShareFiveYearsAgo)}
               </td>
             </tr>
@@ -231,7 +224,7 @@ export function ProfitPoolChart({ data, sector, deck }: ProfitPoolChartProps) {
   if (industries.length === 0) return null;
 
   return (
-    <section className="panel-soft p-5 space-y-4" data-tour="profit-pool">
+    <section className="panel-soft p-4 space-y-4" data-tour="profit-pool">
       <div className="flex items-center gap-2">
         <PieChart className="w-4 h-4 text-gold" />
         <p className="eyebrow">{PROFIT_POOL_COPY.title}</p>
@@ -252,7 +245,7 @@ export function ProfitPoolChart({ data, sector, deck }: ProfitPoolChartProps) {
       </div>
 
       {deck.length > 0 && (
-        <div className="pt-4 border-t border-gold/10">
+        <div className="pt-3 border-t border-gold/10">
           <QualitativeBlock
             section="sector"
             scopeKey={sector}

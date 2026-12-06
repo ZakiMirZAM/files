@@ -54,7 +54,7 @@ export function TreasuryYieldsSection({
 
   return (
     <article className="panel overflow-hidden transition-colors hover:border-gold/20">
-      <div className="w-full flex items-center gap-3 sm:gap-4 px-5 md:px-6 py-4">
+      <div className="w-full flex items-center gap-3 sm:gap-4 px-4 py-3">
         <button
           type="button"
           aria-expanded={open}
@@ -62,14 +62,14 @@ export function TreasuryYieldsSection({
           onClick={() => setOpen((o) => !o)}
           className="flex-1 min-w-0 flex items-center gap-4 text-left group"
         >
-          <span className="font-display text-2xl md:text-3xl font-semibold text-gold/20 leading-none select-none tabular-nums">
+          <span className="font-mono text-xl font-semibold text-gold/20 leading-none select-none tabular-nums">
             {String(number).padStart(2, "0")}
           </span>
           <div className="flex-1 min-w-0">
-            <h3 className="font-display text-lg md:text-xl font-semibold text-white leading-tight truncate group-hover:text-gold/90 transition-colors">
+            <h3 className="section-h leading-tight truncate group-hover:text-gold/90 transition-colors">
               Treasury Yields
             </h3>
-            <p className="text-[0.7rem] uppercase tracking-wider font-mono mt-0.5 text-white/55">
+            <p className="text-[0.6875rem] uppercase tracking-wider font-mono mt-0.5 text-white/55">
               {selected.frequency} · {list.length} maturities · as of{" "}
               {selected.trend[selected.trend.length - 1].period.slice(0, 7)}
             </p>
@@ -92,7 +92,7 @@ export function TreasuryYieldsSection({
           onClick={() => openDefinition(ECON_PANEL_OFFSET + number)}
           aria-label="Read the Treasury Yields definition"
           title="Definition"
-          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
+          className="btn-ghost shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.6875rem] font-mono uppercase tracking-wider text-white/55 hover:text-gold"
         >
           <BookOpen className="w-3.5 h-3.5" />
           <span className="hidden md:inline">Define</span>
@@ -100,7 +100,7 @@ export function TreasuryYieldsSection({
       </div>
 
       {open && (
-        <div id={bodyId} className="px-5 md:px-6 pb-6 pt-1 border-t border-gold/10">
+        <div id={bodyId} className="px-4 pb-4 pt-3 border-t border-gold/10">
           <div
             role="group"
             aria-label="Treasury maturity"
@@ -116,7 +116,7 @@ export function TreasuryYieldsSection({
                   aria-pressed={isActive}
                   title={m.name}
                   className={cn(
-                    "px-3 py-1.5 text-[0.7rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15 first:border-l-0",
+                    "px-3 py-1.5 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15 first:border-l-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold/60",
                     isActive ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >

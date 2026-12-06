@@ -38,7 +38,7 @@ function DiagramBox({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "rounded-md border px-3 py-2 text-xs leading-tight text-center transition-colors",
+        "rounded-sm border px-3 py-2 text-xs leading-tight text-center transition-colors",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold/60",
         active
           ? "border-gold/50 bg-gold/10 text-gold"
@@ -48,7 +48,7 @@ function DiagramBox({
     >
       <span className="block font-medium">{label}</span>
       {rating != null && (
-        <span className="block text-[0.65rem] text-white/55 mt-0.5 font-mono">
+        <span className="block text-[0.6875rem] text-white/55 mt-0.5 font-mono">
           {rating}
         </span>
       )}

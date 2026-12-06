@@ -202,7 +202,7 @@ export function PeerRankingTable({
             aria-pressed={!groupOnly}
             onClick={() => setGroupOnly(false)}
             className={cn(
-              "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
+              "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors",
               groupOnly ? "text-white/50 hover:text-gold" : "text-gold",
             )}
           >
@@ -213,7 +213,7 @@ export function PeerRankingTable({
             aria-pressed={groupOnly}
             onClick={() => setGroupOnly(true)}
             className={cn(
-              "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
+              "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
               groupOnly ? "text-gold" : "text-white/50 hover:text-gold",
             )}
           >
@@ -256,7 +256,7 @@ export function PeerRankingTable({
             onChange={(e) => setMinMcapInput(e.target.value)}
             placeholder="0"
             aria-label="Minimum market cap in billions"
-            className="w-16 bg-transparent px-2 py-1 text-sm text-white/85 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="w-16 bg-transparent px-2 py-1 text-sm text-white/85 outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-gold [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
           <span className="px-2 py-1 text-xs text-white/55 font-mono border-l border-gold/15">
             {PEER_RANKING.billions}
@@ -266,15 +266,15 @@ export function PeerRankingTable({
     </div>
   );
 
-  const label = <span className="text-gold font-mono text-sm">{heading}</span>;
+  const label = <span>{heading}</span>;
 
   return (
     <div>
-      <div className="flex items-end justify-between gap-3 mb-3 flex-wrap">
+      <div className="flex items-end justify-between gap-3 mb-2 flex-wrap">
         <div>
           {/* The heading owns the disclosure button, not the other way round: a
               button takes phrasing content, so an <h2> inside one is invalid. */}
-          <h2 className="font-display text-xl font-semibold text-white">
+          <h2 className="section-h">
             {collapsible ? (
               <button
                 type="button"

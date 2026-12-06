@@ -216,8 +216,8 @@ export function FiveForcesSection({
 
   return (
     <div className="space-y-6">
-      <h2 className="font-display text-xl font-semibold text-white mb-1 flex items-center gap-3">
-        <span className="text-gold font-mono text-sm">{FIVE_FORCES_TITLE}</span>
+      <h2 className="section-h mb-1 flex items-center gap-3">
+        <span>{FIVE_FORCES_TITLE}</span>
         <span className="flex-1 h-px bg-gold/15" />
       </h2>
 
@@ -270,7 +270,7 @@ export function FiveForcesSection({
 
       {/* Synthesis question: always visible when any force card is open */}
       {activeForce != null && (
-        <div className="panel p-5">
+        <div className="panel p-4">
           <QualitativeBlock
             section={section}
             scopeKey={industry}

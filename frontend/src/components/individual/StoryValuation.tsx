@@ -25,9 +25,9 @@ export function StoryValuation({ forecast: f }: { forecast: StoryForecast }) {
   const c = f.storyChecks;
   const priceRefusal = f.priceComparison?.applicable === false ? f.priceComparison.reason : null;
   return (
-    <div className="panel-soft p-5 space-y-5">
+    <div className="panel-soft p-4 space-y-5">
       <div>
-        <h3 className="font-display text-lg font-semibold text-white">Your story's valuation</h3>
+        <h3 className="section-h">Your story's valuation</h3>
         <p className="mt-1 text-sm text-white/70">
           <MetricTerm metric="Number of stages" resolve={() => D.stages} asSpan />
           {`: ${stageShapeLabel(c.stages.used)}`}
@@ -40,16 +40,16 @@ export function StoryValuation({ forecast: f }: { forecast: StoryForecast }) {
           already stable, so the whole value is the terminal value.
         </p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="border-collapse text-sm w-full" style={{ minWidth: 720 }}>
+        <div className="tbl-wrap">
+          <table className="tbl" style={{ minWidth: 720 }}>
             <thead>
               <tr>
-                <th scope="col" className="text-left px-3 py-2 border-b border-gold/15">
-                  <span className="text-sm font-medium text-white">Year</span>
+                <th scope="col">
+                  Year
                 </th>
                 {PROJECTION_COLUMNS.map(({ label, def }) => (
-                  <th key={label} scope="col" className="text-right px-3 py-2 border-b border-gold/15 align-bottom">
-                    <span className="text-sm font-medium text-white"><MetricTerm metric={label} resolve={() => def} asSpan /></span>
+                  <th key={label} scope="col" className="num">
+                    <MetricTerm metric={label} resolve={() => def} asSpan />
                   </th>
                 ))}
               </tr>
@@ -57,12 +57,12 @@ export function StoryValuation({ forecast: f }: { forecast: StoryForecast }) {
             <tbody>
               {f.rows.map((r, i) => (
                 <tr key={r.year}>
-                  <th scope="row" className="text-left px-3 py-1.5 border-b border-white/[0.06] font-mono text-[0.76rem] text-white/60 font-normal">
+                  <th scope="row" className="est font-mono text-[0.8125rem] font-normal border-b-white/[0.06] text-white/60">
                     {f.years[i] ?? f.baseYear + r.year}
                   </th>
                   {[money(r.revenue), pct(r.operatingMargin), money(r.ebitAfterTax), money(r.reinvestment),
                     money(r.fcff), money(r.pvFcff)].map((v, j) => (
-                    <td key={j} className="px-3 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem] text-white/80">
+                    <td key={j} className="num est">
                       {v}
                     </td>
                   ))}
@@ -93,7 +93,7 @@ export function StoryValuation({ forecast: f }: { forecast: StoryForecast }) {
           <span className="text-xs text-white/75">
             <MetricTerm metric="Value per share from your story" resolve={() => D.valuePerShare} asSpan />
           </span>
-          <span className="font-display text-2xl font-semibold text-gold">{formatPerShare(f.intrinsicPerShare)}</span>
+          <span className="font-mono text-2xl font-semibold text-gold">{formatPerShare(f.intrinsicPerShare)}</span>
         </div>
         <div className="flex items-baseline justify-between gap-4">
           <span className="text-xs text-white/55"><MetricTerm metric="Current price" asSpan /></span>

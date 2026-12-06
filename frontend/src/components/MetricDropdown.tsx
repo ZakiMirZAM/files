@@ -51,7 +51,7 @@ export function MetricDropdown({
 
   return (
     <article className="panel overflow-hidden transition-colors hover:border-gold/20">
-      <div className="w-full flex items-center gap-3 sm:gap-4 px-5 md:px-6 py-4">
+      <div className="w-full flex items-center gap-3 sm:gap-4 px-4 py-3">
         {/* Toggle the chart. The definition itself now lives in the sidebar. */}
         <button
           type="button"
@@ -60,11 +60,11 @@ export function MetricDropdown({
           onClick={() => setOpen((o) => !o)}
           className="flex-1 min-w-0 flex items-center gap-4 text-left group"
         >
-          <span className="font-display text-2xl md:text-3xl font-semibold text-gold/20 leading-none select-none tabular-nums">
+          <span className="font-mono text-xl font-semibold text-gold/20 leading-none select-none tabular-nums">
             {String(def.number).padStart(2, "0")}
           </span>
           <div className="flex-1 min-w-0">
-            <h3 className="font-display text-lg md:text-xl font-semibold text-white leading-tight truncate group-hover:text-gold/90 transition-colors">
+            <h3 className="section-h leading-tight truncate group-hover:text-gold/90 transition-colors">
               {def.title}
             </h3>
             <p className="text-[0.7rem] uppercase tracking-wider font-mono mt-0.5">
@@ -113,15 +113,15 @@ export function MetricDropdown({
       </div>
 
       {open && (
-        <div id={bodyId} className="px-5 md:px-6 pb-6 pt-1 border-t border-gold/10">
+        <div id={bodyId} className="px-4 pb-4 pt-1 border-t border-gold/10">
           {hasChart ? (
             <MetricBlock metric={metric!} recessionBands={recessionBands} embedded hideHeader />
           ) : isLoading ? (
-            <div className="my-5">
+            <div className="my-4">
               <ChartSkeleton heightClass="h-44" label={`Loading ${def.title} chart…`} />
             </div>
           ) : (
-            <div className="my-5 panel-soft p-5 flex items-start gap-3">
+            <div className="my-4 border-t border-white/[0.06] pt-3 flex items-start gap-3">
               <Database className="w-4 h-4 text-white/55 mt-0.5 shrink-0" />
               <p className="text-sm text-white/50 leading-6">
                 Chart data source pending. This metric is not available as a free FRED series.

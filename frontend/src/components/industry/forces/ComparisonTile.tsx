@@ -18,15 +18,15 @@ export function ComparisonTile({
   otherValue,
 }: ComparisonTileProps) {
   return (
-    <div className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-2">
+    <div className="border-t border-white/[0.06] px-1 pt-2 pb-1">
       <p className="text-xs text-white/60 mb-1">{label}</p>
       <div className="text-sm font-mono text-white/80 space-y-0.5">
         <div className="flex justify-between">
-          <span className="text-white/50 text-[0.65rem] truncate max-w-[8rem]">{focalName}</span>
+          <span className="text-white/50 text-[0.6875rem] truncate max-w-[8rem]">{focalName}</span>
           <span>{focalValue}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-white/50 text-[0.65rem] truncate max-w-[8rem]">{otherName}</span>
+          <span className="text-white/50 text-[0.6875rem] truncate max-w-[8rem]">{otherName}</span>
           <span>{otherValue}</span>
         </div>
       </div>

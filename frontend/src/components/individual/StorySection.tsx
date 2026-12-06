@@ -126,8 +126,8 @@ export function StorySection({ ticker, companyName, dataContext }: StorySectionP
 
   return (
     <div>
-      <header className="mb-6">
-        <h3 className="font-display text-xl md:text-2xl font-semibold text-white">Your Story of {name}</h3>
+      <header className="mb-3">
+        <h3 className="section-h">Your Story of {name}</h3>
         <DefinitionLink number={890} prominent className="mt-3">How a story becomes a value</DefinitionLink>
       </header>
 
@@ -169,8 +169,8 @@ export function StorySection({ ticker, companyName, dataContext }: StorySectionP
       </div>
 
       {aiAnswers.length > 0 && stored && (
-        <div className="mt-6 panel-soft p-5">
-          <h3 className="font-display text-lg font-semibold text-white mb-3">AI's answers</h3>
+        <div className="mt-6 panel-soft p-4">
+          <h3 className="section-h mb-3">AI's answers</h3>
           <div className="space-y-2">
             {aiAnswers.map((id) => {
               const answer = stored.research[id];
@@ -196,14 +196,14 @@ export function StorySection({ ticker, companyName, dataContext }: StorySectionP
 
       {stored && (
         <div className="mt-6 space-y-2">
-          <div className="panel-soft p-5">
-            <div className="overflow-x-auto">
-              <table className="border-collapse text-sm w-full" style={{ minWidth: 820 }}>
+          <div className="panel-soft p-4">
+            <div className="tbl-wrap">
+              <table className="tbl" style={{ minWidth: 820 }}>
                 <thead>
                   <tr>
                     {COLUMNS.map((c) => (
-                      <th key={c} scope="col" className="text-left px-3 py-2 border-b border-gold/15 align-bottom">
-                        <span className="text-sm font-medium text-white">{c}</span>
+                      <th key={c} scope="col" className={cn(c === "Number" && "num")}>
+                        {c}
                       </th>
                     ))}
                   </tr>
@@ -216,23 +216,23 @@ export function StorySection({ ticker, companyName, dataContext }: StorySectionP
                     const source = stored.research[question]?.source;
                     return (
                       <tr key={input} className="align-top">
-                        <th scope="row" className="text-left px-3 py-2 border-b border-white/[0.06] font-normal min-w-[150px]">
-                          <span className="text-[0.8rem] text-white/75">
+                        <th scope="row" className="normal-case tracking-normal font-normal whitespace-normal border-b-white/[0.06] min-w-[150px]">
+                          <span className="text-[0.8125rem] text-white/75">
                             <MetricTerm metric={label} resolve={() => def} asSpan />
                           </span>
                         </th>
-                        <td className="px-3 py-2 border-b border-white/[0.05] text-white/70 whitespace-nowrap">
+                        <td className="text-white/70 whitespace-nowrap">
                           {source === "ai" ? "AI's answer" : source === "built" ? "Your answer, built on by the AI" : "Your answer"}
                         </td>
-                        <td className="px-3 py-2 border-b border-white/[0.05] text-white/70 leading-snug">{row.storyQuote}</td>
-                        <td className="px-3 py-2 border-b border-white/[0.05] font-mono tabular-nums text-[0.76rem] text-white/85 whitespace-nowrap">
+                        <td className="text-white/70">{row.storyQuote}</td>
+                        <td className="num text-white/85">
                           {formatStoryValue(unit, row.value)}
                         </td>
-                        <td className="px-3 py-2 border-b border-white/[0.05] text-white/70 leading-snug">{row.proof}</td>
+                        <td className="text-white/70">{row.proof}</td>
                         <td
                           className={cn(
-                            "px-3 py-2 border-b border-white/[0.05] leading-snug min-w-[140px]",
-                            verdict === "Verified" || verdict.startsWith("Used") ? "text-gain" : "text-gold/80",
+                            "min-w-[140px]",
+                            verdict === "Verified" || verdict.startsWith("Used") ? "text-gain-strong" : "text-gold/80",
                           )}
                         >
                           {verdict}

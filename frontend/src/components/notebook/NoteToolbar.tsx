@@ -51,7 +51,7 @@ export function NoteToolbar({ editor }: NoteToolbarProps) {
         label={
           <span className="inline-flex items-center gap-1">
             <Pilcrow className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span className="font-mono text-[0.65rem]">{blockLabel}</span>
+            <span className="font-mono text-[0.6875rem]">{blockLabel}</span>
           </span>
         }
         widthClass="w-36"
@@ -118,7 +118,7 @@ export function NoteToolbar({ editor }: NoteToolbarProps) {
         label={
           <span className="inline-flex items-center gap-1">
             <CaseSensitive className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span className="font-mono text-[0.65rem] max-w-[4.5rem] truncate">
+            <span className="font-mono text-[0.6875rem] max-w-[4.5rem] truncate">
               {activeFont && activeFont.value ? activeFont.label : "Font"}
             </span>
           </span>
@@ -140,7 +140,7 @@ export function NoteToolbar({ editor }: NoteToolbarProps) {
 
       <ToolbarDropdown
         title="Font size"
-        label={<span className="font-mono text-[0.65rem] min-w-[1.4rem] text-center">{sizeLabel}</span>}
+        label={<span className="font-mono text-[0.6875rem] min-w-[1.4rem] text-center">{sizeLabel}</span>}
         widthClass="w-28"
         options={FONT_SIZES.map((f) => ({
           key: f.label,

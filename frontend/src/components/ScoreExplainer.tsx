@@ -47,7 +47,7 @@ export function ScoreExplainer({ variant, defaultOpen = false }: ScoreExplainerP
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center gap-2.5 px-4 py-3 text-left group"
+        className="w-full flex items-center gap-2.5 px-3 py-2 text-left group"
       >
         <Info className="w-3.5 h-3.5 text-gold/70 shrink-0" />
         <span className="flex-1 text-[0.8rem] font-semibold text-white/75">{title}</span>
@@ -59,7 +59,7 @@ export function ScoreExplainer({ variant, defaultOpen = false }: ScoreExplainerP
         />
       </button>
       {open && (
-        <div className="px-4 pb-4 pt-1 border-t border-gold/10 space-y-2.5">
+        <div className="px-3 pb-3 pt-2 border-t border-gold/10 space-y-2.5">
           {paras.map((p, i) => (
             <p key={i} className="text-xs text-white/55 leading-relaxed">
               {p}

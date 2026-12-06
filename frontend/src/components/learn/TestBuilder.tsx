@@ -155,7 +155,7 @@ export function TestBuilder({ onCreated }: TestBuilderProps) {
   }
 
   return (
-    <section className="panel p-4 sm:p-5 space-y-4">
+    <section className="panel p-4 space-y-3">
       <div>
         <p className="eyebrow">New test</p>
         <p className="text-sm text-white/55 mt-1">
@@ -178,7 +178,7 @@ export function TestBuilder({ onCreated }: TestBuilderProps) {
             onClick={() => setSource(key)}
             disabled={busy}
             className={cn(
-              "px-3 py-1.5 text-sm rounded-sm border transition-colors",
+              "px-3 py-1.5 text-xs rounded-sm border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
               source === key ? "border-gold/60 text-gold bg-gold/10" : "border-white/15 text-white/60 hover:text-white",
             )}
           >
@@ -230,7 +230,7 @@ export function TestBuilder({ onCreated }: TestBuilderProps) {
         <label className="flex items-start gap-2 text-sm text-white/70">
           <input
             type="checkbox"
-            className="mt-1"
+            className="mt-1 accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60"
             checked={socratic}
             disabled={busy}
             onChange={(e) => setSocratic(e.target.checked)}
@@ -247,18 +247,18 @@ export function TestBuilder({ onCreated }: TestBuilderProps) {
       <div className="flex flex-wrap items-end gap-3">
         <label className="space-y-1.5">
           <span className="label block">Multiple choice</span>
-          <input type="number" inputMode="numeric" min={0} step={1} className="field w-28" value={mcText} onChange={(e) => setMcText(e.target.value)} disabled={busy} />
+          <input type="number" inputMode="numeric" min={0} step={1} className="field w-28 font-mono" value={mcText} onChange={(e) => setMcText(e.target.value)} disabled={busy} />
         </label>
         <label className="space-y-1.5">
           <span className="label block">Short answer</span>
-          <input type="number" inputMode="numeric" min={0} step={1} className="field w-28" value={shortText} onChange={(e) => setShortText(e.target.value)} disabled={busy} />
+          <input type="number" inputMode="numeric" min={0} step={1} className="field w-28 font-mono" value={shortText} onChange={(e) => setShortText(e.target.value)} disabled={busy} />
         </label>
         <label className="space-y-1.5 flex-1 min-w-[12rem]">
           <span className="label block">Test name</span>
           <input type="text" className="field" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Named for you if left blank" disabled={busy} />
         </label>
       </div>
-      {!countsOk && <p className="text-xs text-loss">Ask for at least one question.</p>}
+      {!countsOk && <p className="text-xs text-loss-strong">Ask for at least one question.</p>}
 
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" className="btn-gold" onClick={make} disabled={!canMake}>
@@ -276,17 +276,17 @@ export function TestBuilder({ onCreated }: TestBuilderProps) {
           </button>
         )}
         {busy && target > 0 && (
-          <span className="text-sm text-white/55" aria-live="polite">
+          <span className="font-mono text-xs text-white/55" aria-live="polite">
             {made.length} of {target} questions
           </span>
         )}
       </div>
       {busy && target > 0 && (
-        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+        <div className="h-1 rounded-sm bg-white/10 overflow-hidden" aria-hidden="true">
           <div className="h-full bg-gold transition-all" style={{ width: `${Math.min(100, (made.length / target) * 100)}%` }} />
         </div>
       )}
-      {error && <p className="text-sm text-loss">{error}</p>}
+      {error && <p className="text-sm text-loss-strong">{error}</p>}
     </section>
   );
 }

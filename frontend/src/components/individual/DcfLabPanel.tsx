@@ -110,7 +110,7 @@ export function DcfLabPanel({ ticker, scopeKey, companyName, forecast, storyFore
 
   return (
     <div>
-      <header className="mb-6">
+      <header className="mb-3">
         <h3 className="font-display text-xl md:text-2xl font-semibold text-white">Your numbers</h3>
         <p className="mt-2 text-sm text-white/85 leading-relaxed max-w-3xl">
           Every input starts at the model's own number. Change any of them and the site values the
@@ -267,10 +267,10 @@ function LabWorkbench({ ticker, scopeKey, companyName, defaults, storyForecast }
         </p>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] items-start">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] items-start">
         <div className="space-y-6 min-w-0">
           {LAB_GROUPS.map((group) => (
-            <section key={group} className="panel-soft p-5">
+            <section key={group} className="panel-soft p-4">
               <h4 className="font-display text-lg font-semibold text-white mb-4">{group}</h4>
               <div className="space-y-5">
                 {fieldsOf(group).map((field) => (
@@ -379,7 +379,7 @@ function FieldRow({ field, defaults, store, draft, setDraft, check }: {
       {field.unit === "choice" ? (
         <select
           id={id}
-          className="mt-2 w-full max-w-md rounded-md border border-white/15 bg-black/30 px-3 py-2 text-sm text-white"
+          className="mt-2 w-full max-w-md rounded-sm border border-white/15 bg-black/30 px-3 py-2 text-sm text-white"
           value={typeof mine === "string" ? mine : typeof model === "string" ? model : ""}
           onChange={(e) => {
             if (e.target.value === model) store.clearField(field.key);
@@ -397,7 +397,7 @@ function FieldRow({ field, defaults, store, draft, setDraft, check }: {
             type="text"
             inputMode="decimal"
             className={cn(
-              "w-40 rounded-md border bg-black/30 px-3 py-2 font-mono text-sm text-white tabular-nums",
+              "w-40 rounded-sm border bg-black/30 px-3 py-2 font-mono text-sm text-white tabular-nums",
               invalid ? "border-gold" : "border-white/15",
             )}
             value={shown}
@@ -435,7 +435,7 @@ function ResultHeader({ defaults, result, pending, error, refused }: {
     ? LAB_FIELDS.filter((f) => c.inputs[f.key]?.status === "kept" && c.inputs[f.key]?.rule !== "missingInput")
     : [];
   return (
-    <div className="panel p-5 space-y-4" aria-busy={pending}>
+    <div className="panel p-4 space-y-4" aria-busy={pending}>
       <h4 className="font-display text-lg font-semibold text-white">Value on your numbers</h4>
       {pending && <p className="text-sm text-white/85">Valuing your numbers</p>}
       {!pending && error && <p className="text-sm text-gold leading-relaxed">{error}</p>}
@@ -446,7 +446,7 @@ function ResultHeader({ defaults, result, pending, error, refused }: {
             <p className="text-sm text-white">
               <MetricTerm metric="Value per share on your numbers" resolve={() => DEF.perShare} asSpan />
             </p>
-            <p className="font-display text-4xl font-semibold text-gold mt-1">{formatPerShare(c.valuePerShare)}</p>
+            <p className="font-mono text-2xl font-semibold text-gold mt-1">{formatPerShare(c.valuePerShare)}</p>
           </div>
           <dl className="space-y-2 text-sm">
             <Row label="The model's value per share" def={DEF.perShare}
@@ -503,7 +503,7 @@ const YEAR_COLUMNS: Array<{ label: string; def: number }> = [
 
 function YearTable({ forecast: f, pending }: { forecast: DcfLabForecast; pending: boolean }) {
   return (
-    <section className={cn("panel-soft p-5", pending && "opacity-40")} aria-busy={pending}>
+    <section className={cn("panel-soft p-4", pending && "opacity-40")} aria-busy={pending}>
       <h4 className="font-display text-lg font-semibold text-white mb-3">Year by year</h4>
       {f.rows.length === 0 ? (
         <p className="text-sm text-white/85 leading-relaxed">
@@ -511,16 +511,16 @@ function YearTable({ forecast: f, pending }: { forecast: DcfLabForecast; pending
           whole value is the end value.
         </p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="border-collapse text-sm w-full" style={{ minWidth: 860 }}>
+        <div className="tbl-wrap">
+          <table className="tbl" style={{ minWidth: 860 }}>
             <thead>
               <tr>
-                <th scope="col" className="text-left px-3 py-2 border-b border-gold/15">
-                  <span className="text-sm font-medium text-white">Year</span>
+                <th scope="col" className="normal-case tracking-normal text-sm font-medium text-white">
+                  Year
                 </th>
                 {YEAR_COLUMNS.map(({ label, def }) => (
-                  <th key={label} scope="col" className="text-right px-3 py-2 border-b border-gold/15 align-bottom">
-                    <span className="text-sm font-medium text-white"><MetricTerm metric={label} resolve={() => def} asSpan /></span>
+                  <th key={label} scope="col" className="num normal-case tracking-normal text-sm font-medium text-white">
+                    <MetricTerm metric={label} resolve={() => def} asSpan />
                   </th>
                 ))}
               </tr>
@@ -528,12 +528,12 @@ function YearTable({ forecast: f, pending }: { forecast: DcfLabForecast; pending
             <tbody>
               {f.rows.map((r, i) => (
                 <tr key={r.year}>
-                  <th scope="row" className="text-left px-3 py-1.5 border-b border-white/[0.06] font-mono text-sm text-white font-normal">
+                  <th scope="row" className="est font-mono text-sm text-white font-normal normal-case tracking-normal border-b-white/[0.06]">
                     {f.years[i] ?? f.baseYear + r.year}
                   </th>
                   {[pct(r.growth), money(r.revenue), pct(r.operatingMargin), money(r.ebitAfterTax),
                     money(r.reinvestment), money(r.fcff), pct(r.wacc), money(r.pvFcff)].map((v, j) => (
-                    <td key={j} className="px-3 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-sm text-white/90">
+                    <td key={j} className="num est text-sm text-white/90">
                       {v}
                     </td>
                   ))}
@@ -551,7 +551,7 @@ function Bridge({ forecast: f, pending }: { forecast: DcfLabForecast; pending: b
   const c = f.labChecks;
   const sale = c.endValue === "liquidation";
   return (
-    <section className={cn("panel-soft p-5", pending && "opacity-40")} aria-busy={pending}>
+    <section className={cn("panel-soft p-4", pending && "opacity-40")} aria-busy={pending}>
       <h4 className="font-display text-lg font-semibold text-white mb-3">From the business to the value per share</h4>
       <dl className="space-y-2 max-w-xl">
         <Row label="Cost of capital, forecast years" def={DEF.wacc} value={pct(c.costOfCapital.wacc)} />

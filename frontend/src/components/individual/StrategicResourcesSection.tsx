@@ -32,9 +32,9 @@ export function StrategicResourcesSection({ analysis, ticker, companyName }: Str
   });
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Strategic Resources</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Strategic Resources</h2>
         <DefinitionLink number={560} prominent className="mt-3">How the strategic-resources lens works</DefinitionLink>
       </header>
 

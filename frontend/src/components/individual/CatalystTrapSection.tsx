@@ -33,9 +33,9 @@ export function CatalystTrapSection({ analysis, ticker, companyName }: CatalystT
   });
 
   return (
-    <section className="animate-fade-up">
-      <header className="mb-5">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold text-white">Catalyst or Value Trap</h2>
+    <section>
+      <header className="mb-3">
+        <h2 className="section-h">Catalyst or Value Trap</h2>
         <DefinitionLink number={591} prominent className="mt-3">How to tell a catalyst from a value trap</DefinitionLink>
       </header>
 

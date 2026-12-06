@@ -41,7 +41,7 @@ class ChatBoundary extends Component<{ children: ReactNode; onReset: () => void 
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div className="panel p-6 space-y-3">
+      <div className="panel p-4 space-y-3">
         <p className="text-sm text-white/70">This chat could not be shown.</p>
         <button
           type="button"
@@ -105,11 +105,11 @@ export function LearnPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <header>
-        <p className="eyebrow">Learn</p>
-        <h1 className="font-display text-3xl font-semibold text-white mt-1">Learn</h1>
-        <p className="text-sm text-white/55 mt-2">
+    <div className="space-y-4">
+      <header className="border-b border-gold/15 pb-3">
+        <p className="eyebrow mb-1">Learn</p>
+        <h1 className="font-display text-2xl font-semibold text-white tracking-tight leading-tight">Learn</h1>
+        <p className="text-sm text-white/55 mt-1.5">
           Study with flashcards and tests, and ask the AI about what you are learning.
         </p>
       </header>
@@ -123,7 +123,7 @@ export function LearnPage() {
             aria-selected={tab === t.key}
             onClick={() => choose(t.key)}
             className={cn(
-              "px-4 py-2 text-sm -mb-px border-b-2 transition-colors",
+              "px-3 py-2 text-[0.8125rem] font-medium -mb-px border-b-2 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
               tab === t.key ? "border-gold text-gold" : "border-transparent text-white/55 hover:text-white",
             )}
           >

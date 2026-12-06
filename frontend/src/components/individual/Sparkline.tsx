@@ -1,3 +1,5 @@
+import { CHART } from "../../lib/chartTheme";
+
 // Lightweight inline SVG sparkline, no axes, no library. Cheap enough to render
 // dozens of times in a bento grid. Trend colour: green when the series ends above
 // where it started, red when below. "bar" variant renders mini columns from a
@@ -13,17 +15,15 @@ interface SparklineProps {
   variant?: "line" | "bar";
 }
 
-const GAIN = "#7fb87c";
-const LOSS = "#c87672";
 
 export function Sparkline({ values, width = 132, height = 34, stroke, variant = "line" }: SparklineProps) {
   const clean = values.filter((v) => Number.isFinite(v));
   if (clean.length < 2) {
-    return <div style={{ height }} className="flex items-center text-[0.65rem] text-white/25 font-mono">no series</div>;
+    return <div style={{ height }} className="flex items-center text-[0.6875rem] text-white/25 font-mono">no series</div>;
   }
 
   const rising = clean[clean.length - 1] >= clean[0];
-  const color = stroke ?? (rising ? GAIN : LOSS);
+  const color = stroke ?? (rising ? CHART.gain : CHART.loss);
 
   if (variant === "bar") {
     return <BarSparkline values={clean} width={width} height={height} color={color} />;
@@ -41,14 +41,10 @@ export function Sparkline({ values, width = 132, height = 34, stroke, variant = 
     .join(" ");
   const area = `${line} L${((clean.length - 1) * stepX).toFixed(1)},${height} L0,${height} Z`;
 
-  const lastX = (clean.length - 1) * stepX;
-  const lastY = yOf(clean[clean.length - 1]);
-
   return (
     <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden>
       <path d={area} fill={color} opacity={0.1} />
-      <path d={line} fill="none" stroke={color} strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={lastX} cy={lastY} r={2.2} fill={color} />
+      <path d={line} fill="none" stroke={color} strokeWidth={CHART.line} strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

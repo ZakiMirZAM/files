@@ -1,3 +1,5 @@
+import { CHART_SERIES } from "../../../lib/chartTheme";
+
 // Neutral, non-judgmental palette for the strategic-group map. A quadrant/group
 // label is a classification, not a verdict, so it never borrows the app's
 // gain/loss (green/red) tokens. Shape carries the distinction redundantly
@@ -5,14 +7,9 @@
 
 export type MarkerShape = "circle" | "square" | "diamond" | "triangle";
 
-const GROUP_COLORS: readonly string[] = [
-  "#c9a84c", // gold
-  "#8fa8c9", // steel blue
-  "#b6a3d1", // muted violet
-  "#c9b38c", // sand
-  "#7fc2c2", // slate teal
-  "#9aa5c9", // blue-grey
-];
+// The theme's categorical series without its last two entries, which are the
+// gain and loss colors.
+const GROUP_COLORS: readonly string[] = CHART_SERIES.slice(0, 5);
 
 const GROUP_SHAPES: readonly MarkerShape[] = ["circle", "square", "diamond", "triangle"];
 

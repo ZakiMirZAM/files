@@ -127,7 +127,7 @@ export function ForecastSection({ forecast, ticker = "", scopeKey, nextTwoYears,
   // value is back, the section says why it is not showing one.
   return (
     <ForecastFrame switcher={switcher}>
-      <div className="panel-soft p-5">
+      <div className="panel-soft p-4">
         <p className="text-[0.95rem] leading-7 text-white/70">
           {result
             ? result.reason
@@ -169,8 +169,8 @@ function NumbersSwitch({ storyKey, mode }: { storyKey: string; mode: StoryMode }
 function ForecastFrame({ switcher, children }: { switcher?: ReactNode; children: ReactNode }) {
   return (
     <div>
-      <header className="mb-5">
-        <h3 className="font-display text-xl md:text-2xl font-semibold text-white">FCFF Firm Valuation</h3>
+      <header className="mb-3">
+        <h3 className="section-h">FCFF Firm Valuation</h3>
         {switcher}
       </header>
       {children}
@@ -211,7 +211,7 @@ function ForecastView({
   if (f.applicable === false) {
     return (
       <ForecastFrame switcher={switcher}>
-        <div className="panel-soft p-5 flex items-start gap-3">
+        <div className="panel-soft p-4 flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-gold/70 shrink-0 mt-0.5" />
           <p className="text-[0.95rem] leading-7 text-white/70">
             {f.notApplicableReason ?? "FCFF/EVA is not applicable for this sector."}
@@ -300,8 +300,8 @@ function ForecastView({
 
   return (
     <div>
-      <header className="mb-6">
-        <h3 className="font-display text-xl md:text-2xl font-semibold text-white">FCFF Firm Valuation</h3>
+      <header className="mb-3">
+        <h3 className="section-h">FCFF Firm Valuation</h3>
         <DefinitionLink number={71} prominent className="mt-3">How the FCFF model and WACC work</DefinitionLink>
         {switcher}
       </header>
@@ -311,8 +311,8 @@ function ForecastView({
       </div>
 
       {storyChecks && (
-        <div className="panel-soft p-5 mb-6">
-          <h4 className="font-display text-lg font-semibold text-white mb-2">Model Structure</h4>
+        <div className="panel-soft p-4 mb-6">
+          <h4 className="text-sm font-semibold text-white mb-2">Model Structure</h4>
           <p className="text-sm text-white/75">
             <MetricTerm metric="Number of stages" resolve={() => 883} asSpan />
             {`: ${stageShapeLabel(storyChecks.stages.used)}`}
@@ -322,8 +322,8 @@ function ForecastView({
 
       {/* Model structure: selection rationale + the stage toggle + warnings */}
       {sel && (
-        <div className="panel-soft p-5 mb-6">
-          <h4 className="font-display text-lg font-semibold text-white mb-3">Model Structure</h4>
+        <div className="panel-soft p-4 mb-6">
+          <h4 className="text-sm font-semibold text-white mb-3">Model Structure</h4>
           <StageToggle
             ticker={ticker}
             variants={sel.stageVariants}
@@ -376,10 +376,10 @@ function ForecastView({
 
       {f.waccBuild && <WaccBuildPanel build={f.waccBuild} location={f.locationRates ?? null} />}
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Valuation bridge */}
-        <div className="lg:col-span-2 panel-soft p-5">
-          <h4 className="font-display text-lg font-semibold text-white mb-4">Valuation Bridge</h4>
+        <div className="lg:col-span-2 panel-soft p-4">
+          <h4 className="text-sm font-semibold text-white mb-4">Valuation Bridge</h4>
           <dl className="space-y-2 text-sm">
             <BridgeRow label="PV of explicit FCFF" value={money(view.pvExplicit)} />
             <BridgeRow label="+ PV of terminal value" value={money(view.pvTerminal)} />
@@ -394,7 +394,7 @@ function ForecastView({
             <div className="pt-1 mt-2">
               <div className="flex items-baseline justify-between">
                 <span className="text-white/55 text-xs"><MetricTerm metric="Intrinsic / share" asSpan /></span>
-                <span className="font-display text-2xl font-semibold text-gold">{perShare(shownIntrinsic)}</span>
+                <span className="font-mono text-2xl font-semibold text-gold">{perShare(shownIntrinsic)}</span>
               </div>
             </div>
             <BridgeRow
@@ -433,15 +433,15 @@ function ForecastView({
         </div>
 
         {/* Projected statements */}
-        <div className="lg:col-span-3 panel-soft p-5">
-          <h4 className="font-display text-lg font-semibold text-white mb-4">Projected Statements</h4>
+        <div className="lg:col-span-3 panel-soft p-4">
+          <h4 className="text-sm font-semibold text-white mb-4">Projected Statements</h4>
           {!showProjections ? (
             <div className="space-y-3">
               <p className="text-sm text-white/65 leading-relaxed">{PROJECTIONS_COPY.gate}</p>
               <button
                 type="button"
                 onClick={() => setShownFor(scope)}
-                className="text-xs px-3 py-1.5 rounded-md border border-gold/30 text-gold/90 hover:bg-gold/10 transition-colors"
+                className="text-xs px-3 py-1.5 rounded-sm border border-gold/30 text-gold/90 hover:bg-gold/10 transition-colors"
               >
                 {PROJECTIONS_COPY.showAnyway}
               </button>
@@ -452,16 +452,16 @@ function ForecastView({
               is treated as already stable, so the whole value is the perpetuity.
             </p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="border-collapse text-sm w-full" style={{ minWidth: 520 }}>
+            <div className="tbl-wrap">
+              <table className="tbl" style={{ minWidth: 520 }}>
                 <thead>
                   <tr>
-                    <th scope="col" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[150px]">
-                      <span className="text-sm font-medium text-white">Line</span>
+                    <th scope="col" className="tbl-pin min-w-[150px]">
+                      Line
                     </th>
                     {viewYears.map((y) => (
-                      <th key={y} scope="col" className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[72px]">
-                        <span className="text-[0.76rem] font-mono text-white">{y}</span>
+                      <th key={y} scope="col" className="num est min-w-[72px]">
+                        {y}
                       </th>
                     ))}
                   </tr>
@@ -469,11 +469,11 @@ function ForecastView({
                 <tbody>
                   {hasStageMeta && (
                     <tr>
-                      <th scope="row" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal">
-                        <span className="text-[0.8rem] text-white/75"><MetricTerm metric="Stage" asSpan /></span>
+                      <th scope="row" className="tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]">
+                        <span className="text-[0.8125rem] text-white/75"><MetricTerm metric="Stage" asSpan /></span>
                       </th>
                       {viewRows.map((r, i) => (
-                        <td key={i} className="px-2.5 py-1.5 text-right border-b border-white/[0.05] font-mono text-[0.7rem] text-white/55">
+                        <td key={i} className="num est text-[0.6875rem] text-white/55">
                           {r.phase === "high" ? "high" : "transition"}
                         </td>
                       ))}
@@ -481,11 +481,11 @@ function ForecastView({
                   )}
                   {STATEMENT_ROWS.map((sr) => (
                     <tr key={sr.label}>
-                      <th scope="row" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal">
-                        <span className="text-[0.8rem] text-white/75"><MetricTerm metric={sr.label} asSpan /></span>
+                      <th scope="row" className="tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]">
+                        <span className="text-[0.8125rem] text-white/75"><MetricTerm metric={sr.label} asSpan /></span>
                       </th>
                       {viewRows.map((r, i) => (
-                        <td key={i} className="px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem] text-white/80">
+                        <td key={i} className="num est text-white/80">
                           {sr.get(r)}
                         </td>
                       ))}
@@ -493,11 +493,11 @@ function ForecastView({
                   ))}
                   {hasStageMeta && viewRows[0].wacc != null && (
                     <tr>
-                      <th scope="row" className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal">
-                        <span className="text-[0.8rem] text-white/75"><MetricTerm metric="Cost of capital" asSpan /></span>
+                      <th scope="row" className="tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]">
+                        <span className="text-[0.8125rem] text-white/75"><MetricTerm metric="Cost of capital" asSpan /></span>
                       </th>
                       {viewRows.map((r, i) => (
-                        <td key={i} className="px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem] text-white/70">
+                        <td key={i} className="num est text-white/70">
                           {r.wacc != null ? `${(r.wacc * 100).toFixed(2)}%` : "n/a"}
                         </td>
                       ))}
@@ -524,18 +524,18 @@ function ForecastView({
       )}
 
       {/* Sensitivity */}
-      <div className="mt-6">
-        <h4 className="font-display text-lg font-semibold text-white mb-3">Sensitivity · intrinsic value / share</h4>
-        <div className="overflow-x-auto">
-          <table className="border-collapse text-sm" style={{ minWidth: 480 }}>
+      <div className="mt-4">
+        <h4 className="text-sm font-semibold text-white mb-3">Sensitivity · intrinsic value / share</h4>
+        <div className="tbl-wrap">
+          <table className="tbl w-auto" style={{ minWidth: 480 }}>
             <thead>
               <tr>
-                <th className="px-3 py-2 text-left border-b border-r border-gold/15">
-                  <span className="text-sm font-medium text-white">WACC ＼ Growth</span>
+                <th scope="col" className="border-r border-r-gold/15">
+                  WACC ＼ Growth
                 </th>
                 {f.sensitivity.growthAxis.map((g, gi) => (
-                  <th key={gi} className={cn("px-3 py-2 text-right border-b border-gold/10 min-w-[78px]", gi === 2 && "bg-gold/5")}>
-                    <span className="text-[0.76rem] font-mono text-white">{(g * 100).toFixed(3)}%</span>
+                  <th key={gi} scope="col" className={cn("num min-w-[78px]", gi === 2 && "bg-gold/5")}>
+                    {(g * 100).toFixed(3)}%
                   </th>
                 ))}
               </tr>
@@ -543,14 +543,14 @@ function ForecastView({
             <tbody>
               {f.sensitivity.matrix.map((row, wi) => (
                 <tr key={wi}>
-                  <th scope="row" className={cn("px-3 py-2 text-left border-b border-r border-gold/10", wi === 2 && "bg-gold/5")}>
-                    <span className="text-[0.76rem] font-mono text-white">{(f.sensitivity.waccAxis[wi] * 100).toFixed(3)}%</span>
+                  <th scope="row" className={cn("normal-case tracking-normal font-normal border-b-white/[0.06] border-r border-r-gold/10", wi === 2 && "bg-gold/5")}>
+                    <span className="text-[0.75rem] font-mono text-white">{(f.sensitivity.waccAxis[wi] * 100).toFixed(3)}%</span>
                   </th>
                   {row.map((cell, gi) => (
                     <td
                       key={gi}
                       className={cn(
-                        "px-3 py-2 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem]",
+                        "num",
                         cell == null ? "text-white/20" : "text-white/85",
                         wi === 2 && gi === 2 && "ring-1 ring-inset ring-gold/50",
                       )}
@@ -628,7 +628,7 @@ function GrowthUsedPanel({
   }
   return (
     <div className="panel-soft p-4 mb-6 space-y-3">
-      <h4 className="font-display text-lg font-semibold text-white">Growth Used</h4>
+      <h4 className="text-sm font-semibold text-white">Growth Used</h4>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         {tiles.map((t) => <Tile key={t.k} {...t} />)}
       </div>
@@ -698,7 +698,7 @@ function StableReturnPanel({ sel }: { sel: ValuationSelection }) {
   const source = sel.roicStableSource ? STABLE_RETURN_SOURCE[sel.roicStableSource] : undefined;
   return (
     <div className="panel-soft p-4 mb-6 space-y-3">
-      <h4 className="font-display text-lg font-semibold text-white">Return on New Capital</h4>
+      <h4 className="text-sm font-semibold text-white">Return on New Capital</h4>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         {tiles.map((t) => <Tile key={t.k} {...t} />)}
       </div>
@@ -741,7 +741,7 @@ function WaccBuildPanel({ build: b, location: loc }: { build: WaccBuild; locatio
   ];
   return (
     <div className="panel-soft p-4 mb-6">
-      <h4 className="font-display text-lg font-semibold text-white mb-3 inline-flex items-center gap-2">
+      <h4 className="text-sm font-semibold text-white mb-3 inline-flex items-center gap-2">
         <Scale className="w-4 h-4" /> Cost of Capital · true WACC
       </h4>
       {loc?.adjusted && (

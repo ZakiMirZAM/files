@@ -26,7 +26,7 @@ export function GroupValuationBadge({ valuation, groupLabel }: GroupValuationBad
     "text-loss";
 
   return (
-    <div className="panel p-5 mb-6 animate-fade-up">
+    <div className="panel p-4 mb-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="eyebrow mb-1">Group Valuation · {groupLabel}</p>
@@ -69,11 +69,11 @@ function Stat({
 }) {
   return (
     <div className={cn(
-      "px-4 py-2.5 rounded-sm border",
+      "px-3 py-1.5 rounded-sm border",
       prominent ? "border-gold/40 bg-gold/5" : "border-gold/10 bg-white/[0.02]",
     )}>
-      <p className="text-[0.65rem] uppercase tracking-wider text-white/55 mb-1">{label}</p>
-      <p className={cn("font-mono text-base", valueClass ?? "text-gold")}>{value}</p>
+      <p className="text-[0.6875rem] uppercase tracking-wider text-white/55 mb-0.5">{label}</p>
+      <p className={cn("font-mono tabular-nums text-base", valueClass ?? "text-gold")}>{value}</p>
     </div>
   );
 }

@@ -64,7 +64,7 @@ export function HelpMenu() {
           />
           <div
             aria-label="Help and guide"
-            className="absolute right-0 top-full mt-2 w-60 panel p-1.5 z-30 shadow-xl"
+            className="absolute right-0 top-full mt-2 w-60 panel p-1.5 z-30"
           >
             <button
               type="button"

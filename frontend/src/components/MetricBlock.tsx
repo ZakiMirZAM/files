@@ -31,13 +31,10 @@ import {
 import { cn } from "../lib/cn";
 import { snapshotChange, type SnapshotChange } from "../lib/snapshotChange";
 import { MetricTerm } from "./individual/DefinitionsBlock";
+import { CHART } from "../lib/chartTheme";
 
-const GOLD = "#c9a84c";
-const GOLD_SOFT = "#d9b85c";
 const GAIN_FILL = "rgba(127,184,124,0.32)";
-const GAIN_STROKE = "#7fb87c";
 const LOSS_FILL = "rgba(200,118,114,0.32)";
-const LOSS_STROKE = "#c87672";
 
 const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -311,33 +308,33 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
   const latestValueLabel = formatValue(latestValue, unit);
 
   return (
-    <article className={cn("animate-fade-up", !embedded && "panel p-6 md:p-8")}>
+    <article className={cn(!embedded && "panel p-4")}>
       {/* Header */}
       {!hideHeader && (
-      <header className="flex flex-wrap items-end justify-between gap-4 mb-6 pb-5 border-b border-gold/10">
+      <header className="flex flex-wrap items-end justify-between gap-3 mb-4 pb-3 border-b border-gold/10">
         <div className="flex items-baseline gap-4">
-          <span className="font-display text-5xl md:text-6xl font-semibold text-gold/15 leading-none select-none">
+          <span className="font-mono text-2xl font-semibold text-gold/25 leading-none select-none tabular-nums">
             {String(metric.number).padStart(2, "0")}
           </span>
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <p className="eyebrow">Metric</p>
-              <span className="text-[0.65rem] uppercase tracking-wider text-white/55 font-mono">
+              <span className="text-[0.6875rem] uppercase tracking-wider text-white/55 font-mono">
                 {frequency}
               </span>
               {isRateOfChange && (
-                <span className="text-[0.65rem] uppercase tracking-wider text-gold/70 font-mono">
+                <span className="text-[0.6875rem] uppercase tracking-wider text-gold/70 font-mono">
                   rate of change
                 </span>
               )}
               {showRecessionLegend && (
-                <span className="text-[0.65rem] uppercase tracking-wider text-white/55 font-mono inline-flex items-center gap-1.5">
+                <span className="text-[0.6875rem] uppercase tracking-wider text-white/55 font-mono inline-flex items-center gap-1.5">
                   <span className="inline-block w-3 h-2 bg-white/10 border border-white/30" />
                   NBER recession
                 </span>
               )}
             </div>
-            <h3 className="font-display text-2xl md:text-3xl font-semibold text-white leading-tight">
+            <h3 className="section-h leading-tight">
               {resolveDef ? (
                 <MetricTerm metric={metric.name} resolve={resolveDef}>
                   {metric.name}
@@ -386,7 +383,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                     aria-pressed={active}
                     title={opt.years ? `Last ${opt.years} years` : "Full history"}
                     className={cn(
-                      "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15 first:border-l-0",
+                      "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15 first:border-l-0",
                       active ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                     )}
                   >
@@ -406,7 +403,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   onClick={() => setVariant("base")}
                   aria-pressed={!useAlt}
                   className={cn(
-                    "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
+                    "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors",
                     !useAlt ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
@@ -417,7 +414,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   onClick={() => setVariant("alt")}
                   aria-pressed={useAlt}
                   className={cn(
-                    "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
+                    "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
                     useAlt ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
@@ -436,7 +433,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   onClick={() => setView("level")}
                   aria-pressed={!showYoY}
                   className={cn(
-                    "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors",
+                    "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors",
                     !showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
@@ -448,7 +445,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                   aria-pressed={showYoY}
                   title="Percent change from a year ago"
                   className={cn(
-                    "px-2.5 py-1 text-[0.65rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
+                    "px-2.5 py-1 text-[0.6875rem] font-mono uppercase tracking-wider transition-colors border-l border-gold/15",
                     showYoY ? "bg-gold/15 text-gold" : "text-white/55 hover:text-white/70",
                   )}
                 >
@@ -491,9 +488,9 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                     const isLast = i === viewTrend.length - 1;
                     const fill = isRateOfChange
                       ? p.value >= 0
-                        ? isLast ? GAIN_STROKE : GAIN_FILL
-                        : isLast ? LOSS_STROKE : LOSS_FILL
-                      : isLast ? GOLD : "rgba(201,168,76,0.45)";
+                        ? isLast ? CHART.gain : GAIN_FILL
+                        : isLast ? CHART.loss : LOSS_FILL
+                      : isLast ? CHART.gold : "rgba(201,168,76,0.45)";
                     return <Cell key={i} fill={fill} />;
                   })}
                 </Bar>
@@ -529,7 +526,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 <Area
                   type="monotone"
                   dataKey="pos"
-                  stroke={GAIN_STROKE}
+                  stroke={CHART.gain}
                   strokeWidth={0}
                   fill={GAIN_FILL}
                   isAnimationActive={false}
@@ -537,7 +534,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 <Area
                   type="monotone"
                   dataKey="neg"
-                  stroke={LOSS_STROKE}
+                  stroke={CHART.loss}
                   strokeWidth={0}
                   fill={LOSS_FILL}
                   isAnimationActive={false}
@@ -545,16 +542,16 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 <Line
                   type="monotone"
                   dataKey="value"
-                  stroke="#e5e7eb"
-                  strokeWidth={1.4}
+                  stroke={CHART.gold}
+                  strokeWidth={CHART.line}
                   dot={false}
-                  activeDot={{ r: 4, fill: GOLD_SOFT }}
+                  activeDot={{ r: 4, fill: CHART.gold }}
                   isAnimationActive={false}
                 >
                   <Label
                     value={chartLatestLabel}
                     position="right"
-                    fill={GOLD}
+                    fill={CHART.gold}
                     fontSize={13}
                     fontFamily="JetBrains Mono"
                   />
@@ -564,8 +561,8 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
               <ComposedChart data={viewTrend} margin={{ top: 18, right: 40, left: 8, bottom: 0 }}>
                 <defs>
                   <linearGradient id={`g-${metric.id}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={GOLD} stopOpacity={0.35} />
-                    <stop offset="100%" stopColor={GOLD} stopOpacity={0} />
+                    <stop offset="0%" stopColor={CHART.gold} stopOpacity={0.08} />
+                    <stop offset="100%" stopColor={CHART.gold} stopOpacity={0.08} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="2 4" vertical={false} />
@@ -591,17 +588,17 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 <Area
                   type="monotone"
                   dataKey="value"
-                  stroke={GOLD}
-                  strokeWidth={2}
+                  stroke={CHART.gold}
+                  strokeWidth={CHART.line}
                   fill={`url(#g-${metric.id})`}
                   dot={false}
-                  activeDot={{ r: 4, fill: GOLD_SOFT }}
+                  activeDot={{ r: 4, fill: CHART.gold }}
                   isAnimationActive={false}
                 >
                   <Label
                     value={chartLatestLabel}
                     position="right"
-                    fill={GOLD}
+                    fill={CHART.gold}
                     fontSize={13}
                     fontFamily="JetBrains Mono"
                   />
@@ -615,7 +612,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
 
       {/* Period-over-period strip (annual data only, not rate-of-change) */}
       {annualChanges.length > 0 && (
-        <section className="mb-8">
+        <section className="mb-4">
           <div className="flex items-center justify-between mb-3">
             <p className="label">Period-over-Period % Change</p>
             <p className="text-[0.7rem] text-white/55 font-mono">
@@ -631,8 +628,8 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
             {annualChanges.map(({ period, change }) => {
               if (change === null) {
                 return (
-                  <div key={period} className="rounded-sm px-3 py-2.5 border border-white/[0.05] text-center">
-                    <p className="text-[0.65rem] uppercase tracking-wider text-white/55">{period}</p>
+                  <div key={period} className="rounded-sm px-2 py-1.5 border border-white/[0.05] text-center">
+                    <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">{period}</p>
                     <p className="font-mono text-sm text-white/55 mt-1">n/a</p>
                   </div>
                 );
@@ -643,13 +640,13 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 <div
                   key={period}
                   className={cn(
-                    "rounded-sm px-3 py-2.5 text-center border transition-colors",
+                    "rounded-sm px-2 py-1.5 text-center border transition-colors",
                     !material && "border-gold/10 bg-white/[0.02]",
-                    material && positive && "border-gain/40 bg-gain-ghost shadow-[0_0_24px_-12px_rgba(127,184,124,0.6)]",
-                    material && !positive && "border-loss/40 bg-loss-ghost shadow-[0_0_24px_-12px_rgba(200,118,114,0.6)]",
+                    material && positive && "border-gain/40 bg-gain-ghost",
+                    material && !positive && "border-loss/40 bg-loss-ghost",
                   )}
                 >
-                  <p className="text-[0.65rem] uppercase tracking-wider text-white/55">{period}</p>
+                  <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">{period}</p>
                   <p
                     className={cn(
                       "font-mono text-sm mt-1 font-medium",
@@ -669,7 +666,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
 
       {/* Snapshot pills, sub-annual data (works for both level and rate-of-change) */}
       {snapshots.length > 0 && (
-        <section className="mb-8">
+        <section className="mb-4">
           <div className="flex items-center justify-between mb-3">
             <p className="label">Lookback Snapshots</p>
             <p className="text-[0.7rem] text-white/55 font-mono">
@@ -685,13 +682,13 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 <div
                   key={years}
                   className={cn(
-                    "rounded-sm px-3 py-3 text-center border",
+                    "rounded-sm px-2 py-1.5 text-center border",
                     !material && "border-gold/10 bg-white/[0.02]",
                     material && positive && "border-gain/40 bg-gain-ghost",
                     material && !positive && "border-loss/40 bg-loss-ghost",
                   )}
                 >
-                  <p className="text-[0.65rem] uppercase tracking-wider text-white/55">
+                  <p className="text-[0.6875rem] uppercase tracking-wider text-white/55">
                     {years}y {kind === "cagr" ? "a year" : kind === "cumulative" ? "cumulative" : "Δ"}
                   </p>
                   <p
@@ -712,8 +709,8 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
       )}
 
       {/* Bottom: historical line + definition/vertical */}
-      <section className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div className="lg:col-span-2 panel-soft p-5">
+      <section className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div className="lg:col-span-2 border-t border-white/[0.06] pt-3">
           <p className="label mb-3">
             Historical {frequency !== "annual" && <span className="text-white/55">({frequency})</span>}
           </p>
@@ -744,10 +741,10 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 <Line
                   type="monotone"
                   dataKey="value"
-                  stroke={GOLD}
-                  strokeWidth={2}
-                  dot={frequency === "annual" ? { r: 3, fill: GOLD, strokeWidth: 0 } : false}
-                  activeDot={{ r: 5, fill: GOLD_SOFT }}
+                  stroke={CHART.gold}
+                  strokeWidth={CHART.line}
+                  dot={false}
+                  activeDot={{ r: 4, fill: CHART.gold }}
                   isAnimationActive={false}
                 />
               </LineChart>
@@ -783,14 +780,14 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
           </dl>
         </div>
 
-        <div className="lg:col-span-3 space-y-5">
+        <div className="lg:col-span-3 space-y-4">
           <div>
             <p className="label mb-2">Definition</p>
-            <p className="text-base leading-relaxed text-white/80">{metric.definition}</p>
+            <p className="text-sm leading-relaxed text-white/80">{metric.definition}</p>
           </div>
           <div>
             <p className="label mb-2">Analysis</p>
-            <p className="text-base leading-relaxed text-white/80">{metric.analysis}</p>
+            <p className="text-sm leading-relaxed text-white/80">{metric.analysis}</p>
           </div>
           {vertical.length > 0 && (
             <div>
@@ -799,7 +796,7 @@ export function MetricBlock({ metric, recessionBands = [], embedded = false, hid
                 {vertical.map((row) => (
                   <div
                     key={row.label}
-                    className="flex items-center justify-between gap-3 panel-soft px-4 py-3"
+                    className="flex items-center justify-between gap-3 border-b border-white/[0.06] py-1.5"
                   >
                     <span className="text-sm text-white/65 leading-snug">{row.label}</span>
                     <span className="font-mono text-sm text-gold whitespace-nowrap">

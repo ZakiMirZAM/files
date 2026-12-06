@@ -39,14 +39,14 @@ export function EquityModelsSection({ dividendDiscount: ddm, fcfeRegulatory: fcf
 
   return (
     <div>
-      <header className="mb-5">
-        <h3 className="font-display text-xl md:text-2xl font-semibold text-white">
+      <header className="mb-3">
+        <h3 className="section-h">
           Dividend Discount &amp; FCFE {recommended && <span className="text-gold/70 text-lg">· recommended</span>}
         </h3>
         <DefinitionLink number={74} prominent className="mt-3">How the dividend discount and FCFE models work</DefinitionLink>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <DdmCard ddm={ddm} ticker={ticker} />
         <FcfeCard fcfe={fcfe} />
       </div>
@@ -68,8 +68,8 @@ function DdmCard({ ddm, ticker }: { ddm?: DividendDiscount | null; ticker: strin
   const shownPvDiv = active?.pvDividends ?? ddm.pvDividends;
   const shownPvTerm = active?.pvTerminal ?? ddm.pvTerminal;
   return (
-    <div className="panel-soft p-5">
-      <h4 className="font-display text-lg font-semibold text-white mb-3 inline-flex items-center gap-2">
+    <div className="panel-soft p-4">
+      <h4 className="text-sm font-semibold text-white mb-3 inline-flex items-center gap-2">
         <Banknote className="w-4 h-4" /> Method 2 · Dividend Discount
       </h4>
       {!ddm.applicable ? (
@@ -107,7 +107,7 @@ function DdmCard({ ddm, ticker }: { ddm?: DividendDiscount | null; ticker: strin
             <Row label="+ PV terminal price" value={ps(shownPvTerm)} />
             <div className="pt-1 mt-2 flex items-baseline justify-between">
               <span className="text-white/55 text-xs">DDM intrinsic / share</span>
-              <span className="font-display text-2xl font-semibold text-gold">{ps(shownIntrinsic)}</span>
+              <span className="font-mono text-2xl font-semibold text-gold">{ps(shownIntrinsic)}</span>
             </div>
             <Row label="Current price" value={ps(ddm.currentPrice)} />
             <div className="flex items-baseline justify-between">
@@ -130,7 +130,7 @@ function DdmCard({ ddm, ticker }: { ddm?: DividendDiscount | null; ticker: strin
           )}
           {ddm.hModel && (
             <div className="mt-4 panel-soft p-3">
-              <h5 className="font-display text-lg font-semibold text-white mb-1.5">
+              <h5 className="text-sm font-semibold text-white mb-1.5">
                 H-model cross-check
               </h5>
               <p className="text-xs text-white/60 leading-snug">
@@ -149,8 +149,8 @@ function DdmCard({ ddm, ticker }: { ddm?: DividendDiscount | null; ticker: strin
 function FcfeCard({ fcfe }: { fcfe?: FcfeRegulatory | null }) {
   if (!fcfe) return null;
   return (
-    <div className="panel-soft p-5">
-      <h4 className="font-display text-lg font-semibold text-white mb-3 inline-flex items-center gap-2">
+    <div className="panel-soft p-4">
+      <h4 className="text-sm font-semibold text-white mb-3 inline-flex items-center gap-2">
         <Coins className="w-4 h-4" /> Method 3 · FCFE (regulatory capital)
       </h4>
       {!fcfe.applicable ? (
@@ -174,7 +174,7 @@ function FcfeCard({ fcfe }: { fcfe?: FcfeRegulatory | null }) {
             <Row label="+ PV terminal" value={ps(fcfe.pvTerminal)} />
             <div className="pt-1 mt-2 flex items-baseline justify-between">
               <span className="text-white/55 text-xs">FCFE intrinsic / share</span>
-              <span className="font-display text-2xl font-semibold text-gold">{ps(fcfe.intrinsicPerShare)}</span>
+              <span className="font-mono text-2xl font-semibold text-gold">{ps(fcfe.intrinsicPerShare)}</span>
             </div>
             <Row label="Current price" value={ps(fcfe.currentPrice)} />
             <div className="flex items-baseline justify-between">
@@ -208,16 +208,16 @@ interface ProjRow {
 
 function ProjTable({ years, rows }: { years: number[]; rows: ProjRow[] }) {
   return (
-    <div className="overflow-x-auto mt-4">
-      <table className="border-collapse text-sm w-full" style={{ minWidth: 360 }}>
+    <div className="tbl-wrap mt-4">
+      <table className="tbl" style={{ minWidth: 360 }}>
         <thead>
           <tr>
-            <th className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-2 border-b border-r border-gold/15 min-w-[120px]">
-              <span className="text-sm font-medium text-white">Line</span>
+            <th scope="col" className="tbl-pin min-w-[120px]">
+              Line
             </th>
             {years.map((y) => (
-              <th key={y} className="px-2.5 py-2 border-b border-gold/10 text-right min-w-[58px]">
-                <span className="text-[0.76rem] font-mono text-white">Y{y}</span>
+              <th key={y} scope="col" className="num est min-w-[58px]">
+                Y{y}
               </th>
             ))}
           </tr>
@@ -225,13 +225,13 @@ function ProjTable({ years, rows }: { years: number[]; rows: ProjRow[] }) {
         <tbody>
           {rows.map((sr) => (
             <tr key={sr.label}>
-              <th className="sticky left-0 z-10 bg-ink-800 text-left px-3 py-1.5 border-b border-r border-white/[0.06] font-normal">
-                <span className="text-[0.8rem] text-white/75">{sr.label}</span>
+              <th scope="row" className="tbl-pin normal-case tracking-normal font-normal border-b-white/[0.06]">
+                <span className="text-[0.8125rem] text-white/75">{sr.label}</span>
               </th>
               {years.map((_, i) => (
                 <td
                   key={i}
-                  className="px-2.5 py-1.5 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.74rem] text-white/80"
+                  className="num est text-white/80"
                 >
                   {sr.get(i)}
                 </td>

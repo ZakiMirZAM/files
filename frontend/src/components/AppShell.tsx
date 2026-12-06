@@ -87,13 +87,13 @@ export function AppShell() {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 w-64 bg-ink-900/95 backdrop-blur-md transform transition-[width,transform] lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-clip",
+          "fixed inset-y-0 left-0 z-40 w-64 bg-ink-900 transform transition-[width,transform] lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-clip",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
           desktopCollapsed ? "lg:w-0" : "lg:w-64",
         )}
       >
         <div className="h-full w-64 flex flex-col border-r border-gold/10">
-          <div className="p-6 flex items-center justify-between shrink-0">
+          <div className="px-4 h-16 flex items-center justify-between shrink-0 border-b border-gold/10">
             <NavLink to="/app" className="flex items-center gap-2.5">
               <LogoMark size={32} idSuffix="shell" />
               <span className="font-display text-base font-semibold tracking-tight">
@@ -126,18 +126,18 @@ export function AppShell() {
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    "group flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm transition-all",
+                    "group flex items-center gap-3 px-3 py-1.5 rounded-sm text-[0.8125rem] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                     isActive
                       ? "bg-gold/10 text-gold border-l-2 border-gold pl-[10px]"
                       : "text-white/55 hover:text-white hover:bg-white/[0.03] border-l-2 border-transparent pl-[10px]",
                   )
                 }
               >
-                <span className="inline-flex items-center justify-center w-7 h-7">
+                <span className="inline-flex items-center justify-center w-6 h-6">
                   <item.icon className="w-4 h-4" strokeWidth={1.75} />
                 </span>
                 <span className="flex-1 truncate">{item.label}</span>
-                <span className="font-mono text-[0.65rem] text-white/55 group-hover:text-white/50">
+                <span className="font-mono text-[0.6875rem] text-white/55 group-hover:text-white/50">
                   0{i + 1}
                 </span>
               </NavLink>
@@ -145,7 +145,7 @@ export function AppShell() {
           </nav>
 
           <div className="p-4 border-t border-gold/10 space-y-3 shrink-0">
-            <div className="panel-soft p-3 text-[0.7rem] text-white/55 leading-relaxed">
+            <div className="panel-soft rounded-sm p-3 text-[0.6875rem] text-white/55 leading-relaxed">
               Educational tool. Not financial advice. Always verify primary sources.
             </div>
             <SignOutButton />
@@ -164,7 +164,7 @@ export function AppShell() {
 
       {/* Main */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 bg-ink-800/90 backdrop-blur-md border-b border-gold/10">
+        <header className="sticky top-0 z-20 bg-ink-800 border-b border-gold/10">
           <div className="flex items-center justify-between px-4 lg:px-8 h-16">
             <div className="flex items-center gap-3">
               <button
@@ -193,7 +193,7 @@ export function AppShell() {
                 aria-label="Toggle AI chat"
                 title="Ask AI"
                 className={cn(
-                  "p-2 rounded-sm transition-colors",
+                  "p-2 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                   chatOpen ? "bg-gold/15 text-gold" : "text-white/55 hover:text-gold",
                 )}
               >
@@ -206,7 +206,7 @@ export function AppShell() {
                 title="Notebook"
                 data-tour="notebook-toggle"
                 className={cn(
-                  "p-2 rounded-sm transition-colors",
+                  "p-2 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/60",
                   notebookOpen ? "bg-gold/15 text-gold" : "text-white/55 hover:text-gold",
                 )}
               >
@@ -221,10 +221,13 @@ export function AppShell() {
           <Outlet />
         </main>
 
-        <footer className="border-t border-gold/10 px-4 lg:px-8 py-5 text-[0.7rem] text-white/55">
+        <footer className="border-t border-gold/10 px-4 lg:px-8 py-4 text-[0.6875rem] text-white/55">
           <span>© 2026 IntrinsicFinEd</span>
         </footer>
       </div>
+
+      {/* Desktop page outline: an in-flow column right beside the page. */}
+      <PageTOC />
 
       {/* Scoped: a notebook render error must not blank the whole workspace */}
       <ErrorBoundary compact>
@@ -236,7 +239,6 @@ export function AppShell() {
       </ErrorBoundary>
       <SelectionExplainButton />
       <TourOverlay />
-      <PageTOC />
     </div>
   );
 }

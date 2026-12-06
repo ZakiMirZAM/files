@@ -88,7 +88,7 @@ export function MatrixSkeleton({ rows = 8, cols = 6, label = "Loading data table
       role="status"
       aria-busy="true"
       aria-live="polite"
-      className="rounded-md border border-gold/20 bg-ink-800 overflow-hidden"
+      className="rounded-sm border border-gold/20 bg-ink-800 overflow-hidden"
     >
       <span className="sr-only">{label}</span>
       <div className="overflow-hidden" aria-hidden="true">
@@ -179,10 +179,10 @@ export function PanelSkeleton({
   label = "Loading…",
 }: PanelSkeletonProps) {
   return (
-    <div role="status" aria-busy="true" aria-live="polite" className="panel p-5 md:p-6">
+    <div role="status" aria-busy="true" aria-live="polite" className="panel p-4">
       <span className="sr-only">{label}</span>
       <div className="flex items-center gap-4" aria-hidden="true">
-        <Shimmer className="h-9 w-9 rounded-md shrink-0" />
+        <Shimmer className="h-8 w-8 rounded-sm shrink-0" />
         <div className="flex-1 min-w-0 space-y-2">
           <Shimmer className="h-2.5 w-28" />
           <Shimmer className="h-4 w-1/2" />

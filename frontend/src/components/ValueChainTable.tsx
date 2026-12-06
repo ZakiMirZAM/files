@@ -43,13 +43,13 @@ export function ValueChainTable({ ticker, mapStamp }: Props) {
   }
 
   const [now, then] = data.years ?? [null, null];
-  const cell = "px-3 py-2 text-right font-mono tabular-nums whitespace-nowrap text-white";
+  const cell = "num tabular-nums text-white";
   const substitutes = data.substitutes ?? [];
 
   return (
-    <div className="panel p-4 mt-5">
-      <h3 className="font-display text-base font-semibold text-white mb-1">Along the value chain</h3>
-      <p className="text-xs text-white/50 mb-3">
+    <div className="panel p-4 mt-4">
+      <h3 className="section-h mb-1">Along the value chain</h3>
+      <p className="text-xs text-white/55 mb-2">
         Each cell shows now · 5 years ago
         {now != null && then != null && (
           <>
@@ -59,13 +59,13 @@ export function ValueChainTable({ ticker, mapStamp }: Props) {
         )}
         .
       </p>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div className="tbl-wrap">
+        <table className="tbl">
           <thead>
-            <tr className="border-b border-white/10 text-white/60">
-              <th className="px-3 py-2 text-left font-normal">Firm</th>
+            <tr>
+              <th scope="col" className="tbl-pin">Firm</th>
               {CHAIN_COLUMNS.map((c) => (
-                <th key={c.key} className="px-3 py-2 text-right font-normal">
+                <th key={c.key} scope="col" className="num font-sans">
                   <MetricTerm metric={c.label} resolve={resolveComparativeDef} asSpan />
                 </th>
               ))}
@@ -80,18 +80,18 @@ export function ValueChainTable({ ticker, mapStamp }: Props) {
                   <tr>
                     <td
                       colSpan={CHAIN_COLUMNS.length + 1}
-                      className="px-3 pt-3 pb-1 text-xs font-mono uppercase tracking-wider text-gold"
+                      className="pt-2.5 pb-1 text-xs font-mono uppercase tracking-wider text-gold border-b-gold/10"
                     >
                       {label}
                     </td>
                   </tr>
                   {rows.map((r) => (
-                    <tr key={`${side}-${r.ticker}`} className="border-t border-white/5">
-                      <td className="px-3 py-2 text-white/80">
+                    <tr key={`${side}-${r.ticker}`}>
+                      <td className="tbl-pin text-white/80">
                         {r.name ?? r.ticker} <span className="font-mono text-white/50">({r.ticker})</span>
-                        {r.category && <span className="block text-[11px] text-white/55">{r.category}</span>}
+                        {r.category && <span className="block text-[0.6875rem] text-white/55">{r.category}</span>}
                         {r.years && now != null && r.years[0] !== now && (
-                          <span className="block text-[11px] text-white/55">
+                          <span className="block text-[0.6875rem] text-white/55">
                             FY {r.years[0]} · {r.years[1]}
                           </span>
                         )}
@@ -111,7 +111,7 @@ export function ValueChainTable({ ticker, mapStamp }: Props) {
       </div>
 
       {substitutes.length > 0 && (
-        <div className="mt-5">
+        <div className="mt-4">
           <h4 className="text-xs font-mono uppercase tracking-wider text-gold mb-2">Substitutes</h4>
           <ul className="space-y-2">
             {substitutes.map((s) => (

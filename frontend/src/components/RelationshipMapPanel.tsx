@@ -127,8 +127,8 @@ export function RelationshipMapPanel({ ticker, companyName, onMap }: Props) {
   }, [ticker, accept]);
 
   return (
-    <section className="panel p-4 mb-5" aria-labelledby={`relmap-${ticker}`}>
-      <h3 id={`relmap-${ticker}`} className="font-display text-base font-semibold text-white mb-1">
+    <section className="panel p-4 mb-4" aria-labelledby={`relmap-${ticker}`}>
+      <h3 id={`relmap-${ticker}`} className="section-h mb-1">
         Relationship map for {companyName}
       </h3>
       <p className="text-sm text-white/55 leading-6 mb-3 max-w-3xl">
@@ -151,7 +151,7 @@ export function RelationshipMapPanel({ ticker, companyName, onMap }: Props) {
             <p className="text-xs text-white/50 mb-2">The last build did not finish: {map.error}.</p>
           )}
           {map.reason && <p className="text-xs text-white/50 mb-2">{map.reason}.</p>}
-          <button type="button" className="btn-outline text-sm" onClick={() => build(false)} disabled={posting}>
+          <button type="button" className="btn-outline px-3 py-1.5 text-xs" onClick={() => build(false)} disabled={posting}>
             {BUILD_BUTTON}
           </button>
         </div>
@@ -159,7 +159,7 @@ export function RelationshipMapPanel({ ticker, companyName, onMap }: Props) {
 
       {map?.status === "ready" && (
         <>
-          <div className="space-y-5">
+          <div className="space-y-4">
             {GROUP_ORDER.map(({ key, label }) => {
               const cats = groupCategories(map.groups?.[key]);
               if (cats.length === 0) return null;
@@ -188,7 +188,7 @@ export function RelationshipMapPanel({ ticker, companyName, onMap }: Props) {
           <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-3 text-xs text-white/50">
             <span>{footerText(map.builtAt)}</span>
             {droppedText(map.droppedNoSource) && <span>{droppedText(map.droppedNoSource)}</span>}
-            <button type="button" className="btn-outline text-xs" onClick={() => build(true)} disabled={posting}>
+            <button type="button" className="btn-outline px-3 py-1.5 text-xs" onClick={() => build(true)} disabled={posting}>
               Rebuild
             </button>
             {rebuildReasonText(map.rebuildReason) && <span>{rebuildReasonText(map.rebuildReason)}</span>}
@@ -207,7 +207,7 @@ const inputCls =
 /** An Ask AI answer, rendered the way other AI answers are. Never saved. */
 function AiAnswerBlock({ label, text }: { label: string; text: string }) {
   return (
-    <div className="mt-3 panel-soft p-4 text-sm text-white/75 leading-relaxed">
+    <div className="mt-3 border-t border-white/[0.06] pt-3 text-sm text-white/75 leading-relaxed">
       <p className="text-[0.7rem] font-mono uppercase tracking-wider text-white/55 mb-2">{label}</p>
       <Markdown content={text} />
     </div>

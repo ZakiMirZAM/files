@@ -39,9 +39,9 @@ export function DeckDetail({ deckId, onBack, onStudy }: DeckDetailProps) {
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="font-display text-2xl font-semibold text-white break-words">{deck?.name ?? " "}</h2>
+          <h2 className="section-h break-words">{deck?.name ?? " "}</h2>
           {stats && (
-            <p className="text-sm text-white/55 mt-1">
+            <p className="font-mono text-xs text-white/55 mt-1">
               {countText(stats.cards, stats.cardsCapped)} {stats.cards === 1 && !stats.cardsCapped ? "card" : "cards"} ·{countText(stats.due, stats.dueCapped)} due
               {stats.new !== null && ` · ${stats.new.toLocaleString()} new`}
             </p>
@@ -71,7 +71,7 @@ export function DeckDetail({ deckId, onBack, onStudy }: DeckDetailProps) {
         <p className="text-sm text-white/55 py-6 text-center">No cards yet. Add one above.</p>
       )}
 
-      <ul className="space-y-2">
+      <ul className="space-y-1.5">
         {results.map((card) => (
           <CardRow key={card._id} card={card} />
         ))}
@@ -200,7 +200,7 @@ function CardRow({ card }: { card: Doc<"learnCards"> }) {
 
   const wait = formatWait(card.due);
   return (
-    <li className="panel-soft p-3 flex gap-3 items-start">
+    <li className="panel-soft px-3 py-2 flex gap-3 items-start">
       <div className="min-w-0 flex-1 grid gap-2 md:grid-cols-2">
         <p className="text-sm text-white/90 whitespace-pre-wrap break-words line-clamp-4">{card.front}</p>
         <p className="text-sm text-white/55 whitespace-pre-wrap break-words line-clamp-4">{card.back}</p>

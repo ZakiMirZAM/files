@@ -38,7 +38,7 @@ export function ReverseDcfSection({ ticker }: ReverseDcfSectionProps) {
         ? res.error
         : "Working out what today's price implies.";
     body = (
-      <div className="panel-soft p-5">
+      <div className="panel-soft p-4">
         <p className="text-[0.95rem] leading-7 text-white/70">{text}</p>
         {res.state === "error" && (
           <button type="button" className="btn-outline mt-3" onClick={res.retry}>Try again</button>
@@ -57,8 +57,7 @@ export function ReverseDcfSection({ ticker }: ReverseDcfSectionProps) {
   );
 }
 
-const TH = "px-3 py-2 border-b border-gold/15 text-sm font-medium text-white";
-const TD = "px-3 py-2 border-b border-white/[0.05] font-mono text-[0.76rem] tabular-nums text-white/85";
+const TD = "num text-white/85";
 
 function Term({ driver }: { driver: keyof typeof BREAKEVEN_DRIVERS }) {
   const { label, def } = BREAKEVEN_DRIVERS[driver];
@@ -67,7 +66,7 @@ function Term({ driver }: { driver: keyof typeof BREAKEVEN_DRIVERS }) {
 
 function BreakevenPanel({ data }: { data: ReverseBreakevenApplicable }) {
   return (
-    <div className="panel-soft p-5 space-y-6">
+    <div className="panel-soft p-4 space-y-6">
       <p className="text-[0.95rem] leading-7 text-white/70">
         Today's price is {formatPerShare(data.priceUsed)} a share
         {data.valueAtModel != null && <>; on the model's numbers the company is worth {formatPerShare(data.valueAtModel)}</>}.
@@ -75,17 +74,17 @@ function BreakevenPanel({ data }: { data: ReverseBreakevenApplicable }) {
       </p>
 
       <div>
-        <h4 className="font-display text-lg font-semibold text-white mb-3">What the price implies</h4>
-        <div className="overflow-x-auto">
-          <table className="border-collapse text-sm w-full" style={{ minWidth: 720 }}>
+        <h4 className="text-sm font-semibold text-white mb-3">What the price implies</h4>
+        <div className="tbl-wrap">
+          <table className="tbl" style={{ minWidth: 720 }}>
             <thead>
               <tr>
-                <th className={cn(TH, "text-left")}>Driver</th>
-                <th className={cn(TH, "text-right")}>Model's number</th>
-                <th className={cn(TH, "text-right")}>What today's price needs</th>
-                <th className={cn(TH, "text-right")}>Firm history</th>
-                <th className={cn(TH, "text-right")}>Peer median</th>
-                <th className={cn(TH, "text-right")}>Peer top decile</th>
+                <th scope="col">Driver</th>
+                <th scope="col" className="num">Model's number</th>
+                <th scope="col" className="num">What today's price needs</th>
+                <th scope="col" className="num">Firm history</th>
+                <th scope="col" className="num">Peer median</th>
+                <th scope="col" className="num">Peer top decile</th>
               </tr>
             </thead>
             <tbody>
@@ -93,16 +92,16 @@ function BreakevenPanel({ data }: { data: ReverseBreakevenApplicable }) {
                 const why = statusSentence(d);
                 return (
                   <tr key={d.driver}>
-                    <th scope="row" className="px-3 py-2 border-b border-white/[0.05] text-left text-[0.85rem] font-normal text-white/85">
+                    <th scope="row" className="normal-case tracking-normal font-normal border-b-white/[0.06] text-[0.8125rem] text-white/85">
                       <Term driver={d.driver} />
                     </th>
-                    <td className={cn(TD, "text-right")}>{formatDriver(d.driver, d.model)}</td>
-                    <td className={cn(TD, "text-right", why ? "text-white/70 font-sans text-[0.8rem] max-w-[280px]" : "text-gold")}>
+                    <td className={TD}>{formatDriver(d.driver, d.model)}</td>
+                    <td className={cn(TD, why ? "text-white/70 font-sans whitespace-normal max-w-[280px]" : "text-gold")}>
                       {why ?? formatDriver(d.driver, d.implied)}
                     </td>
-                    <td className={cn(TD, "text-right")}>{firmFigure(d)}</td>
-                    <td className={cn(TD, "text-right")}>{formatDriver(d.driver, d.peerMedian)}</td>
-                    <td className={cn(TD, "text-right")}>{formatDriver(d.driver, d.peerTopDecile)}</td>
+                    <td className={TD}>{firmFigure(d)}</td>
+                    <td className={TD}>{formatDriver(d.driver, d.peerMedian)}</td>
+                    <td className={TD}>{formatDriver(d.driver, d.peerTopDecile)}</td>
                   </tr>
                 );
               })}
@@ -130,19 +129,19 @@ function GridTable({ grid }: { grid: BreakevenGrid }) {
   const note = gridNote(grid);
   return (
     <div>
-      <h4 className="font-display text-lg font-semibold text-white mb-3">
+      <h4 className="text-sm font-semibold text-white mb-3">
         Value per share · {BREAKEVEN_DRIVERS[grid.rowDriver].label.toLowerCase()} by {BREAKEVEN_DRIVERS[grid.colDriver].label.toLowerCase()}
       </h4>
-      <div className="overflow-x-auto">
-        <table className="border-collapse text-sm" style={{ minWidth: 640 }}>
+      <div className="tbl-wrap">
+        <table className="tbl w-auto" style={{ minWidth: 640 }}>
           <thead>
             <tr>
-              <th className="px-3 py-2 text-left border-b border-r border-gold/15 text-sm font-medium text-white">
+              <th scope="col" className="border-r border-r-gold/15">
                 <Term driver={grid.rowDriver} /> ＼ <Term driver={grid.colDriver} />
               </th>
               {grid.colAxis.map((c, ci) => (
-                <th key={ci} className={cn("px-3 py-2 text-right border-b border-gold/10 min-w-[78px]", ci === mc && "bg-gold/5")}>
-                  <span className="text-[0.76rem] font-mono text-white">{formatDriver(grid.colDriver, c)}</span>
+                <th key={ci} scope="col" className={cn("num min-w-[78px]", ci === mc && "bg-gold/5")}>
+                  {formatDriver(grid.colDriver, c)}
                 </th>
               ))}
             </tr>
@@ -150,14 +149,14 @@ function GridTable({ grid }: { grid: BreakevenGrid }) {
           <tbody>
             {grid.cells.map((row, ri) => (
               <tr key={ri}>
-                <th scope="row" className={cn("px-3 py-2 text-left border-b border-r border-gold/10", ri === mr && "bg-gold/5")}>
-                  <span className="text-[0.76rem] font-mono text-white">{formatDriver(grid.rowDriver, grid.rowAxis[ri])}</span>
+                <th scope="row" className={cn("normal-case tracking-normal font-normal border-b-white/[0.06] font-mono text-[0.75rem] text-white/70 border-r border-r-gold/10", ri === mr && "bg-gold/5")}>
+                  {formatDriver(grid.rowDriver, grid.rowAxis[ri])}
                 </th>
                 {row.map((cell, ci) => (
                   <td
                     key={ci}
                     className={cn(
-                      "px-3 py-2 text-right border-b border-white/[0.05] tabular-nums font-mono text-[0.76rem]",
+                      "num",
                       cell.value == null ? "text-white/20" : "text-white/85",
                       ri === mr && ci === mc && "ring-1 ring-inset ring-gold/50",
                     )}
