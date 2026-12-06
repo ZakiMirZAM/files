@@ -153,6 +153,61 @@ body {
     @apply text-xs uppercase tracking-[0.12em] text-white/55 font-medium;
   }
 
+  /* Section heading inside a page: a small uppercase label, not a display title.
+     Put it on the existing h2/h3 so the page outline (main h1, main h2) is unchanged. */
+  .section-h {
+    @apply font-sans text-[0.8125rem] uppercase tracking-[0.1em] font-semibold text-gold leading-snug;
+  }
+
+  /* Data table. One style for every financial table:
+     compact rows, hairline row borders, figures right-aligned in equal-width digits.
+       <div class="tbl-wrap"><table class="tbl"> ... <th class="num"> / <td class="num">
+     .tbl-wrap owns the horizontal scroll, so the page never scrolls sideways.
+     .tbl-pin on the first th/td of each row keeps the row label in view.
+     .tbl-sticky on the table keeps the header in view when .tbl-wrap has a max height. */
+  .tbl-wrap {
+    @apply overflow-x-auto;
+  }
+  .tbl {
+    @apply w-full border-collapse text-[0.8125rem] leading-snug;
+  }
+  .tbl th {
+    @apply px-2.5 py-1.5 text-left align-bottom text-[0.6875rem] uppercase tracking-[0.08em] font-medium text-white/55 border-b border-gold/20 whitespace-nowrap;
+  }
+  .tbl td {
+    @apply px-2.5 py-1.5 align-middle text-white/85 border-b border-white/[0.06];
+  }
+  .tbl tbody tr:hover > td {
+    @apply bg-white/[0.03];
+  }
+  .tbl .num {
+    @apply text-right font-mono whitespace-nowrap;
+  }
+  .tbl-sticky thead th {
+    @apply sticky top-0 z-10 bg-ink-800;
+  }
+  .tbl .tbl-pin {
+    @apply sticky left-0 z-[5] bg-ink-800 border-r border-white/[0.06];
+  }
+  .tbl-sticky thead .tbl-pin {
+    @apply z-20;
+  }
+
+  /* One way to mark each kind of figure. */
+  .neg {
+    @apply text-loss-strong;
+  }
+  .pos {
+    @apply text-gain-strong;
+  }
+  .na {
+    @apply text-white/55;
+  }
+  /* A projected or consensus figure, and the header of a projected period. */
+  .est {
+    @apply italic;
+  }
+
   /* Legacy auth styles (kept for compat) */
   .auth-input-field {
     @apply field;
